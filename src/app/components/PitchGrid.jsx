@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
-import { unlockAudioSession } from './unlockAudio';
+import { unlockIOSAudio } from './unlockAudio';
 
 const COLS = 10;
 const ROWS = 4;
@@ -202,7 +202,7 @@ export default function PitchGrid({ tFrequency = 220, uFrequency = 275 }) {
     // Auto-play: driven by block positions
     const anyActive = state.blocks.some(b => b.x >= NO_PLAY_W);
     if (anyActive && !state.playing) {
-      if (!state.actx) state.actx = new AudioContext();
+      if (!state.actx) { state.actx = new AudioContext(); unlockIOSAudio(state.actx); }
       state.playing = true;
       state.loopStart = null;
       state.triggered.clear();
@@ -342,9 +342,11 @@ export default function PitchGrid({ tFrequency = 220, uFrequency = 275 }) {
   }, []);
 
   function unlockAudio() {
-    unlockAudioSession();
     const state = s.current;
-    if (!state.actx) state.actx = new AudioContext();
+    if (!state.actx) {
+      state.actx = new AudioContext();
+      unlockIOSAudio(state.actx);
+    }
     if (state.actx.state === 'suspended') state.actx.resume();
   }
 
