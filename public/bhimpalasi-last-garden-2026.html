@@ -6,188 +6,42 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Raag Bhimpalasi — an afternoon of Hindustani classical music at The Last Garden, 27 December 2026.">
   <title>Raag Bhimpalasi · The Last Garden</title>
-  <style>
-    :root {
-      --paper: #fcfaf5;
-      --ink: #25201b;
-      --wine: #54251e;
-      --gold: #ad936e;
-      --leaf: #777646;
-      --flower: #b87c4e;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f0ece4;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
-      line-height: 1.65;
-    }
-
-    .handout {
-      width: min(100% - 24px, 1440px);
-      margin: 24px auto;
-      display: grid;
-      gap: 20px;
-    }
-
-    .panel {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--gold);
-      outline: 1px solid var(--gold);
-      outline-offset: -7px;
-      padding: clamp(28px, 5vw, 60px);
-      min-width: 0;
-      text-align: center;
-    }
-
-    .cover {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 72px;
-      padding-bottom: 72px;
-    }
-
-    .corner {
-      position: absolute;
-      font-size: clamp(30px, 7vw, 64px);
-      color: var(--leaf);
-      line-height: 1;
-      pointer-events: none;
-    }
-    .corner.tl { top: 17px; left: 22px; }
-    .corner.tr { top: 17px; right: 22px; transform: scaleX(-1); }
-    .corner.bl { bottom: 17px; left: 22px; transform: scaleY(-1); }
-    .corner.br { bottom: 17px; right: 22px; transform: scale(-1); }
-
-    .crest { font-size: 42px; color: var(--flower); line-height: 1; margin-bottom: 24px; }
-
-    h1, h2, h3, .venue-name, .event-date { color: var(--wine); }
-    h1 { font-size: clamp(40px, 7.5vw, 76px); font-weight: normal; line-height: 1.08; margin: 0; }
-    .venue-name { font-size: clamp(23px, 4vw, 42px); font-weight: normal; line-height: 1.25; letter-spacing: .13em; text-transform: uppercase; margin: 0; }
-    .subtitle { font-size: clamp(15px, 2vw, 19px); letter-spacing: .15em; text-transform: uppercase; line-height: 1.55; margin: 0; }
-
-    h2, h3 {
-      font-weight: normal;
-      text-transform: uppercase;
-      letter-spacing: .11em;
-      line-height: 1.35;
-    }
-    h2 { font-size: clamp(23px, 3vw, 30px); margin: 0 0 14px; }
-    h3 { font-size: 19px; margin: 0 0 9px; }
-    p { margin: 0 0 13px; }
-    p:last-child { margin-bottom: 0; }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: min(80%, 340px);
-      margin: 27px auto;
-      color: var(--flower);
-      font-size: 23px;
-      line-height: 1;
-    }
-    .divider::before, .divider::after { content: ""; height: 1px; background: var(--gold); flex: 1; }
-
-    .artists { list-style: none; margin: 0; padding: 0; }
-    .artists li { margin: 0 0 19px; }
-    .artists li:last-child { margin-bottom: 0; }
-    .artist-name { font-size: clamp(21px, 3.4vw, 30px); line-height: 1.3; }
-    .instrument { font-style: italic; color: var(--wine); white-space: nowrap; }
-    .teacher { font-size: 16px; line-height: 1.5; margin-top: 4px; }
-    .event-date { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; margin-top: 28px; }
-    .date-separator { color: var(--gold); margin: 0 8px; }
-    address { font-style: normal; }
-
-    .movement { margin: 25px 0 0; }
-    .movement:first-of-type { margin-top: 18px; }
-    .lyrics {
-      display: grid;
-      grid-template-columns: 1fr;
-      text-align: left;
-      margin-top: 15px;
-    }
-    .lyrics-block {
-      padding: 15px 0;
-      border-top: 1px solid #d9cbb6;
-      min-width: 0;
-    }
-    .lyrics-block p { margin: 0 0 12px; }
-    .lyrics-block p:last-child { margin-bottom: 0; }
-    .devanagari {
-      font-family: "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", serif;
-      font-size: 1.05em;
-    }
-    .transliteration { color: var(--wine); font-style: italic; }
-    .translation { line-height: 1.55; }
-
-    .composition-credit {
-      color: var(--wine);
-      font-size: 13px;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      margin-top: 20px;
-    }
-    .tea { margin: 22px 0 0; font-size: 23px; }
-
-    @media (min-width: 750px) {
-      .lyrics { grid-template-columns: 1fr 1.13fr 1.2fr; }
-      .lyrics-block { padding: 0 13px; border-top: none; border-left: 1px solid var(--gold); }
-      .lyrics-block:first-child { border-left: none; padding-left: 0; }
-      .lyrics-block:last-child { padding-right: 0; }
-    }
-    @media (min-width: 1150px) {
-      .handout { grid-template-columns: 39% minmax(0, 1fr); }
-      .panel { padding-left: 30px; padding-right: 30px; }
-      .cover { align-self: start; position: sticky; top: 20px; }
-      .cover h1 { font-size: clamp(45px, 4.7vw, 70px); }
-      .venue-name { font-size: clamp(28px, 3vw, 40px); }
-    }
-    @media (max-width: 420px) {
-      .event-date span { display: block; }
-      .date-separator { display: none !important; }
-      .panel { padding-left: 23px; padding-right: 23px; }
-      .artist-name { font-size: 23px; }
-    }
-  </style>
+  <link rel="stylesheet" href="garden/programme.css">
+  <script defer src="garden/articles.js"></script>
+  <script defer src="garden/programme.js"></script>
 </head>
 <body>
   <main class="handout">
 
     <header class="panel cover">
-      <span class="corner tl" aria-hidden="true">❧</span>
-      <span class="corner tr" aria-hidden="true">❧</span>
-      <span class="corner bl" aria-hidden="true">❧</span>
-      <span class="corner br" aria-hidden="true">❧</span>
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
 
-      <div class="crest" aria-hidden="true">❦</div>
+      <div class="crest" aria-hidden="true">❋</div>
       <p class="venue-name">The Last Garden</p>
-      <div class="divider" aria-hidden="true">✿</div>
-      <p class="subtitle">An afternoon of<br>Hindustani classical music</p>
-      <div class="divider" aria-hidden="true">✿</div>
+      <div class="divider" aria-hidden="true">❋</div>
+      <p class="subtitle">An afternoon of<br><a href="#hindustani-classical-music">Hindustani classical music</a></p>
+      <div class="divider" aria-hidden="true">❋</div>
 
-      <h1>Raag Bhimpalasi</h1>
-      <div class="divider" aria-hidden="true">✿</div>
+      <h1><a href="#bhimpalasi">Raag Bhimpalasi</a></h1>
+      <p class="hint">Tap underlined words to learn more.</p>
+      <nav aria-label="Skip to"><a href="#concert-programme">Programme</a> · <a href="#explore">Explore further</a></nav>
+      <div class="divider" aria-hidden="true">❋</div>
 
       <ul class="artists">
         <li>
-          <div class="artist-name">Anirudh Venkatesh · <span class="instrument">Cello</span></div>
-          <div class="teacher">Disciple of Shri Omkarnath Havaldar</div>
+          <div class="artist-name"><a href="#anirudh">Anirudh Venkatesh</a> · <a class="instrument" href="#cello">Cello</a></div>
+          <div class="teacher"><a href="#lineage">Disciple</a> of <a href="#omkarnath">Shri Omkarnath Havaldar</a></div>
         </li>
         <li>
-          <div class="artist-name">Akhilesh Magal · <span class="instrument">Veena</span></div>
-          <div class="teacher">Disciple of Shri Omkarnath Havaldar</div>
+          <div class="artist-name"><a href="#akhilesh">Akhilesh Magal</a> · <a class="instrument" href="#veena">Veena</a></div>
+          <div class="teacher"><a href="#lineage">Disciple</a> of <a href="#omkarnath">Shri Omkarnath Havaldar</a></div>
         </li>
         <li>
-          <div class="artist-name">Naman Bafna · <span class="instrument">Tabla</span></div>
-          <div class="teacher">Disciple of Shri Kiran Yavagal</div>
+          <div class="artist-name"><a href="#naman">Naman Bafna</a> · <a class="instrument" href="#tabla">Tabla</a></div>
+          <div class="teacher"><a href="#lineage">Disciple</a> of <a href="#kiran">Shri Kiran Yavagal</a></div>
         </li>
       </ul>
 
@@ -196,7 +50,7 @@
         <span class="date-separator" aria-hidden="true">|</span>
         <span>4–5 PM</span>
       </p>
-      <div class="divider" aria-hidden="true">✿</div>
+      <div class="divider" aria-hidden="true">❋</div>
 
       <h2>Venue</h2>
       <address>
@@ -208,105 +62,123 @@
     <article class="panel programme">
       <section aria-labelledby="about-raag">
         <h2 id="about-raag">About the Raag</h2>
-        <p>Bhimpalasi is a traditional afternoon raag of the Kafi thaat, with five notes in ascent and seven in descent. It evokes tenderness, longing, devotion and tranquillity.</p>
+        <p><a href="#bhimpalasi">Bhimpalasi</a> is a traditional afternoon <a href="#raag">raag</a> of the <a href="#kafi">Kafi thaat</a>, with five <a href="#swara">notes</a> in ascent and seven in descent. It evokes tenderness, longing, devotion and tranquillity.</p>
       </section>
 
-      <div class="divider" aria-hidden="true">✿</div>
+      <div class="divider" aria-hidden="true">❋</div>
 
       <section aria-labelledby="concert-programme">
         <h2 id="concert-programme">The Concert Programme</h2>
 
         <section class="movement">
-          <h3>I &nbsp; Alaap</h3>
-          <p>A slow, unmetered unfolding of the raag, without percussion.</p>
+          <h3>I &nbsp; <a href="#alaap">Alaap</a></h3>
+          <p>A slow, unmetered unfolding of the <a href="#raag">raag</a>, without percussion.</p>
         </section>
 
         <section class="movement">
-          <h3>II &nbsp; Jor</h3>
-          <p>A pulse emerges as cello and veena converse, still without tabla.</p>
+          <h3>II &nbsp; <a href="#jor">Jor</a></h3>
+          <p>A pulse emerges as <a href="#cello">cello</a> and <a href="#veena">veena</a> converse, still without <a href="#tabla">tabla</a>.</p>
         </section>
 
         <section class="movement">
-          <h3>III &nbsp; Vilambit Bandish · Ektaal (12 beats)</h3>
+          <h3>III &nbsp; <a href="#vilambit">Vilambit</a> <a href="#bandish">Bandish</a> · <a href="#ektaal">Ektaal</a> (<a href="#taal">12 beats</a>)</h3>
           <div class="lyrics">
             <div class="lyrics-block devanagari" lang="hi">
               <p>काहे रे सखी जतन करे<br>
-                लालन की सुन बंसी बाज<br>
+                <a href="#bhakti">लालन की सुन बंसी बाज</a><br>
                 मधुबन में बैठे<br>
                 बिसरे सारे घर के काज</p>
             </div>
             <div class="lyrics-block transliteration">
               <p>Kaahe re sakhi jatan kare<br>
-                Laalan ki sun bansi baaj<br>
+                <a href="#bhakti">Laalan ki sun bansi baaj</a><br>
                 Madhuban mein baithe<br>
                 Bisre saare ghar ke kaaj</p>
             </div>
             <div class="lyrics-block translation">
-              <p>Why do you worry, dear friend? Listen to the flute of Krishna. Sitting together in the enchanted groves of Madhuban, we forget the chores that await us at home.</p>
+              <p>Why do you worry, dear friend? Listen to <a href="#bhakti">the flute of Krishna</a>. Sitting together in the enchanted groves of Madhuban, we forget the chores that await us at home.</p>
             </div>
           </div>
         </section>
 
         <section class="movement">
-          <h3>IV &nbsp; Drut Bandish · Teentaal (16 beats)</h3>
+          <h3>IV &nbsp; <a href="#drut">Drut</a> <a href="#bandish">Bandish</a> · <a href="#teentaal">Teentaal</a> (<a href="#taal">16 beats</a>)</h3>
 
           <div class="lyrics">
             <div class="lyrics-block devanagari" lang="hi">
               <p>भव बाग में हम खिलें, मन रे,<br>
-                आहत नाद पर ध्यान धरें,<br>
+                <a href="#ahata-nada">आहत नाद</a> पर ध्यान धरें,<br>
                 अहंकार झरे संवाद से ।</p>
             </div>
             <div class="lyrics-block transliteration">
               <p>Bhav baag mein hum khilein, mann re,<br>
-                Aahat naad par dhyaan dharein,<br>
+                <a href="#ahata-nada">Aahat naad</a> par dhyaan dharein,<br>
                 Ahankaar jhare samvaad se.</p>
             </div>
             <div class="lyrics-block translation">
               <p>In the garden of life,<br>
                 we blossom, O mind.<br>
-                With attention focused on audible sound,<br>
+                With attention focused on <a href="#ahata-nada">audible sound</a>,<br>
                 The ego dissolves in synchrony.</p>
             </div>
           </div>
 
           <div class="lyrics">
             <div class="lyrics-block devanagari" lang="hi">
-              <p>बीनकार के चतुर तार<br>
-                अनाहत को दे आकार,<br>
-                तंबूरावतार ओंकार<br>
-                बाग में मिले, मन खिले राग से</p>
+              <p><a href="#veena">बीनकार</a> के चतुर तार<br>
+                <a href="#anahata-nada">अनाहत</a> को दे आकार,<br>
+                <a href="#tanpura">तंबूरावतार</a> <a href="#omkarnath">ओंकार</a><br>
+                बाग में मिले, मन खिले <a href="#raag">राग</a> से</p>
             </div>
             <div class="lyrics-block transliteration">
-              <p>Beenkaar ke chatur taar<br>
-                Anaahat ko de aakaar,<br>
-                Tambooraavtaar Omkaar<br>
-                Baag mein mile, mann khile raag se</p>
+              <p><a href="#veena">Beenkaar</a> ke chatur taar<br>
+                <a href="#anahata-nada">Anaahat</a> ko de aakaar,<br>
+                <a href="#tanpura">Tambooraavtaar</a> <a href="#omkarnath">Omkaar</a><br>
+                Baag mein mile, mann khile <a href="#raag">raag</a> se</p>
             </div>
             <div class="lyrics-block translation">
-              <p>The veena player’s four strings<br>
-                Give form to the inaudible.<br>
-                We find the tanpura’s<br>
-                incarnation – Omkaar –<br>
+              <p>The <a href="#veena">veena</a> player’s four strings<br>
+                Give form to the <a href="#anahata-nada">inaudible</a>.<br>
+                We find the <a href="#tanpura">tanpura’s</a><br>
+                incarnation – <a href="#omkarnath">Omkaar</a> –<br>
                 In this garden where the<br>
-                mind blossoms in raaga.</p>
+                mind blossoms in <a href="#raag">raaga</a>.</p>
             </div>
           </div>
         </section>
       </section>
 
-      <div class="divider" aria-hidden="true">✿</div>
+      <div class="divider" aria-hidden="true">❋</div>
 
       <section aria-labelledby="composition-notes">
         <h2 id="composition-notes">Composition Notes</h2>
-        <p>The two compositions journey from Bhakti to Nada Yoga. In the first, worldly cares fall away in Krishna’s flute; in the second, audible sound (<em>Ahata Nada</em>) becomes a doorway to the inner, unstruck sound (<em>Anahata Nada</em>).</p>
-        <p>Through a subtle play on the word <em>Omkar</em>, the second composition also pays homage to Shri Omkarnath Havaldar.</p>
-        <p class="composition-credit">Both bandishes are original compositions by the performing artists</p>
+        <p>The two <a href="#bandish">compositions</a> journey from <a href="#bhakti">Bhakti</a> to <a href="#nada-yoga">Nada Yoga</a>. In the first, worldly cares fall away in Krishna’s flute; in the second, audible sound (<em><a href="#ahata-nada">Ahata Nada</a></em>) becomes a doorway to the inner, unstruck sound (<em><a href="#anahata-nada">Anahata Nada</a></em>).</p>
+        <p>Through a subtle play on the word <em>Omkar</em>, the second composition also pays homage to <a href="#omkarnath">Shri Omkarnath Havaldar</a>.</p>
+        <p class="composition-credit">Both <a href="#bandish">bandishes</a> are original compositions by the performing artists</p>
         <h2 class="tea">Followed by High Tea</h2>
       </section>
 
-      <!-- Future instrument and teacher profiles can be added here. -->
+      <div class="divider" aria-hidden="true">❋</div>
+      <section aria-labelledby="explore">
+        <h2 id="explore">Explore Further</h2>
+        <nav class="index" aria-label="Listening guides"></nav>
+        <a href="#concert-programme">Back to the programme ↑</a>
+      </section>
     </article>
 
+    <dialog aria-labelledby="topic">
+      <header>
+        <button id="back" type="button">‹ Back</button>
+        <span id="category"></span>
+        <button id="close" type="button" aria-label="Close article" autofocus>×</button>
+      </header>
+      <article id="reader"></article>
+    </dialog>
+    <button type="button" id="to-top" aria-label="Back to top" title="Back to top" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </main>
 </body>
 </html>

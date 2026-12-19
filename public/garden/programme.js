@@ -1,0 +1,415 @@
+const panel = document.querySelector('dialog');
+const reader = document.querySelector('#reader');
+const back = document.querySelector('#back');
+const names = { '-5': 'P̣a', '-2': 'Ṇi', 0: 'Sa', 2: 'Re', 3: 'Ga', 5: 'Ma', 7: 'Pa', 9: 'Dha', 10: 'Ni', 12: 'Ṡa', 14: 'Ṙe', 15: 'Ġa' };
+// All concert examples share one tonic, with equal-tempered semitone offsets.
+const saHz = 440 * 2 ** (-10 / 12); // B3
+const pitchHz = semitones => saHz * 2 ** (semitones / 12);
+const ektaalBaseTempo = 20;
+let ektaalTempo = ektaalBaseTempo;
+let playback;
+
+// Shape broadband noise without a resonant pitch. Smaller filter weights soften the attack.
+function dryStroke(weight, attackMs, decay, gain) {
+  const noise = new Float32Array(1920);
+  let filtered = 0;
+  for (let i = 0; i < noise.length; i++) {
+    filtered += weight * (Math.random() * 2 - 1 - filtered);
+    noise[i] = filtered;
+  }
+  return { noise, attack: attackMs / 1000, decay, gain };
+}
+
+// Tuning is relative to Sa. Shorter decay and weaker overtones damp the closed strokes.
+const bolSounds = {
+  Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, lowerOctave: .29 },
+  Dha: { offset: -17, decay: 9, gain: .57, brightness: .55 },
+  Ge: { offset: -17, decay: 7, gain: .57, brightness: .37 },
+  Tu: { offset: 7, decay: 6, gain: .45, brightness: .33 },
+  Na: { offset: 7, decay: 24, gain: .40, brightness: .07 },
+  Ti:  dryStroke(.96, .45, 130, .49),
+  Ra:  dryStroke(.61, 1.5,  80, .59),
+  Ki:  dryStroke(.80, .30, 195, .66),
+  Ṭa:  dryStroke(.48, .75, 105, .79),
+  Kat: dryStroke(.72, .40, 125, .68),
+  Ta:  dryStroke(.21, 2.0,  95, .82)
+};
+
+function renderBol(wav, rate, start, end, bol) {
+  const sound = bolSounds[bol];
+  if (sound.noise) {
+    const size = Math.min(end - start, sound.noise.length);
+    for (let i = 0; i < size; i++) {
+      const t = i / rate;
+      const envelope = Math.min(1, t / sound.attack, (size - i) / 100) * Math.exp(-sound.decay * t);
+      wav.setInt16(44 + 2 * (start + i), Math.round(28000 * sound.gain * sound.noise[i] * envelope), true);
+    }
+    return;
+  }
+  const hz = pitchHz(sound.offset);
+  const duration = (end - start) / rate;
+  for (let j = start; j < end; j++) {
+    const t = (j - start) / rate;
+    const phase = 2 * Math.PI * hz * t;
+    const fade = Math.min(1, t / .001, (duration - t) / .022);
+    const ring = Math.sin(phase) * Math.exp(-sound.decay * t);
+    const harmonics = Math.sin(2 * phase) + .55 * Math.sin(3 * phase) + .3 * Math.sin(4.02 * phase);
+    const attack = .15 * Math.sin(2 * Math.PI * 1250 * t) * Math.exp(-150 * t);
+    let sample = sound.gain * (ring + sound.brightness * harmonics * Math.exp(-2 * sound.decay * t)) + attack;
+    if (sound.lowerOctave) sample += sound.lowerOctave * Math.sin(phase / 2) * Math.exp(-sound.decay * t);
+    wav.setInt16(44 + 2 * j, Math.round(28000 * fade * sample), true);
+  }
+}
+
+// Render a short mono WAV on demand so a tap starts normal media playback.
+function makeClip(example) {
+  const rhythm = !!example.beats;
+  // Each phrase break occupies one silent step in both the audio and the notation.
+  const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
+  const interval = rhythm ? 60 / ektaalBaseTempo : notes.length === 1 ? 1.4 : 0.52;
+  const count = rhythm ? 2 * example.beats.length : notes.length;
+  const rate = rhythm ? 24000 : 22000;
+  const length = Math.round(rate * interval);
+  const bytes = count * length * 2;
+  const wav = new DataView(new ArrayBuffer(44 + bytes));
+  const tag = (offset, text) => {
+    for (let i = 0; i < text.length; i++) wav.setUint8(offset + i, text.charCodeAt(i));
+  };
+  tag(0, 'RIFF');
+  wav.setUint32(4, 36 + bytes, true);
+  tag(8, 'WAVEfmt ');
+  wav.setUint32(16, 16, true);
+  wav.setUint16(20, 1, true); // PCM
+  wav.setUint16(22, 1, true); // mono
+  wav.setUint32(24, rate, true);
+  wav.setUint32(28, rate * 2, true);
+  wav.setUint16(32, 2, true);
+  wav.setUint16(34, 16, true);
+  tag(36, 'data');
+  wav.setUint32(40, bytes, true);
+
+  for (let i = 0; i < count; i++) {
+    if (rhythm) {
+      const strokes = example.beats[i % example.beats.length];
+      const boundary = k => i * length + Math.round(k * length / strokes.length);
+      strokes.forEach((bol, k) => renderBol(wav, rate, boundary(k), boundary(k + 1), bol));
+      continue;
+    }
+    if (notes[i] === null) continue;
+    const pitch = pitchHz(notes[i]);
+    for (let j = 0; j < length; j++) {
+      const t = j / rate;
+      const phase = 2 * Math.PI * pitch * t;
+      // Upper harmonics make the low notes easier to hear on small speakers.
+      const tone = Math.sin(phase) + .35 * Math.sin(2 * phase) + .18 * Math.sin(3 * phase);
+      const envelope = Math.min(1, t / .025, (interval - t) / .075) * Math.exp(-1.4 * t);
+      wav.setInt16(44 + 2 * (i * length + j), Math.round(12500 * envelope * tone), true);
+    }
+  }
+  return { interval, notes, blob: new Blob([wav], { type: 'audio/wav' }) };
+}
+
+function stopAudio() {
+  if (!playback) return;
+  const { player, button, label, container, frame } = playback;
+  playback = null;
+  cancelAnimationFrame(frame);
+  player.pause();
+  URL.revokeObjectURL(player.src);
+  if (label !== null) button.textContent = label;
+  button.removeAttribute('aria-pressed');
+  container.querySelector('.active')?.classList.remove('active');
+  reader.querySelector('.bol-line .active')?.classList.remove('active');
+}
+
+async function play(container, example, button) {
+  const toggleOff = playback?.button === button;
+  stopAudio();
+  if (toggleOff) return;
+
+  const player = new Audio();
+  const single = button.hasAttribute('data-swara');
+  const phrase = button.hasAttribute('data-phrase');
+  const label = single || phrase ? null : button.textContent;
+  const session = { player, button, label, container };
+  playback = session;
+  function failed() {
+    if (playback !== session) return;
+    stopAudio();
+    container.querySelector('[role=status]').textContent = 'Audio unavailable. Please try again.';
+  }
+  try {
+    const { interval, notes, blob } = makeClip(example);
+    container.querySelector('[role=status]').textContent = '';
+    const symbols = single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara]');
+    // Use the same rests as the audio, without consuming a written swara.
+    let next = 0;
+    const steps = notes ? notes.map(note => note === null ? null : symbols[next++]) : symbols;
+    player.onerror = failed;
+    player.onended = player.onpause = () => {
+      if (playback === session) stopAudio();
+    };
+    player.src = URL.createObjectURL(blob);
+    if (example.beats) {
+      // The playhead and highlights share the same clock even when the tempo changes.
+      player.preservesPitch = true;
+      player.defaultPlaybackRate = player.playbackRate = ektaalTempo / ektaalBaseTempo;
+    }
+    if (single || phrase) button.setAttribute('aria-pressed', 'true');
+    else button.textContent = 'Stop';
+    await player.play();
+
+    const bolLine = example.beats ? reader.querySelectorAll('.bol-line strong') : [];
+    let active;
+    let activeStroke;
+    function highlight() {
+      if (playback !== session) return;
+      const position = player.currentTime / interval;
+      const index = Math.floor(position) % steps.length;
+      const step = steps[index];
+      if (step !== active) {
+        active?.classList.remove('active');
+        step?.classList.add('active');
+        active = step;
+      }
+      const beat = bolLine[index];
+      if (beat) {
+        const stroke = beat.children[Math.floor((position % 1) * beat.children.length)];
+        if (stroke !== activeStroke) {
+          activeStroke?.classList.remove('active');
+          stroke.classList.add('active');
+          activeStroke = stroke;
+        }
+      }
+      session.frame = requestAnimationFrame(highlight);
+    }
+    highlight();
+  } catch {
+    failed();
+  }
+}
+
+function swaraSymbol(note) {
+  const komal = [3, 10].includes((note + 12) % 12);
+  return `<span>${komal ? `<u>${names[note]}</u>` : names[note]}</span>`;
+}
+
+function setupDemo(container) {
+  const example = examples[container.dataset.demo];
+  const status = '<div role="status"></div>';
+  if (example.interactive) {
+    container.className = 'demo';
+    const keys = example.notes.map(note => {
+      const label = (note === 3 || note === 10 ? 'Komal ' : '') + names[note];
+      return `<button type="button" data-swara="${note}">${label}</button>`;
+    });
+    container.innerHTML = `<div class="swara-keys">${keys.join('')}</div>
+      <button type="button" class="play-all">▶ Play · ${example.label}</button>${status}
+      <small>Synthesized tones. Please use headphones during the concert.</small>`;
+    for (const key of container.querySelectorAll('[data-swara]')) {
+      key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
+    }
+    const all = container.querySelector('.play-all');
+    all.onclick = () => play(container, example, all);
+    return;
+  }
+  if (example.phrases) {
+    container.className = 'demo';
+    const keys = example.phrases.map((group, i) =>
+      `<button type="button" data-phrase="${i}" aria-label="Play phrase ${i + 1}: ${group.map(n => names[n]).join(' ')}">
+        ${group.map(swaraSymbol).join(' ')}
+      </button>`);
+    container.insertAdjacentHTML('beforeend', `
+      <div class="sequence phrase-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
+      <button type="button" class="play-all">▶ Play all ${keys.length} phrases</button>${status}`);
+    for (const key of container.querySelectorAll('[data-phrase]')) {
+      key.onclick = () => play(container, { notes: example.phrases[key.dataset.phrase] }, key);
+    }
+    const all = container.querySelector('.play-all');
+    all.onclick = () => play(container, example, all);
+    return;
+  }
+  let sequence;
+  if (example.notes) {
+    sequence = example.notes.map(swaraSymbol).join('');
+  } else {
+    sequence = example.gestures.map((gesture, i) => {
+      const beats = example.beats.slice(2*i, 2*i + 2).map((strokes, j) =>
+        `<span>${2 * i + j + 1} <b>${strokes.join('')}</b></span>`).join('');
+      return `<div><small>${gesture}</small>${beats}</div>`;
+    }).join('');
+  }
+  container.className = 'demo';
+  container.insertAdjacentHTML('beforeend', `<button type="button">▶ Play · ${example.label}</button>
+    <div class="sequence ${example.gestures ? 'rhythm' : ''}">${sequence}</div>${status}`);
+  if (example.beats) {
+    container.querySelector('.rhythm').insertAdjacentHTML('beforebegin', `
+      <label class="tempo">Slower
+        <input type="range" min="16" max="23" step="1" value="${ektaalTempo}" aria-label="Ektaal tempo">
+        Faster
+      </label>`);
+    const slider = container.querySelector('input');
+    slider.oninput = () => {
+      ektaalTempo = slider.valueAsNumber;
+      if (playback?.container === container) {
+        playback.player.playbackRate = ektaalTempo / ektaalBaseTempo;
+      }
+    };
+  }
+  const button = container.querySelector('button');
+  button.onclick = () => play(container, example, button);
+}
+
+document.querySelector('.index').innerHTML = guideGroups.map(([heading, keys]) =>
+  `<section><h3>${heading}</h3>
+    <div>${keys.map(key => `<a href="#${key}">${guides[key].title}</a>`).join('')}</div>
+  </section>`
+).join('');
+
+const spread = matchMedia('(min-width: 1050px)');
+const closeButton = document.querySelector('#close');
+const toTop = document.querySelector('#to-top');
+const programme = document.querySelector('.programme');
+const handout = document.querySelector('.handout');
+
+function readingArea() {
+  if (panel.open) return reader;
+  return spread.matches ? programme : document.scrollingElement;
+}
+
+function updateTopButton() {
+  const area = readingArea();
+  const shortGuide = panel.open && area.scrollHeight < 2 * area.clientHeight;
+  toTop.hidden = spread.matches || shortGuide || area.scrollTop < area.clientHeight / 2;
+}
+
+toTop.onclick = () => {
+  const area = readingArea();
+  const heading = area.querySelector('h1, h2');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  area.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+};
+for (const target of [window, programme, reader]) {
+  target.addEventListener('scroll', updateTopButton, { passive: true });
+}
+window.addEventListener('resize', updateTopButton);
+
+function showGuide() {
+  if (panel.open && panel.matches(':modal') === spread.matches) panel.close();
+  closeButton.textContent = spread.matches ? 'Programme' : '×';
+  closeButton.setAttribute('aria-label', spread.matches ? 'Return to programme' : 'Close article');
+  if (!panel.open) {
+    if (spread.matches) panel.show();
+    else panel.showModal();
+  }
+}
+function updateHint() {
+  document.querySelector('.hint').textContent = spread.matches
+    ? 'Select an underlined word to read more on the right.'
+    : 'Tap underlined words to learn more.';
+}
+updateHint();
+spread.addEventListener('change', () => {
+  updateHint();
+  if (!panel.open) return;
+  const offset = reader.scrollTop;
+  showGuide();
+  reader.scrollTop = offset;
+});
+
+// Each article has its own history entry. Close returns to the original programme entry.
+let opener;
+const positions = new Map();
+let currentKey;
+function render() {
+  stopAudio();
+  if (currentKey) positions.set(currentKey, reader.scrollTop);
+  const id = location.hash.slice(1);
+  const state = history.state;
+  currentKey = state?.guideKey;
+  if (!Object.hasOwn(guides, id)) {
+    panel.close();
+    handout.append(toTop);
+    updateTopButton();
+    opener?.focus({ preventScroll: true });
+    opener = null;
+    return;
+  }
+  const guide = guides[id];
+  back.hidden = !(state?.depth > 1);
+  document.querySelector('#category').textContent = guide.category;
+  reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}
+    <footer><h3>Explore further</h3>${guide.related.map(key =>
+      `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>`;
+  if (id === 'kafi' && !reader.querySelector('[data-demo="swaras"]')) {
+    const swaras = document.createElement('div');
+    swaras.dataset.demo = 'swaras';
+    reader.querySelector('footer').before(swaras);
+  }
+  reader.querySelectorAll('[data-demo]').forEach(setupDemo);
+  panel.append(toTop);
+  showGuide();
+  reader.querySelector('h2').focus({ preventScroll: true });
+  reader.scrollTop = positions.get(currentKey) || 0;
+  updateTopButton();
+}
+
+function closeGuide() {
+  if (history.state?.depth) history.go(-history.state.depth);
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    render();
+  }
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.target) stopAudio();
+  if (panel.open && spread.matches && link.closest('.cover nav')) {
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+    render();
+    const section = document.querySelector(link.hash);
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView();
+    return;
+  }
+  if (!Object.hasOwn(guides, link.hash.slice(1))) return;
+  event.preventDefault();
+  if (!panel.open) opener = link;
+  history.pushState({ depth: (history.state?.depth || 0) + 1, guideKey: Date.now() }, '', link.hash);
+  render();
+});
+back.onclick = () => history.back();
+closeButton.onclick = closeGuide;
+panel.oncancel = event => { event.preventDefault(); closeGuide(); };
+panel.onclick = event => { if (!spread.matches && event.target === panel) closeGuide(); };
+document.addEventListener('keydown', event => {
+  if (panel.open && spread.matches && event.key === 'Escape') closeGuide();
+});
+window.addEventListener('popstate', render);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
+window.addEventListener('pagehide', stopAudio);
+if (Object.hasOwn(guides, location.hash.slice(1)) && !history.state?.depth) {
+  const hash = location.hash;
+  history.replaceState(null, '', location.pathname + location.search);
+  history.pushState({ depth: 1, guideKey: Date.now() }, '', hash);
+}
+render();
+
+// Only the header handles swipe dismissal so scrolling the article stays native.
+const handle = panel.querySelector('header');
+let touchStart;
+handle.onpointerdown = event => {
+  if (event.pointerType !== 'touch' || event.target.closest('button') || innerWidth >= 680) return;
+  handle.setPointerCapture(event.pointerId);
+  touchStart = event.clientY;
+};
+handle.onpointerup = event => {
+  if (event.clientY - touchStart > 60) closeGuide();
+  touchStart = undefined;
+};
+handle.onpointercancel = () => { touchStart = undefined; };

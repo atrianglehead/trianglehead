@@ -1,0 +1,201 @@
+// Each inner array fills one beat. The same strokes drive the labels and audio.
+const ektaalBeats = [
+  ['Dhin'], ['Dhin'], ['Dha', 'Ge'], ['Ti', 'Ra', 'Ki', 'Ṭa'],
+  ['Tu'], ['Na'], ['Kat'], ['Ta'],
+  ['Dha', 'Ge'], ['Ti', 'Ra', 'Ki', 'Ṭa'], ['Dhin'], ['Na']
+];
+const ektaalBols = ektaalBeats.map((beat, i) => {
+  const strokes = beat.map(bol => `<span>${bol}</span>`).join('');
+  return `${i === 0 ? '' : i % 2 ? ' ' : ' | '}<strong>${strokes}</strong>`;
+}).join('');
+
+// The numbers in the melody examples are semitones from Sa.
+const guides = {
+  bhimpalasi: {
+    title: 'Raag Bhimpalasi', category: 'Melody',
+    body: `
+      <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#kafi">Kafi thaat</a>. It is typically performed in the late afternoon or early evening.</p>
+
+      <p>Sa is the home <a href="#swara">swara</a>. The Aaroha (ascent) skips Re and Dha. All swaras are present in the Avaroha (descent).</p>
+      <p><small>The synthesized audio examples below only sketch the swaras. Practitioners slide and bend between these swaras in a variety of ways.</small></p>
+      <div data-demo="up"></div>
+      <div data-demo="down"></div>
+      <div data-demo="phrase">
+        <p>Here are a few characteristic phrases that help identify Bhimpalasi. Tap a phrase to hear it on its own.</p>
+      </div>
+      <h3>Further Listening</h3>
+      <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
+      <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>
+      <a href="https://tanarang.com/raag-bheempalasi/" target="_blank" rel="noopener">More phrases and recordings on Tanarang</a>`,
+    related: ['raag', 'kafi', 'swara', 'omkarnath', 'ektaal', 'listening']
+  },
+  ektaal: {
+    title: 'Ektaal', category: 'Rhythm',
+    body: `
+      <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
+      <p>Its characteristic pattern uses the <a href="#tabla">tabla bols</a> (syllables) in the following order:</p>
+      <p class="bol-line">${ektaalBols}</p>
+      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
+      <div data-demo="cycle"></div>
+      <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
+    related: ['taal', 'teentaal', 'tabla', 'naman', 'vilambit', 'bhimpalasi']
+  },
+  anirudh: {
+    title: 'Anirudh Venkatesh', category: 'Cello',
+    body: `
+      <p>Anirudh is a Bengaluru-based music practitioner, composer and teacher.</p>
+      <p>After leaving his job at Flipkart to pursue music, Anirudh spent three years at a <a href="#lineage">gurukul</a>, and now learns Khayal from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.</p>
+      <p>He teaches voice, instruments, rhythm and composition, and shares musical experiments under the name Trianglehead.</p>
+      <a href="https://www.youtube.com/@trianglehead" target="_blank" rel="noopener">Watch Trianglehead on YouTube</a>
+      <a href="https://soundinsight.substack.com/" target="_blank" rel="noopener">Read Anirudh’s essays in Sound Insight</a>
+      <a href="https://trianglehead.in/bio" target="_blank" rel="noopener">Read his full bio</a>`,
+    related: ['cello', 'omkarnath', 'akhilesh', 'bhimpalasi', 'ektaal', 'hindustani-classical-music']
+  }
+};
+
+const examples = {
+  swaras: { label: 'All seven swaras', notes: [0, 2, 3, 5, 7, 9, 10], interactive: true },
+  up: { label: 'Aaroha · ascent', notes: [-2, 0, 3, 5, 7, 10, 12] },
+  down: { label: 'Avaroha · descent', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
+  phrase: {
+    label: 'Characteristic phrases',
+    phrases: [
+      [-2, 0],
+      [-5, -2, 0, 3, 5],
+      [3, 5, 7, 10, 9, 7],
+      [5, 7, 3],
+      [2, -2, 0, 5],
+      [7, 3, 5, 7, 10],
+      [7, 10, 12],
+      [10, 12, 15, 14, 12],
+      [12, 10, 9, 7],
+      [5, 3, 2, 0]
+    ]
+  },
+  cycle: { label: 'Two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats }
+};
+
+// Short programme notes for the first pass through the listening guides.
+function note(title, category, text, related, demo) {
+  // One newline breaks a line. A blank line starts a new paragraph.
+  const body = text.trim()
+    .replace(/\r\n?/g, '\n')
+    .split(/\n(?:[ \t]*\n)+/)
+    .map(paragraph => `<p>${paragraph.trim().replaceAll('\n', '<br>')}</p>`)
+    .join('\n');
+  return { title, category, body: demo ? body + `<div data-demo="${demo}"></div>` : body, related };
+}
+
+Object.assign(guides, {
+  'hindustani-classical-music': note('Hindustani Classical Music', 'Introduction',
+    `Hindustani classical music is an evolving musical tradition of the Indian subcontinent, tracing its roots back thousands of years.
+
+    At its core, it lays out an <a href="#improvisation">improvisational</a> framework based on two fundamental pillars: <a href="#raag">raag</a> and <a href="#taal">taal</a>. The raag is a melodic framework while the taal is a rhythmic framework.
+
+    Practitioners learn from <a href="#lineage">teachers</a>, and from each other, through listening and improvising.
+
+    In this concert, the musicians explore a raag called <a href="#bhimpalasi">Bhimpalasi</a> and two taals - <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
+    ['raag', 'taal', 'improvisation', 'lineage', 'listening']),
+  raag: note('Raag', 'Melody',
+    `A raag is the expression of emotion through melody. It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni.
+
+    A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's swaras. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
+
+    In this concert, the artists explore <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
+    ['bhimpalasi', 'swara', 'thaat', 'alaap', 'improvisation']),
+  swara: note('Swara', 'Melody',
+    `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
+
+    Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
+    ['bhimpalasi', 'raag', 'thaat', 'kafi'], 'swaras'),
+  thaat: note('Thaat', 'Melody',
+    `A thaat is a way of grouping <a href="#raag">raags</a> by the <a href="#swara">swaras</a> they use. Two raags can belong to the same thaat and still sound quite different.
+
+    In <a href="#hindustani-classical-music">Hindustani classical music</a>, there are ten thaats. Each raag belongs to one thaat.
+
+    Here are the seven swaras of the <a href="#kafi">Kafi thaat</a>, which is the parent thaat of <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
+    ['kafi', 'raag', 'bhimpalasi'], 'swaras'),
+  kafi: note('Kafi Thaat', 'Melody',
+    `Kafi is the name of the <a href="#thaat">thaat</a> to which <a href="#bhimpalasi">Raag Bhimpalasi</a> belongs. Other <a href="#raag">raags</a> in this thaat include Bageshree, Kafi, and Pilu.
+
+    These are the seven <a href="#swara">swaras</a> of the Kafi thaat. Tap a swara to hear it on its own.`,
+    ['thaat', 'bhimpalasi', 'raag']),
+  taal: note('Taal', 'Rhythm',
+    `Coming Soon...`,
+    ['ektaal', 'teentaal', 'tabla', 'improvisation']),
+  teentaal: note('Teentaal', 'Rhythm',
+    `Coming Soon...`,
+    ['taal', 'drut', 'tabla', 'ektaal']),
+  alaap: note('Alaap', 'Programme',
+    `Coming Soon...`,
+    ['bhimpalasi', 'improvisation', 'jor']),
+  jor: note('Jor', 'Programme',
+    `Coming Soon...`,
+    ['alaap', 'cello', 'veena', 'bandish']),
+  bandish: note('Bandish', 'Programme',
+    `Coming Soon...`,
+    ['vilambit', 'drut', 'improvisation']),
+  vilambit: note('Vilambit', 'Tempo',
+    `Coming Soon...`,
+    ['bandish', 'ektaal', 'drut']),
+  drut: note('Drut', 'Tempo',
+    `Coming Soon...`,
+    ['bandish', 'teentaal', 'vilambit']),
+  improvisation: note('Improvisation', 'Listening',
+    `Spontaneous creation using any and all materials at hand is the basis of improvisation. In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
+    ['jor', 'raag', 'taal', 'bandish']),
+  akhilesh: note('Akhilesh Magal', 'Veena',
+    `Coming Soon...`,
+    ['veena', 'omkarnath', 'anirudh', 'jor']),
+  naman: note('Naman Bafna', 'Tabla',
+    `Coming Soon...`,
+    ['tabla', 'kiran', 'ektaal', 'teentaal']),
+  omkarnath: note('Shri Omkarnath Havaldar', 'Guru',
+    `Coming Soon...`,
+    ['anirudh', 'akhilesh', 'lineage', 'nada-yoga', 'bhimpalasi']),
+  kiran: note('Shri Kiran Yavagal', 'Guru',
+    `Coming Soon...`,
+    ['naman', 'tabla', 'lineage']),
+  lineage: note('Musical lineage', 'Teachers',
+    `Coming Soon...`,
+    ['omkarnath', 'kiran', 'hindustani-classical-music']),
+  cello: note('Cello', 'Instrument',
+    `Coming Soon...`,
+    ['anirudh', 'veena', 'alaap']),
+  veena: note('Veena', 'Instrument',
+    `Coming Soon...`,
+    ['akhilesh', 'cello', 'tabla', 'jor']),
+  tabla: note('Tabla', 'Instrument',
+    `Coming Soon...`,
+    ['naman', 'taal', 'ektaal', 'teentaal']),
+  tanpura: note('Tanpura', 'Instrument',
+    `Coming Soon...`,
+    ['nada-yoga', 'omkarnath', 'bhimpalasi']),
+  bhakti: note('Bhakti', 'Poetry',
+    `Coming Soon...`,
+    ['bandish', 'nada-yoga']),
+  'nada-yoga': note('Nada Yoga', 'Poetry',
+    `Coming Soon...`,
+    ['ahata-nada', 'anahata-nada', 'tanpura', 'bhakti']),
+  'ahata-nada': note('Ahata Nada', 'Poetry',
+    `Coming Soon...`,
+    ['anahata-nada', 'nada-yoga', 'veena']),
+  'anahata-nada': note('Anahata Nada', 'Poetry',
+    `Coming Soon...`,
+    ['ahata-nada', 'nada-yoga', 'veena']),
+  listening: {
+    title: 'Recommended listening', category: 'Recordings',
+    body: `<p>Coming Soon...</p>`,
+    related: ['bhimpalasi', 'omkarnath', 'alaap', 'jor']
+  }
+});
+
+const guideGroups = [
+  ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
+  ['Melody and rhythm', ['swara', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
+  ['The programme', ['alaap', 'jor', 'bandish', 'vilambit', 'drut']],
+  ['The musicians', ['anirudh', 'akhilesh', 'naman']],
+  ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
+  ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
+  ['The poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]
+];
