@@ -132,12 +132,14 @@ Object.assign(guides, {
 In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the swaras of the raag as the aalaap unfolds.`,
     ['bhimpalasi', 'improvisation', 'jod']),
   jod: note('Jod', 'Programme',
-    `The jod is the natural extension of the aalaap, continuing the exploration of the raag, but with the addition of a rhythmic pulse.
+    `The jod is the natural extension of the aalaap, continuing the exploration of the raag, but with the addition of a steady rhythmic pulse.
 
 The jod, while still relatively slow, introduces the listener to rhythmic emphasis and phrasing.`,
     ['aalaap', 'cello', 'veena', 'bandish']),
   bandish: note('Bandish', 'Programme',
-    `Coming Soon...`,
+    `Bandish, meaning “binding together”, refers to a melodic composition in Hindustani classical music.
+
+Its name derives from the fact that it is a fixed composition set to (bound to) a raag, a taal and possibly some lines of poetry.`,
     ['vilambit', 'drut', 'improvisation']),
   vilambit: note('Vilambit', 'Tempo',
     `Coming Soon...`,
