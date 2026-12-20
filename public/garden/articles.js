@@ -102,7 +102,7 @@ Object.assign(guides, {
     A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's swaras. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
 
     In this concert, the artists explore <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
-    ['bhimpalasi', 'swara', 'thaat', 'alaap', 'improvisation']),
+    ['bhimpalasi', 'swara', 'thaat', 'aalaap', 'improvisation']),
   swara: note('Swara', 'Melody',
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
@@ -126,12 +126,14 @@ Object.assign(guides, {
   teentaal: note('Teentaal', 'Rhythm',
     `Coming Soon...`,
     ['taal', 'drut', 'tabla', 'ektaal']),
-  alaap: note('Alaap', 'Programme',
+  aalaap: note('Aalaap', 'Programme',
+    `The aalaap is a slow, meditative exploration of a raag at the start of a Hindustani classical performance.
+
+In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the swaras of the raag as the aalaap unfolds.`,
+    ['bhimpalasi', 'improvisation', 'jod']),
+  jod: note('Jod', 'Programme',
     `Coming Soon...`,
-    ['bhimpalasi', 'improvisation', 'jor']),
-  jor: note('Jor', 'Programme',
-    `Coming Soon...`,
-    ['alaap', 'cello', 'veena', 'bandish']),
+    ['aalaap', 'cello', 'veena', 'bandish']),
   bandish: note('Bandish', 'Programme',
     `Coming Soon...`,
     ['vilambit', 'drut', 'improvisation']),
@@ -143,10 +145,10 @@ Object.assign(guides, {
     ['bandish', 'teentaal', 'vilambit']),
   improvisation: note('Improvisation', 'Listening',
     `Spontaneous creation using any and all materials at hand is the basis of improvisation. In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
-    ['jor', 'raag', 'taal', 'bandish']),
+    ['jod', 'raag', 'taal', 'bandish']),
   akhilesh: note('Akhilesh Magal', 'Veena',
     `Coming Soon...`,
-    ['veena', 'omkarnath', 'anirudh', 'jor']),
+    ['veena', 'omkarnath', 'anirudh', 'jod']),
   naman: note('Naman Bafna', 'Tabla',
     `Coming Soon...`,
     ['tabla', 'kiran', 'ektaal', 'teentaal']),
@@ -161,12 +163,14 @@ Object.assign(guides, {
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
     `The cello is a string instrument that is played by drawing a bow across any of its four strings.
+
 It is relatively large in size, and can produce a range of swaras that overlaps substantially with that of the human voice.
+
 Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in Hindustani classical music.`,
-    ['anirudh', 'veena', 'alaap']),
+    ['anirudh', 'veena', 'aalaap']),
   veena: note('Veena', 'Instrument',
     `Coming Soon...`,
-    ['akhilesh', 'cello', 'tabla', 'jor']),
+    ['akhilesh', 'cello', 'tabla', 'jod']),
   tabla: note('Tabla', 'Instrument',
     `Coming Soon...`,
     ['naman', 'taal', 'ektaal', 'teentaal']),
@@ -188,16 +192,20 @@ Traditionally, the left hand’s fingers are used to press the string at various
   listening: {
     title: 'Recommended listening', category: 'Recordings',
     body: `<p>Coming Soon...</p>`,
-    related: ['bhimpalasi', 'omkarnath', 'alaap', 'jor']
+    related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
 });
 
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
   ['Melody and rhythm', ['swara', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
-  ['The programme', ['alaap', 'jor', 'bandish', 'vilambit', 'drut']],
+  ['The programme', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The musicians', ['anirudh', 'akhilesh', 'naman']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
   ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
   ['The poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]
 ];
+
+// Keep previously shared programme links working.
+guides.alaap = guides.aalaap;
+guides.jor = guides.jod;
