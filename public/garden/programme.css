@@ -147,8 +147,8 @@ address { font-style: normal; }
 .cover { padding-block: clamp(62px, 8vw, 104px); }
 .cover .divider { margin-block: 21px; width: 48%; }
 .crest { margin-bottom: 14px; }
-a { color: var(--wine); text-decoration: underline dotted var(--flower); text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
-a:hover { text-decoration-style: solid; }
+a { color: var(--wine); text-decoration: underline solid var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--wine); }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .hint { font-style: italic; margin: 16px 0 0; color: #655340; }
 .cover nav a, #reader footer a, #reader a[target] { display: inline-block; padding: 10px 4px; }
