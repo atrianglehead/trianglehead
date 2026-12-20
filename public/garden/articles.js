@@ -167,7 +167,7 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     `Coming Soon...`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
-    `The cello is a four-stringed instrument that is played by drawing a bow across any of its strings.
+    `The cello is a four-stringed instrument that is played by drawing a bow across its strings.
 
 It is relatively large in size, and can produce a range of <a href="#swara">swaras</a> that overlaps substantially with that of the human voice.
 
