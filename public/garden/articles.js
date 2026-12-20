@@ -132,7 +132,9 @@ Object.assign(guides, {
 In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the swaras of the raag as the aalaap unfolds.`,
     ['bhimpalasi', 'improvisation', 'jod']),
   jod: note('Jod', 'Programme',
-    `Coming Soon...`,
+    `The jod is the natural extension of the aalaap, continuing the exploration of the raag, but with the addition of a rhythmic pulse.
+
+The jod, while still relatively slow, introduces the listener to rhythmic emphasis and phrasing.`,
     ['aalaap', 'cello', 'veena', 'bandish']),
   bandish: note('Bandish', 'Programme',
     `Coming Soon...`,
