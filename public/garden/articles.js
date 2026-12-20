@@ -160,7 +160,7 @@ The jod, while still relatively slow, introduces the listener to rhythmic emphas
   kiran: note('Shri Kiran Yavagal', 'Guru',
     `Coming Soon...`,
     ['naman', 'tabla', 'lineage']),
-  lineage: note('Musical lineage', 'Teachers',
+  lineage: note('Guru-Shishya Parampara', 'Teachers',
     `Coming Soon...`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
