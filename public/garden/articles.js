@@ -93,7 +93,9 @@ Object.assign(guides, {
 
     At its core, it lays out an <a href="#improvisation">improvisational</a> framework based on two fundamental pillars: <a href="#raag">raag</a> and <a href="#taal">taal</a>. The raag is a melodic framework while the taal is a rhythmic framework.
 
-    Practitioners learn from <a href="#lineage">teachers</a>, and from each other, through listening and improvising.
+    Practitioners learn by listening to and being instructed by their teachers, traditionally in the <a href="#lineage">guru-shishya parampara</a>.
+
+    Learning through <a href="#improvisation">improvisation</a> forms a major part of a seeker’s musical journey, in addition to learning from the wider student community.
 
     In this concert, the musicians explore a raag called <a href="#bhimpalasi">Bhimpalasi</a> and two taals - <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
     ['raag', 'taal', 'improvisation', 'lineage', 'listening']),
