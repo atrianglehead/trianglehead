@@ -151,7 +151,7 @@ a { color: var(--wine); text-decoration: underline solid var(--gold); text-under
 a:hover { text-decoration-color: var(--wine); }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .hint { font-style: italic; margin: 16px 0 0; color: #655340; }
-.cover nav a, #reader footer a, #reader a[target] { display: inline-block; padding: 10px 4px; }
+.cover nav a, #reader footer a, #reader > a[target] { display: inline-block; padding: 10px 4px; }
 .cover nav a { text-decoration-style: solid; }
 h2 { scroll-margin-top: 24px; }
 .index { margin: 20px auto; max-width: 36em; }
@@ -176,8 +176,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader { overflow-y: auto; overscroll-behavior: contain; padding: 26px clamp(20px, 6vw, 42px) calc(36px + env(safe-area-inset-bottom)); }
 #reader h2 { text-transform: none; letter-spacing: 0; font-size: clamp(30px, 7vw, 40px); line-height: 1.15; }
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
-#reader footer a, #reader a[target] { display: block; padding-inline: 0; }
-#reader a[target]::after { content: ' ↗'; }
+#reader footer a, #reader > a[target] { display: block; padding-inline: 0; }
+#reader > a[target]::after { content: ' ↗'; }
 #reader footer { border-top: 1px solid var(--gold); margin-top: 24px; }
 #reader small { font-style: italic; color: #655340; font-size: 16px; }
 .demo { border-block-start: 1px solid #d9cbb6; padding: 14px 0; }
