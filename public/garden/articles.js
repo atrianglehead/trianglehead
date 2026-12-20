@@ -160,7 +160,9 @@ Object.assign(guides, {
     `Coming Soon...`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
-    `Coming Soon...`,
+    `The cello is a string instrument that is played by drawing a bow across any of its four strings.
+It is relatively large in size, and can produce a range of swaras that overlaps substantially with that of the human voice.
+Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in Hindustani classical music.`,
     ['anirudh', 'veena', 'alaap']),
   veena: note('Veena', 'Instrument',
     `Coming Soon...`,
