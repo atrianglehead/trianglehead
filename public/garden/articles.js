@@ -50,7 +50,7 @@ const guides = {
       <a href="https://soundinsight.substack.com/" target="_blank" rel="noopener">Read Anirudh’s essays in Sound Insight</a>
       <a href="https://www.instagram.com/a.trianglehead?evlk=MWVnaTZ3Znl5MGw1cA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Find Anirudh on Instagram</a>
       <a href="https://trianglehead.in/bio" target="_blank" rel="noopener">Read his full bio</a>`,
-    related: ['cello', 'omkarnath', 'akhilesh', 'bhimpalasi', 'ektaal', 'hindustani-classical-music']
+    related: ['cello', 'omkarnath', 'akhilesh', 'naman', 'bhimpalasi', 'ektaal', 'hindustani-classical-music']
   }
 };
 
