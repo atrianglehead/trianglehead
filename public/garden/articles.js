@@ -127,19 +127,19 @@ Object.assign(guides, {
     `Coming Soon...`,
     ['taal', 'drut', 'tabla', 'ektaal']),
   aalaap: note('Aalaap', 'Programme',
-    `The aalaap is a slow, meditative exploration of a raag at the start of a Hindustani classical performance.
+    `The aalaap is a slow, meditative exploration of a <a href="#raag">raag</a> at the start of a <a href="#hindustani-classical-music">Hindustani classical</a> performance.
 
-In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the swaras of the raag as the aalaap unfolds.`,
+In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the <a href="#swara">swaras</a> of the raag as the aalaap unfolds.`,
     ['bhimpalasi', 'improvisation', 'jod']),
   jod: note('Jod', 'Programme',
-    `The jod is the natural extension of the aalaap, continuing the exploration of the raag, but with the addition of a steady rhythmic pulse.
+    `The jod is the natural extension of the <a href="#aalaap">aalaap</a>, continuing the exploration of the <a href="#raag">raag</a>, but with the addition of a steady rhythmic pulse.
 
 The jod, while still relatively slow, introduces the listener to rhythmic emphasis and phrasing.`,
     ['aalaap', 'cello', 'veena', 'bandish']),
   bandish: note('Bandish', 'Programme',
-    `Bandish, meaning “binding together”, refers to a melodic composition in Hindustani classical music.
+    `Bandish, meaning “binding together”, refers to a melodic composition in <a href="#hindustani-classical-music">Hindustani classical music</a>.
 
-Its name derives from the fact that it is a fixed composition set to (bound to) a raag, a taal and possibly some lines of poetry.`,
+Its name derives from the fact that it is a fixed composition set to (bound to) a <a href="#raag">raag</a>, a <a href="#taal">taal</a> and possibly some lines of poetry.`,
     ['vilambit', 'drut', 'improvisation']),
   vilambit: note('Vilambit', 'Tempo',
     `Coming Soon...`,
@@ -168,9 +168,9 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
   cello: note('Cello', 'Instrument',
     `The cello is a string instrument that is played by drawing a bow across any of its four strings.
 
-It is relatively large in size, and can produce a range of swaras that overlaps substantially with that of the human voice.
+It is relatively large in size, and can produce a range of <a href="#swara">swaras</a> that overlaps substantially with that of the human voice.
 
-Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in Hindustani classical music.`,
+Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in <a href="#hindustani-classical-music">Hindustani classical music</a>.`,
     ['anirudh', 'veena', 'aalaap']),
   veena: note('Veena', 'Instrument',
     `Coming Soon...`,
