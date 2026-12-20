@@ -183,7 +183,7 @@ Traditionally, the left hand’s fingers are used to press the string at various
     `Coming Soon...`,
     ['naman', 'taal', 'ektaal', 'teentaal']),
   tanpura: note('Tanpura', 'Instrument',
-    `The tambura (or tanpura) is a four-stringed instrument played by plucking its strings with one’s fingers.
+    `The tanpura (or tambura) is a four-stringed instrument played by plucking its strings with one’s fingers.
 
 The special construction of the tanpura allows it to create a complex sonic soundscape that acts as the backdrop for a <a href="#hindustani-classical-music">Hindustani classical music</a> performance.
 
