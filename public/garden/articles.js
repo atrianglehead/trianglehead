@@ -166,7 +166,7 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     `Coming Soon...`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
-    `The cello is a string instrument that is played by drawing a bow across any of its four strings.
+    `The cello is a four-stringed instrument that is played by drawing a bow across any of its strings.
 
 It is relatively large in size, and can produce a range of <a href="#swara">swaras</a> that overlaps substantially with that of the human voice.
 
@@ -179,7 +179,11 @@ Traditionally, the left hand’s fingers are used to press the string at various
     `Coming Soon...`,
     ['naman', 'taal', 'ektaal', 'teentaal']),
   tanpura: note('Tanpura', 'Instrument',
-    `Coming Soon...`,
+    `The tambura (or tanpura) is a four-stringed instrument played by plucking its strings with one’s fingers.
+
+The special construction of the tanpura allows it to create a complex sonic soundscape that acts as the backdrop for a <a href="#hindustani-classical-music">Hindustani classical music</a> performance.
+
+The tuning and playing of a tanpura require a high degree of skill, with the smallest imprecision leading to a harsh, dissonant sound.`,
     ['nada-yoga', 'omkarnath', 'bhimpalasi']),
   bhakti: note('Bhakti', 'Poetry',
     `Coming Soon...`,
