@@ -108,7 +108,10 @@ Object.assign(guides, {
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
     Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
-    ['bhimpalasi', 'raag', 'thaat', 'kafi'], 'swaras'),
+    ['bhimpalasi', 'raag', 'thaat', 'kafi', 'samvaad'], 'swaras'),
+  samvaad: note('Samvaad', 'Melody',
+    `Samvaad occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>. It means “to speak in unison” or “to converse” and refers to the experience of a practitioner’s swara and the sound of the tanpura uniting into one musical whole.`,
+    ['swara', 'tanpura', 'raag', 'nada-yoga']),
   thaat: note('Thaat', 'Melody',
     `A thaat is a way of grouping <a href="#raag">raags</a> by the <a href="#swara">swaras</a> they use. Two raags can belong to the same thaat and still sound quite different.
 
@@ -184,8 +187,10 @@ Traditionally, the left hand’s fingers are used to press the string at various
 
 The special construction of the tanpura allows it to create a complex sonic soundscape that acts as the backdrop for a <a href="#hindustani-classical-music">Hindustani classical music</a> performance.
 
-The tuning and playing of a tanpura require a high degree of skill, with the smallest imprecision leading to a harsh, dissonant sound.`,
-    ['nada-yoga', 'omkarnath', 'bhimpalasi']),
+The tuning and playing of a tanpura require a high degree of skill, with the smallest imprecision leading to a harsh, dissonant sound.
+
+The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura in the course of exploring a <a href="#raag">raag</a>.`,
+    ['samvaad', 'swara', 'raag', 'nada-yoga', 'omkarnath', 'bhimpalasi']),
   bhakti: note('Bhakti', 'Poetry',
     `Coming Soon...`,
     ['bandish', 'nada-yoga']),
@@ -207,7 +212,7 @@ The tuning and playing of a tanpura require a high degree of skill, with the sma
 
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and rhythm', ['swara', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
+  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
   ['The programme', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The musicians', ['anirudh', 'akhilesh', 'naman']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
