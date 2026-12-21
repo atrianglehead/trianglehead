@@ -369,26 +369,35 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
 #listen h2 { text-wrap: balance; text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
 #listen p { font-style: italic; color: #655340; }
-#listen .demo { border: none; padding: 0; }
-#listen .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
-#listen .swara-keys button {
+#listen .demo, .scales .demo { border: none; padding: 0; }
+.scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
+.scales .swara-keys button {
   display: grid;
   place-content: center;
-  flex: 0 0 min(68px, (100vw - 8px - 7 * var(--key-gap)) / 8);
+  flex: 0 0 min(68px, (100% - 7 * var(--key-gap)) / 8);
   min-width: 0;
   aspect-ratio: 1;
   padding: 0;
   border-radius: 50%;
   font-size: clamp(17px, 3vw, 23px);
 }
-#listen button:hover { border-color: var(--wine); }
-#listen .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
+#listen button:hover, .scales button:hover { border-color: var(--wine); }
+#listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
 #listen small { display: block; color: #655340; font-style: italic; }
 .scales {
   --key-gap: clamp(2px, 5vw - 18px, 20px);
   display: grid;
   gap: 16px;
   margin: 20px -12px;
+  text-align: center;
+}
+#reader .scales {
+  --key-gap: clamp(2px, 5vw - 18px, 8px);
+  margin-inline: -20px;
+}
+#reader .scales .swara-keys button {
+  min-height: 0;
+  font-size: clamp(15px, 4.3vw, 20px);
 }
 
 #listen details { border-block: 1px solid #d9cbb6; margin-bottom: 16px; }
@@ -421,10 +430,10 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   .intro { padding-bottom: 18px; }
   .intro p:nth-child(2) { margin-inline: auto; max-width: 78%; }
   .intro .divider { margin-block: 6px; }
-  #listen .swara-keys button { min-height: 0; font-size: clamp(15px, 4.3vw, 20px); }
+  .scales .swara-keys button { min-height: 0; font-size: clamp(15px, 4.3vw, 20px); }
 
 }
 @media (min-width: 1050px) and (min-height: 800px) {
   .cover { position: sticky; top: min(72px, 100dvh - 1120px); }
 }
-#listen .swara-keys u { text-underline-offset: .2em; }
+.scales .swara-keys u { text-underline-offset: .2em; }

@@ -18,8 +18,10 @@ const guides = {
 
       <p>Sa is the home <a href="#swara">swara</a>. The Aaroha (ascent) skips Re and Dha. All swaras are present in the Avaroha (descent).</p>
       <p><small>The synthesized audio examples below only sketch the swaras. Practitioners slide and bend between these swaras in a variety of ways.</small></p>
-      <div data-demo="up"></div>
-      <div data-demo="down"></div>
+      <div class="scales">
+        <div data-demo="up"></div>
+        <div data-demo="down"></div>
+      </div>
       <div data-demo="phrase">
         <p>Here are a few characteristic phrases that help identify Bhimpalasi. Tap a phrase to hear it on its own.</p>
       </div>
