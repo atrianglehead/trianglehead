@@ -394,6 +394,14 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen button:hover, .scales button:hover { border-color: var(--wine); }
 #listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
+#listen .scales .play-all:not(.playing)::before {
+  content: "";
+  display: inline-block;
+  border-block: .4em solid transparent;
+  border-left: .68em solid currentColor;
+  margin-right: .5em;
+  vertical-align: -.07em;
+}
 #listen small { display: block; color: #655340; font-style: italic; }
 .scales {
   --key-gap: clamp(2px, 5vw - 18px, 20px);

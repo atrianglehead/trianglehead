@@ -118,7 +118,10 @@ function stopAudio() {
   cancelAnimationFrame(frame);
   player.pause();
   URL.revokeObjectURL(player.src);
-  if (label !== null) button.textContent = label;
+  if (label !== null) {
+    button.textContent = label;
+    button.classList.remove('playing');
+  }
   button.removeAttribute('aria-pressed');
   container.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
 }
@@ -158,7 +161,10 @@ async function play(container, example, button) {
       player.defaultPlaybackRate = player.playbackRate = ektaalTempo / ektaalBaseTempo;
     }
     if (individual) button.setAttribute('aria-pressed', 'true');
-    else button.textContent = 'Stop';
+    else {
+      button.textContent = 'Stop';
+      button.classList.add('playing');
+    }
     await player.play();
 
     let active;
@@ -215,6 +221,7 @@ function setupDemo(container) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
     const all = container.querySelector('.play-all');
+    if (scale && container.closest('#listen')) all.textContent = 'Play ' + example.label.split(' · ')[0];
     all.onclick = () => play(container, example, all);
     return;
   }
