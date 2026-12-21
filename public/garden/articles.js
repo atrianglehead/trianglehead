@@ -23,7 +23,8 @@ const guides = {
         <div data-demo="down"></div>
       </div>
       <div data-demo="phrase">
-        <p>Here are a few characteristic phrases that help identify Bhimpalasi. Tap a phrase to hear it.</p>
+        <h3>The Language of Bhimpalasi</h3>
+        <p>Tap a phrase to hear it.</p>
       </div>
       <h3>Further Listening</h3>
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
@@ -61,7 +62,7 @@ const examples = {
   up: { label: 'Aaroha · ascent', notes: [-2, 0, 3, 5, 7, 10, 12] },
   down: { label: 'Avaroha · descent', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
   phrase: {
-    label: 'Characteristic phrases',
+    label: 'The Language of Bhimpalasi',
     phrases: [
       [-2, 0],
       [-5, -2, 0, 3, 5],
