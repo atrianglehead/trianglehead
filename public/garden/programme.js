@@ -26,7 +26,7 @@ const bolSounds = {
   Dha: { offset: -17, decay: 9, gain: .18, brightness: .55, saGain: .57, lowSaGain: .29 },
   Ge: { offset: -17, decay: 7, gain: .18, brightness: .37, saGain: .57 },
   Tu: { offset: 2, decay: 6, gain: .45, brightness: .33, lowSaGain: .29 },
-  Na: { offset: 0, decay: 12, gain: .40, brightness: .12, upperOctave: .32 },
+  Na: { offset: 0, decay: 6, gain: .40, brightness: .12, upperOctave: .32 },
   Ti:  dryStroke(.96, .45, 130, .49),
   Ra:  dryStroke(.61, 1.5,  80, .59),
   Ki:  dryStroke(.80, .30, 195, .66),
