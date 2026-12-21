@@ -31,7 +31,7 @@ const guides = {
     title: 'Ektaal', category: 'Rhythm',
     body: `
       <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
-      <p>Its characteristic pattern uses the <a href="#tabla">tabla bols</a> (syllables) in the following order:</p>
+      <p>Its characteristic pattern uses the <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
@@ -131,7 +131,7 @@ Object.assign(guides, {
   taal: note('Taal', 'Rhythm',
     `A taal is an expression of time through cyclic action. The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali).
 
-    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called <a href="#ektaal">maatras</a>.
+    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
 
     In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as <a href="#ektaal">Dha, Dhin, Kat, Ta, Na, Ge</a>, etc.
 
