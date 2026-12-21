@@ -53,9 +53,9 @@ const guides = {
 };
 
 const examples = {
-  swaras: { label: 'All seven swaras', notes: [0, 2, 3, 5, 7, 9, 10], interactive: true },
-  up: { label: 'Aaroha · ascent', notes: [-2, 0, 3, 5, 7, 10, 12] },
-  down: { label: 'Avaroha · descent', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
+  swaras: { label: 'all seven swaras', notes: [0, 2, 3, 5, 7, 9, 10], interactive: true },
+  up: { label: 'Aaroha', notes: [-2, 0, 3, 5, 7, 10, 12] },
+  down: { label: 'Avaroha', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
   phrase: {
     label: 'The Language of Bhimpalasi',
     phrases: [
@@ -73,7 +73,7 @@ const examples = {
       [5, 3, 2, 0]
     ]
   },
-  cycle: { label: 'Two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats }
+  cycle: { label: 'two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats }
 };
 
 // Short programme notes for the first pass through the listening guides.

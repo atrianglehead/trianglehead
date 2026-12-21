@@ -216,12 +216,11 @@ function setupDemo(container) {
     });
     const prompt = scale ? '' : '<p class="listening-prompt">Tap a swara to hear it.</p>';
     container.innerHTML = `${prompt}<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
-      <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}`;
+      <button type="button" class="play-all">Play ${example.label}</button>${status}`;
     for (const key of container.querySelectorAll('[data-swara]')) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
     const all = container.querySelector('.play-all');
-    if (scale && container.closest('#listen')) all.textContent = 'Play ' + example.label.split(' · ')[0];
     all.onclick = () => play(container, example, all);
     return;
   }
@@ -234,7 +233,7 @@ function setupDemo(container) {
     container.insertAdjacentHTML('beforeend', `
       <p class="listening-prompt">Tap a phrase to hear it.</p>
       <div class="sequence phrase-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
-      <button type="button" class="play-all">▸ Play all ${keys.length} phrases</button>${status}`);
+      <button type="button" class="play-all">Play all ${keys.length} phrases</button>${status}`);
     for (const key of container.querySelectorAll('[data-phrase]')) {
       key.onclick = () => play(container, { notes: example.phrases[key.dataset.phrase] }, key);
     }
@@ -253,7 +252,7 @@ function setupDemo(container) {
     }).join('');
   }
   container.className = 'demo';
-  container.insertAdjacentHTML('beforeend', `<button type="button">▸ Play · ${example.label}</button>
+  container.insertAdjacentHTML('beforeend', `<button type="button">Play ${example.label}</button>
     <div class="sequence ${example.gestures ? 'rhythm' : ''}">${sequence}</div>${status}`);
   if (example.beats) {
     container.prepend(container.querySelector('.rhythm'));

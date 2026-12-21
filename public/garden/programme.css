@@ -394,7 +394,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen button:hover, .scales button:hover { border-color: var(--wine); }
 #listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
-#listen .scales .play-all:not(.playing)::before {
+.demo > button:not(.playing)::before {
   content: "";
   display: inline-block;
   border-block: .4em solid transparent;
