@@ -376,7 +376,7 @@ body { background: var(--paper); }
   padding: 13px 0 11px;
   border-bottom: 2px solid transparent;
 }
-.chapters a:is(:hover, [aria-current]) { border-color: var(--wine); }
+.chapters a[aria-current] { border-color: var(--wine); }
 body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen, #explore, #programme, #concert-programme, #about-raag { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
