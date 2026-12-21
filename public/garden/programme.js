@@ -5,7 +5,6 @@ const names = { '-5': 'P̣a', '-2': 'Ṇi', 0: 'Sa', 2: 'Re', 3: 'Ga', 5: 'Ma', 
 // All concert examples share one tonic, with equal-tempered semitone offsets.
 const saHz = 440 * 2 ** (-10 / 12); // B3
 const pitchHz = semitones => saHz * 2 ** (semitones / 12);
-const baseTempo = 20;
 
 let playback;
 
@@ -70,7 +69,7 @@ function makeClip(example) {
   const rhythm = !!example.beats;
   // Each phrase break occupies one silent step in both the audio and the notation.
   const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
-  const interval = rhythm ? 60 / baseTempo : notes.length === 1 ? 1.4 : 0.52;
+  const interval = rhythm ? 60 / example.baseTempo : notes.length === 1 ? 1.4 : 0.52;
   const count = rhythm ? example.beats.length * (example.maatra == null ? 2 : 1) : notes.length;
   const rate = rhythm ? 24000 : 22000;
   const length = Math.round(rate * interval);
@@ -160,7 +159,7 @@ async function play(container, example, button) {
     if (example.beats) {
       // The playhead and highlights share the same clock even when the tempo changes.
       player.preservesPitch = true;
-      player.defaultPlaybackRate = player.playbackRate = container.querySelector('input').valueAsNumber / baseTempo;
+      player.defaultPlaybackRate = player.playbackRate = container.querySelector('input').valueAsNumber / example.baseTempo;
     }
     if (individual) button.setAttribute('aria-pressed', 'true');
     else {
@@ -262,18 +261,18 @@ function setupDemo(container) {
     container.prepend(container.querySelector('.rhythm'));
     container.querySelector('[role=status]').insertAdjacentHTML('beforebegin', `
       <label class="tempo">Slower
-        <input type="range" min="16" max="23" step="1" value="${example.tempo ?? baseTempo}" aria-label="${example.name} tempo">
+        <input type="range" min="${example.minTempo}" max="${example.maxTempo}" step="1" value="${example.tempo ?? example.baseTempo}" aria-label="${example.name} tempo">
         Faster
       </label>`);
     for (const key of container.querySelectorAll('[data-maatra]')) {
       const maatra = Number(key.dataset.maatra);
-      key.onclick = () => play(container, { beats: [example.beats[maatra]], maatra }, key);
+      key.onclick = () => play(container, { ...example, beats: [example.beats[maatra]], maatra }, key);
     }
     const slider = container.querySelector('input');
     slider.oninput = () => {
       example.tempo = slider.valueAsNumber;
       if (playback?.container === container) {
-        playback.player.playbackRate = example.tempo / baseTempo;
+        playback.player.playbackRate = example.tempo / example.baseTempo;
       }
     };
   }

@@ -38,7 +38,7 @@ const guides = {
     title: 'Ektaal', category: 'Rhythm',
     body: `
       <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
-      <p>Its characteristic pattern uses <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
+      <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
@@ -80,8 +80,8 @@ const examples = {
       [5, 3, 2, 0]
     ]
   },
-  cycle: { name: 'Ektaal', label: 'two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats },
-  teentaal: { name: 'Teentaal', label: 'two cycles of Teentaal', gestures: ['Clap', 'Clap', 'Wave', 'Clap'], beats: teentaalBeats }
+  cycle: { name: 'Ektaal', minTempo: 16, maxTempo: 23, baseTempo: 20, label: 'two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats },
+  teentaal: { name: 'Teentaal', minTempo: 160, maxTempo: 180, baseTempo: 170, label: 'two cycles of Teentaal', gestures: ['Clap', 'Clap', 'Wave', 'Clap'], beats: teentaalBeats }
 };
 
 // Short programme notes for the first pass through the listening guides.
@@ -151,7 +151,7 @@ Object.assign(guides, {
     title: 'Teentaal', category: 'Rhythm',
     body: `
       <p>Teentaal is a <a href="#taal">taal</a> consisting of sixteen maatras (beats), arranged in four groups of four. Each maatra can be subdivided into smaller units.</p>
-      <p>Its characteristic pattern uses <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
+      <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="teentaal"></div>
       <p><small>Compare Dhin on the second maatra with Tin on the tenth. In this example, Tin is Dhin without the bass note. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
