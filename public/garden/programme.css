@@ -218,7 +218,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .rhythm div { gap: 4px; }
 .rhythm button:hover { border-color: var(--wine); }
 .rhythm button.active { background: var(--wine); color: var(--paper); }
-.rhythm b { font-size: .94em; font-weight: normal; }
+.rhythm b { display: block; font-size: .94em; font-weight: normal; }
 @media (min-width: 680px) {
   dialog { width: 580px; margin: auto; height: 84dvh; border-radius: 12px; }
 }
