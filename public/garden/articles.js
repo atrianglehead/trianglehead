@@ -100,7 +100,7 @@ Object.assign(guides, {
     In this concert, the musicians explore a raag called <a href="#bhimpalasi">Bhimpalasi</a> and two taals - <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
     ['raag', 'taal', 'improvisation', 'lineage', 'listening']),
   raag: note('Raag', 'Melody',
-    `A raag is the expression of emotion through melody. It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni.
+    `A raag is the expression of emotion through melody. It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni. Sa is the home swara, serving as a resting place in almost every raag.
 
     A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's swaras. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
 
@@ -129,7 +129,15 @@ Object.assign(guides, {
     These are the seven <a href="#swara">swaras</a> of the Kafi thaat. Tap a swara to hear it on its own.`,
     ['thaat', 'bhimpalasi', 'raag']),
   taal: note('Taal', 'Rhythm',
-    `Coming Soon...`,
+    `A taal is an expression of time through cyclic action. The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali).
+
+    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
+
+    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
+
+    The first maatra of a taal is called the sam, and is the home maatra of the taal. While <a href="#improvisation">improvising</a> within a taal, a practitioner aims to return to the sam using the primary refrain (mukhda) of the <a href="#bandish">composition</a>.
+
+    In this concert, the artists explore two taals: <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
     ['ektaal', 'teentaal', 'tabla', 'improvisation']),
   teentaal: note('Teentaal', 'Rhythm',
     `Coming Soon...`,
