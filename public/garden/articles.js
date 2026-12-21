@@ -154,7 +154,7 @@ Object.assign(guides, {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="teentaal"></div>
-      <p><small>Compare Dhin on the second maatra with Tin on the tenth. In this example, Tin is Dhin without the bass note. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
+      <p><small>Compare Dhin on the second maatra with Tin on the tenth. In this example, Tin uses only the highest Sa in Dhin. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/teentaal">Explore the tabla pattern on Tabla Focus</a>`,
     related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'drut', 'bhimpalasi']
   },
