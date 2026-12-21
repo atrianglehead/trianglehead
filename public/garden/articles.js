@@ -133,7 +133,7 @@ Object.assign(guides, {
 
     A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
 
-    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as <a href="#ektaal">Dha, Dhin, Kat, Ta, Na, Ge</a>, etc.
+    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
 
     The first maatra of a taal is called the sam, and is the home maatra of the taal. While <a href="#improvisation">improvising</a> within a taal, a practitioner aims to return to the sam using the primary refrain (mukhda) of the <a href="#bandish">composition</a>.
 
