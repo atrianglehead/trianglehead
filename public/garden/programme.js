@@ -67,7 +67,7 @@ function makeClip(example) {
   // Each phrase break occupies one silent step in both the audio and the notation.
   const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
   const interval = rhythm ? 60 / ektaalBaseTempo : notes.length === 1 ? 1.4 : 0.52;
-  const count = rhythm ? 2 * example.beats.length : notes.length;
+  const count = rhythm ? example.beats.length * (example.maatra == null ? 2 : 1) : notes.length;
   const rate = rhythm ? 24000 : 22000;
   const length = Math.round(rate * interval);
   const bytes = count * length * 2;
@@ -130,7 +130,8 @@ async function play(container, example, button) {
   const player = new Audio();
   const single = button.hasAttribute('data-swara');
   const phrase = button.hasAttribute('data-phrase');
-  const label = single || phrase ? null : button.textContent;
+  const individual = single || phrase || example.maatra != null;
+  const label = individual ? null : button.textContent;
   const session = { player, button, label, container };
   playback = session;
   function failed() {
@@ -141,7 +142,7 @@ async function play(container, example, button) {
   try {
     const { interval, notes, blob } = makeClip(example);
     container.querySelector('[role=status]').textContent = '';
-    const symbols = single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara]');
+    const symbols = single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara], .rhythm button');
     // Use the same rests as the audio, without consuming a written swara.
     let next = 0;
     const steps = notes ? notes.map(note => note === null ? null : symbols[next++]) : symbols;
@@ -155,24 +156,24 @@ async function play(container, example, button) {
       player.preservesPitch = true;
       player.defaultPlaybackRate = player.playbackRate = ektaalTempo / ektaalBaseTempo;
     }
-    if (single || phrase) button.setAttribute('aria-pressed', 'true');
+    if (individual) button.setAttribute('aria-pressed', 'true');
     else button.textContent = 'Stop';
     await player.play();
 
-    const bolLine = example.beats ? reader.querySelectorAll('.bol-line strong') : [];
+    const bolLine = example.beats ? reader.querySelectorAll('.bol-line button') : [];
     let active;
     let activeStroke;
     function highlight() {
       if (playback !== session) return;
       const position = player.currentTime / interval;
       const index = Math.floor(position) % steps.length;
-      const step = steps[index];
+      const step = steps[example.maatra ?? index];
       if (step !== active) {
         active?.classList.remove('active');
         step?.classList.add('active');
         active = step;
       }
-      const beat = bolLine[index];
+      const beat = bolLine[example.maatra ?? index];
       if (beat) {
         const stroke = beat.children[Math.floor((position % 1) * beat.children.length)];
         if (stroke !== activeStroke) {
@@ -239,7 +240,7 @@ function setupDemo(container) {
   } else {
     sequence = example.gestures.map((gesture, i) => {
       const beats = example.beats.slice(2*i, 2*i + 2).map((strokes, j) =>
-        `<span>${2 * i + j + 1} <b>${strokes.join('')}</b></span>`).join('');
+        `<button type="button" data-maatra="${2 * i + j}" aria-label="Play maatra ${2 * i + j + 1}, ${strokes.join(' ')}">${2 * i + j + 1} <b>${strokes.join('')}</b></button>`).join('');
       return `<div><small>${gesture}</small>${beats}</div>`;
     }).join('');
   }
@@ -252,6 +253,10 @@ function setupDemo(container) {
         <input type="range" min="16" max="23" step="1" value="${ektaalTempo}" aria-label="Ektaal tempo">
         Faster
       </label>`);
+    for (const key of reader.querySelectorAll('[data-maatra]')) {
+      const maatra = Number(key.dataset.maatra);
+      key.onclick = () => play(container, { beats: [example.beats[maatra]], maatra }, key);
+    }
     const slider = container.querySelector('input');
     slider.oninput = () => {
       ektaalTempo = slider.valueAsNumber;

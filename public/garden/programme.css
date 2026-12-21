@@ -185,8 +185,15 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sequence { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
 .sequence span { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; border-radius: 50%; }
 .sequence .active { background: var(--wine); color: white; font-weight: bold; }
-.bol-line strong { white-space: nowrap; }
-.bol-line strong:has(.active) { background: #f4eadc; }
+.bol-line button {
+  white-space: nowrap;
+  padding-inline: 4px;
+  font-weight: bold;
+  color: var(--wine);
+  text-decoration: underline var(--gold);
+  text-underline-offset: .22em;
+}
+.bol-line button:has(.active), .bol-line button:hover { background: #f4eadc; }
 .bol-line .active { background: var(--wine); color: var(--paper); border-radius: 3px; }
 .rhythm {
   display: grid;
@@ -200,7 +207,17 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   border-top: 1px solid var(--gold);
 }
 .rhythm small { grid-column: 1 / -1; padding-block: 3px; }
-.rhythm span { width: 100%; height: auto; border-radius: 8px; padding-block: 4px; line-height: 1.4; }
+.rhythm button {
+  background: transparent;
+  color: var(--wine);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 4px 0;
+  line-height: 1.4;
+}
+.rhythm div { gap: 4px; }
+.rhythm button:hover { border-color: var(--wine); }
+.rhythm button.active { background: var(--wine); color: var(--paper); }
 .rhythm b { font-size: .94em; font-weight: normal; }
 @media (min-width: 680px) {
   dialog { width: 580px; margin: auto; height: 84dvh; border-radius: 12px; }
