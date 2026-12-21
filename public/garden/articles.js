@@ -25,7 +25,7 @@ const guides = {
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
       <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>
       <a href="https://tanarang.com/raag-bheempalasi/" target="_blank" rel="noopener">More phrases and recordings on Tanarang</a>`,
-    related: ['raag', 'kafi', 'swara', 'omkarnath', 'ektaal', 'listening']
+    related: ['raag', 'kafi', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
   },
   ektaal: {
     title: 'Ektaal', category: 'Rhythm',
@@ -36,14 +36,14 @@ const guides = {
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
-    related: ['taal', 'teentaal', 'tabla', 'naman', 'vilambit', 'bhimpalasi']
+    related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'vilambit', 'bhimpalasi']
   },
   anirudh: {
     title: 'Anirudh Venkatesh', category: 'Cello',
     body: `
       <p>Anirudh is a Bengaluru-based music practitioner, composer and teacher.</p>
       <p>After leaving his job at Flipkart to pursue music, Anirudh spent three years at a <a href="#lineage">gurukul</a>, and now learns Khayal from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.</p>
-      <p>He teaches voice, instruments, rhythm and composition, and shares musical experiments under the name <a href="https://trianglehead.in/" target="_blank" rel="noopener">Trianglehead</a>.</p>
+      <p>He teaches voice, instruments, <a href="#taal">rhythm</a> and <a href="#bandish">composition</a>, and shares musical experiments under the name <a href="https://trianglehead.in/" target="_blank" rel="noopener">Trianglehead</a>.</p>
       <a href="https://www.youtube.com/@trianglehead" target="_blank" rel="noopener">Watch Trianglehead on YouTube</a>
       <a href="https://soundinsight.substack.com/" target="_blank" rel="noopener">Read Anirudh’s essays in Sound Insight</a>
       <a href="https://www.instagram.com/a.trianglehead?evlk=MWVnaTZ3Znl5MGw1cA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Find Anirudh on Instagram</a>
@@ -98,19 +98,19 @@ Object.assign(guides, {
     Learning through <a href="#improvisation">improvisation</a> forms a major part of a seeker’s musical journey, in addition to learning from the wider student community.
 
     In this concert, the musicians explore a raag called <a href="#bhimpalasi">Bhimpalasi</a> and two taals - <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
-    ['raag', 'taal', 'improvisation', 'lineage', 'listening']),
+    ['raag', 'taal', 'improvisation', 'lineage', 'bhimpalasi', 'bandish', 'listening']),
   raag: note('Raag', 'Melody',
     `A raag is the expression of emotion through melody. It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni. Sa is the home swara, serving as a resting place in almost every raag.
 
-    A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's swaras. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
+    A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's <a href="#swara">swaras</a>. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
 
     In this concert, the artists explore <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
-    ['bhimpalasi', 'swara', 'thaat', 'aalaap', 'improvisation']),
+    ['bhimpalasi', 'swara', 'thaat', 'aalaap', 'bandish', 'improvisation']),
   swara: note('Swara', 'Melody',
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
     Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
-    ['bhimpalasi', 'raag', 'thaat', 'kafi', 'samvaad'], 'swaras'),
+    ['bhimpalasi', 'raag', 'thaat', 'kafi', 'samvaad', 'tanpura'], 'swaras'),
   samvaad: note('Samvaad', 'Melody',
     `Samvaad, which means “to speak in unison” or “to converse,” occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>.
 
@@ -133,12 +133,12 @@ Object.assign(guides, {
 
     A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
 
-    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
+    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as <a href="#ektaal">Dha, Dhin, Kat, Ta, Na, Ge</a>, etc.
 
     The first maatra of a taal is called the sam, and is the home maatra of the taal. While <a href="#improvisation">improvising</a> within a taal, a practitioner aims to return to the sam using the primary refrain (mukhda) of the <a href="#bandish">composition</a>.
 
     In this concert, the artists explore two taals: <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
-    ['ektaal', 'teentaal', 'tabla', 'improvisation']),
+    ['ektaal', 'teentaal', 'tabla', 'bandish', 'improvisation']),
   teentaal: note('Teentaal', 'Rhythm',
     `Coming Soon...`,
     ['taal', 'drut', 'tabla', 'ektaal']),
@@ -146,17 +146,17 @@ Object.assign(guides, {
     `The aalaap is a slow, meditative exploration of a <a href="#raag">raag</a> at the start of a <a href="#hindustani-classical-music">Hindustani classical</a> performance.
 
 In the absence of any rhythmic pulse or accompaniment, the listener is invited to dwell on the <a href="#swara">swaras</a> of the raag as the aalaap unfolds.`,
-    ['bhimpalasi', 'improvisation', 'jod']),
+    ['bhimpalasi', 'swara', 'tanpura', 'improvisation', 'jod']),
   jod: note('Jod', 'Programme',
     `The jod is the natural extension of the <a href="#aalaap">aalaap</a>, continuing the exploration of the <a href="#raag">raag</a>, but with the addition of a steady rhythmic pulse.
 
 The jod, while still relatively slow, introduces the listener to rhythmic emphasis and phrasing.`,
-    ['aalaap', 'cello', 'veena', 'bandish']),
+    ['aalaap', 'bhimpalasi', 'improvisation', 'cello', 'veena', 'bandish']),
   bandish: note('Bandish', 'Programme',
     `Bandish, meaning “binding together”, refers to a melodic composition in <a href="#hindustani-classical-music">Hindustani classical music</a>.
 
 Its name derives from the fact that it is a fixed composition set to (bound to) a <a href="#raag">raag</a>, a <a href="#taal">taal</a> and possibly some lines of poetry.`,
-    ['vilambit', 'drut', 'improvisation']),
+    ['vilambit', 'drut', 'bhimpalasi', 'ektaal', 'teentaal', 'improvisation']),
   vilambit: note('Vilambit', 'Tempo',
     `Coming Soon...`,
     ['bandish', 'ektaal', 'drut']),
@@ -167,7 +167,7 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     `Spontaneous creation using any and all materials at hand is the basis of improvisation.
 
     In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
-    ['jod', 'raag', 'taal', 'bandish']),
+    ['aalaap', 'jod', 'raag', 'taal', 'bandish']),
   akhilesh: note('Akhilesh Magal', 'Veena',
     `Coming Soon...`,
     ['veena', 'omkarnath', 'anirudh', 'pranav', 'jod']),
@@ -192,7 +192,7 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
 It is relatively large in size, and can produce a range of <a href="#swara">swaras</a> that overlaps substantially with that of the human voice.
 
 Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in <a href="#hindustani-classical-music">Hindustani classical music</a>.`,
-    ['anirudh', 'veena', 'aalaap']),
+    ['anirudh', 'veena', 'aalaap', 'jod', 'swara']),
   veena: note('Veena', 'Instrument',
     `Coming Soon...`,
     ['akhilesh', 'cello', 'tabla', 'jod']),
