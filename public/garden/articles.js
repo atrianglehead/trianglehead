@@ -31,7 +31,7 @@ const guides = {
     title: 'Ektaal', category: 'Rhythm',
     body: `
       <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
-      <p>Its characteristic pattern uses the <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
+      <p>Its characteristic pattern uses <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
