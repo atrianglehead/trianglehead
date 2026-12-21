@@ -216,7 +216,7 @@ function setupDemo(container) {
     });
     container.innerHTML = `<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
       <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}
-      ${scale ? '' : '<small>Synthesized tones.</small>'}`;
+      ${scale || location.hash === '#swara' ? '' : '<small>Synthesized tones.</small>'}`;
     for (const key of container.querySelectorAll('[data-swara]')) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
