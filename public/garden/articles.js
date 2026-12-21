@@ -112,7 +112,9 @@ Object.assign(guides, {
     Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
     ['bhimpalasi', 'raag', 'thaat', 'kafi', 'samvaad'], 'swaras'),
   samvaad: note('Samvaad', 'Melody',
-    `Samvaad occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>. It means “to speak in unison” or “to converse” and refers to the experience of a practitioner’s swara and the sound of the tanpura uniting into one musical whole.`,
+    `Samvaad, which means “to speak in unison” or “to converse,” occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>.
+
+    It is generally perceived as the practitioner’s swara uniting with the sound of the tanpura to create a larger musical whole.`,
     ['swara', 'tanpura', 'raag', 'nada-yoga']),
   thaat: note('Thaat', 'Melody',
     `A thaat is a way of grouping <a href="#raag">raags</a> by the <a href="#swara">swaras</a> they use. Two raags can belong to the same thaat and still sound quite different.
