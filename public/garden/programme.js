@@ -5,8 +5,8 @@ const names = { '-5': 'P̣a', '-2': 'Ṇi', 0: 'Sa', 2: 'Re', 3: 'Ga', 5: 'Ma', 
 // All concert examples share one tonic, with equal-tempered semitone offsets.
 const saHz = 440 * 2 ** (-10 / 12); // B3
 const pitchHz = semitones => saHz * 2 ** (semitones / 12);
-const ektaalBaseTempo = 20;
-let ektaalTempo = ektaalBaseTempo;
+const baseTempo = 20;
+
 let playback;
 
 // Shape broadband noise without a resonant pitch. Smaller filter weights soften the attack.
@@ -21,8 +21,10 @@ function dryStroke(weight, attackMs, decay, gain) {
 }
 
 // Tuning is relative to Sa. Shorter decay and weaker overtones damp the closed strokes.
+const tin = { offset: 0, decay: 4.3, gain: .37, brightness: .44, upperOctave: .14 };
 const bolSounds = {
-  Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, lowSaGain: .29, upperOctave: .14 },
+  Dhin: { ...tin, lowSaGain: .29 },
+  Tin: tin,
   Dha: { offset: -17, decay: 9, gain: .18, brightness: .55, saGain: .57 },
   Ge: { offset: -17, decay: 7, gain: .18, brightness: .37, saGain: .57 },
   Tu: { offset: 2, decay: 6, gain: .45, brightness: .33, lowSaGain: .29 },
@@ -68,7 +70,7 @@ function makeClip(example) {
   const rhythm = !!example.beats;
   // Each phrase break occupies one silent step in both the audio and the notation.
   const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
-  const interval = rhythm ? 60 / ektaalBaseTempo : notes.length === 1 ? 1.4 : 0.52;
+  const interval = rhythm ? 60 / baseTempo : notes.length === 1 ? 1.4 : 0.52;
   const count = rhythm ? example.beats.length * (example.maatra == null ? 2 : 1) : notes.length;
   const rate = rhythm ? 24000 : 22000;
   const length = Math.round(rate * interval);
@@ -158,7 +160,7 @@ async function play(container, example, button) {
     if (example.beats) {
       // The playhead and highlights share the same clock even when the tempo changes.
       player.preservesPitch = true;
-      player.defaultPlaybackRate = player.playbackRate = ektaalTempo / ektaalBaseTempo;
+      player.defaultPlaybackRate = player.playbackRate = container.querySelector('input').valueAsNumber / baseTempo;
     }
     if (individual) button.setAttribute('aria-pressed', 'true');
     else {
@@ -245,9 +247,11 @@ function setupDemo(container) {
   if (example.notes) {
     sequence = example.notes.map(swaraSymbol).join('');
   } else {
+    const groupSize = example.beats.length / example.gestures.length;
     sequence = example.gestures.map((gesture, i) => {
-      const beats = example.beats.slice(2*i, 2*i + 2).map((strokes, j) =>
-        `<button type="button" data-maatra="${2 * i + j}" aria-label="Play maatra ${2 * i + j + 1}, ${strokes.join(' ')}">${2 * i + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
+      const start = i * groupSize;
+      const beats = example.beats.slice(start, start + groupSize).map((strokes, j) =>
+        `<button type="button" data-maatra="${start + j}" aria-label="Play maatra ${start + j + 1}, ${strokes.join(' ')}">${start + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
       return `<div><small>${gesture}</small>${beats}</div>`;
     }).join('');
   }
@@ -258,7 +262,7 @@ function setupDemo(container) {
     container.prepend(container.querySelector('.rhythm'));
     container.querySelector('[role=status]').insertAdjacentHTML('beforebegin', `
       <label class="tempo">Slower
-        <input type="range" min="16" max="23" step="1" value="${ektaalTempo}" aria-label="Ektaal tempo">
+        <input type="range" min="16" max="23" step="1" value="${example.tempo ?? baseTempo}" aria-label="${example.name} tempo">
         Faster
       </label>`);
     for (const key of container.querySelectorAll('[data-maatra]')) {
@@ -267,9 +271,9 @@ function setupDemo(container) {
     }
     const slider = container.querySelector('input');
     slider.oninput = () => {
-      ektaalTempo = slider.valueAsNumber;
+      example.tempo = slider.valueAsNumber;
       if (playback?.container === container) {
-        playback.player.playbackRate = ektaalTempo / ektaalBaseTempo;
+        playback.player.playbackRate = example.tempo / baseTempo;
       }
     };
   }

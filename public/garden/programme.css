@@ -185,7 +185,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sequence { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
 .sequence span { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; border-radius: 50%; }
 .sequence .active { background: var(--wine); color: white; font-weight: bold; }
-[data-demo="cycle"] { border: none; padding-top: 0; }
+[data-demo="cycle"], [data-demo="teentaal"] { border: none; padding-top: 0; }
 .rhythm i { font-style: normal; }
 .rhythm i.active { background: var(--paper); color: var(--wine); border-radius: 3px; }
 .rhythm {
@@ -200,6 +200,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   text-align: center;
   border-top: 1px solid var(--gold);
 }
+[data-demo="teentaal"] .rhythm { grid-template-columns: 1fr; }
+[data-demo="teentaal"] .rhythm div { grid-template-columns: repeat(4, 1fr); }
 .rhythm small { grid-column: 1 / -1; padding-block: 3px; }
 .rhythm button {
   background: transparent;

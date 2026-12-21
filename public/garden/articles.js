@@ -4,6 +4,13 @@ const ektaalBeats = [
   ['Tu'], ['Na'], ['Kat'], ['Ta'],
   ['Dha', 'Ge'], ['Ti', 'Ra', 'Ki', 'Ṭa'], ['Dhin'], ['Na']
 ];
+const teentaalBeats = [
+  ['Dha'], ['Dhin'], ['Dhin'], ['Dha'],
+  ['Dha'], ['Dhin'], ['Dhin'], ['Dha'],
+  ['Dha'], ['Tin'], ['Tin'], ['Ta'],
+  ['Ta'], ['Dhin'], ['Dhin'], ['Dha']
+];
+
 // The numbers in the melody examples are semitones from Sa.
 const guides = {
   bhimpalasi: {
@@ -73,7 +80,8 @@ const examples = {
       [5, 3, 2, 0]
     ]
   },
-  cycle: { label: 'two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats }
+  cycle: { name: 'Ektaal', label: 'two cycles of Ektaal', gestures: ['Clap', 'Wave', 'Clap', 'Wave', 'Clap', 'Clap'], beats: ektaalBeats },
+  teentaal: { name: 'Teentaal', label: 'two cycles of Teentaal', gestures: ['Clap', 'Clap', 'Wave', 'Clap'], beats: teentaalBeats }
 };
 
 // Short programme notes for the first pass through the listening guides.
@@ -139,9 +147,17 @@ Object.assign(guides, {
 
     In this concert, the artists explore two taals: <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
     ['ektaal', 'teentaal', 'tabla', 'bandish', 'improvisation']),
-  teentaal: note('Teentaal', 'Rhythm',
-    `Coming Soon...`,
-    ['taal', 'drut', 'tabla', 'ektaal']),
+  teentaal: {
+    title: 'Teentaal', category: 'Rhythm',
+    body: `
+      <p>Teentaal is a <a href="#taal">taal</a> consisting of sixteen maatras (beats), arranged in four groups of four. Each maatra can be subdivided into smaller units.</p>
+      <p>Its characteristic pattern uses <a href="#tabla">bols</a> (percussive syllables) in the following order:</p>
+      <p class="listening-prompt">Tap a maatra to hear it.</p>
+      <div data-demo="teentaal"></div>
+      <p><small>Compare Dhin on the second maatra with Tin on the tenth. In this example, Tin is Dhin without the bass note. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
+      <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/teentaal">Explore the tabla pattern on Tabla Focus</a>`,
+    related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'drut', 'bhimpalasi']
+  },
   aalaap: note('Aalaap', 'Programme',
     `The aalaap is a slow, meditative exploration of a <a href="#raag">raag</a> at the start of a <a href="#hindustani-classical-music">Hindustani classical</a> performance.
 
