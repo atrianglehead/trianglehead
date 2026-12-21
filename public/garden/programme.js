@@ -22,7 +22,7 @@ function dryStroke(weight, attackMs, decay, gain) {
 // Tuning is relative to Sa. Shorter decay and weaker overtones damp the closed strokes.
 const bolSounds = {
   Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, upperOctave: .14, lowSaGain: .29 },
-  Tin: { offset: 12, decay: 5.5, gain: .30, brightness: 0, attackGain: 0 },
+  Tin: { offset: 12, decay: 9, gain: .30, brightness: 0, attackGain: 0 },
   Dha: { offset: -17, decay: 9, gain: .18, brightness: .55, saGain: .57, lowSaGain: .29 },
   Ge: { offset: -17, decay: 7, gain: .18, brightness: .37, saGain: .57 },
   Tu: { offset: 2, decay: 6, gain: .45, brightness: .33, lowSaGain: .29 },
