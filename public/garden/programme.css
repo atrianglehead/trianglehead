@@ -223,48 +223,15 @@ dialog header { touch-action: none; }
   }
 }
 
-/* A two-page spread. The programme keeps its scroll position under the guide. */
 @media (min-width: 1050px) {
-  .handout {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    grid-template-rows: minmax(0, 1fr);
-    height: calc(100dvh - 32px);
-    margin: 16px auto;
-    gap: 16px;
-  }
-  .panel {
-    overflow-y: auto;
-    border: 11px solid var(--paper);
-    box-shadow: 0 0 0 1px var(--gold);
-    padding-inline: clamp(16px, 2vw, 32px);
-  }
-  .programme, #reader { scrollbar-width: thin; scrollbar-color: #bfa782 var(--paper); }
-  .cover { justify-content: safe center; padding-block: clamp(24px, 3vh, 64px); }
-  .cover > * { flex-shrink: 0; }
-  .cover .corner { width: min(13%, 10vh); }
-  .cover .divider { margin-block: clamp(7px, 1.7vh - 5px, 21px); font-size: 18px; }
-  .cover .crest { font-size: 28px; margin-bottom: 10px; }
-  .cover h1 { font-size: clamp(38px, min(3.9vw, 6.6vh), 56px); }
-  .venue-name { font-size: clamp(21px, min(2.1vw, 4vh), 31px); }
-  .subtitle { font-size: 16px; }
-  .artist-name { font-size: clamp(20px, min(2vw, 3vh), 27px); }
-  .artists li { margin-bottom: 1.2vh; }
-  .teacher { margin-top: 1px; }
-  .event-date, .hint { margin-top: 1.4vh; }
-  .cover h2 { margin-bottom: 4px; font-size: 21px; }
-  .programme, dialog:not(:modal) { grid-area: 1 / 2; }
+  .handout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .panel { padding-inline: clamp(16px, 2vw, 32px); }
+  .cover { align-self: start; }
+  .cover h1 { font-size: clamp(42px, 4vw, 58px); }
+  .cover .venue-name { font-size: 26px; }
+  .cover .subtitle { font-size: 15px; }
   .programme { padding-block: 24px; }
-  .handout:has(dialog[open]) .programme { visibility: hidden; }
-  dialog:not(:modal) {
-    position: relative; margin: 0; width: 100%; height: 100%; min-width: 0;
-    border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -7px;
-    padding: 10px; box-shadow: none; border-radius: 0;
-  }
-  dialog header { grid-template-columns: 1fr auto 1fr; margin-inline: 18px; }
-  #back { justify-self: start; }
-  #close { font-size: 17px; justify-self: end; }
-  dialog header button:hover { text-decoration: underline; text-underline-offset: 4px; }
-  #reader { padding-inline: max(5%, (100% - 66ch) / 2); }
+  dialog header button:hover { text-decoration: underline; }
   .lyrics { grid-template-columns: 1fr 1.1fr; gap: 12px 0; }
   .lyrics-block.translation { grid-column: 1 / -1; border: none; padding: 0; }
   .lyrics-block.transliteration { padding-right: 0; }
@@ -352,3 +319,94 @@ dialog header { touch-action: none; }
   accent-color: var(--wine);
   cursor: pointer;
 }
+
+/* Listening companion */
+body { background: var(--paper); }
+.intro, #listen, #explore { text-align: center; margin-inline: auto; }
+.intro {
+  position: relative;
+  max-width: 1080px;
+  padding: clamp(32px, 5vw, 64px) 14px 28px;
+  color: var(--wine);
+}
+.intro::before, .intro::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 2%;
+  width: min(20%, 215px);
+  aspect-ratio: 135/130;
+  background: url(sprig.svg) center/contain no-repeat;
+  pointer-events: none;
+}
+.intro::after { left: auto; right: 2%; transform: scaleX(-1); }
+.intro p:first-child { text-transform: uppercase; letter-spacing: .24em; font-size: clamp(12px, 1.5vw, 16px); }
+.intro h1 { font-size: clamp(34px, 8.5vw, 80px); letter-spacing: -.035em; }
+.intro em { font-size: clamp(22px, 3vw, 32px); color: var(--leaf); }
+.intro .divider { margin: 12px auto; width: 190px; }
+.intro p:last-child { font-size: clamp(15px, 2vw, 18px); }
+.chapters {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 6vw, 80px);
+  background: var(--paper);
+  border-block: 1px solid var(--gold);
+}
+.chapters a {
+  text-decoration: none;
+  font-size: clamp(13px, 2vw, 16px);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  padding: 13px 0 11px;
+  border-bottom: 2px solid transparent;
+}
+.chapters a:is(:hover, [aria-current]) { border-color: var(--wine); }
+body:has(dialog[open]) .chapters { visibility: hidden; }
+#listen, #explore, #programme, #concert-programme, #about-raag { scroll-margin-top: 64px; }
+#listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
+#listen h2 { text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
+#listen p { font-style: italic; color: #655340; }
+#listen .demo { border: none; padding: 0; }
+#listen .swara-keys { flex-wrap: nowrap; justify-content: center; gap: clamp(4px, 1.4vw, 20px); margin: 22px auto 12px; }
+#listen .swara-keys button {
+  display: grid;
+  place-content: center;
+  flex: 0 1 68px;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  font-size: clamp(17px, 3vw, 23px);
+}
+#listen button:hover { border-color: var(--wine); }
+#listen .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
+#listen small { display: block; color: #655340; font-style: italic; }
+.scales { display: grid; gap: 14px; margin: 20px auto; }
+.scales .sequence { justify-content: center; font-size: clamp(14px, 4vw, 17px); }
+#listen details { border-block: 1px solid #d9cbb6; margin-bottom: 16px; }
+#listen summary { color: var(--wine); cursor: pointer; padding: 12px; }
+#listen details[open] { padding-bottom: 12px; }
+#explore { padding: 12px 22px 24px; max-width: 1040px; }
+.index { display: grid; max-width: none; column-gap: 48px; }
+.index section { padding: 22px 0; }
+.index section::before { content: "❋"; color: var(--flower); }
+.index h3 { margin: 6px 0; }
+.index section:last-child { align-content: center; }
+@media (min-width: 700px) {
+  .scales, .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scales { gap: 30px; }
+}
+@media (max-width: 699px) {
+  .intro::before, .intro::after { width: 16%; top: 6px; }
+  .intro { padding-bottom: 18px; }
+  .intro .divider { margin-block: 6px; }
+  #listen .swara-keys button { min-height: 0; font-size: clamp(15px, 4.3vw, 20px); }
+  .scales { max-width: 380px; }
+}
+@media (min-width: 1050px) and (min-height: 800px) {
+  .cover { position: sticky; top: 72px; }
+}
+#listen .swara-keys u { text-underline-offset: .2em; }

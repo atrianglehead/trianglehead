@@ -204,8 +204,8 @@ function setupDemo(container) {
       return `<button type="button" data-swara="${note}">${label}</button>`;
     });
     container.innerHTML = `<div class="swara-keys">${keys.join('')}</div>
-      <button type="button" class="play-all">▶ Play · ${example.label}</button>${status}
-      <small>Synthesized tones. Please use headphones during the concert.</small>`;
+      <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}
+      <small>Synthesized tones.</small>`;
     for (const key of container.querySelectorAll('[data-swara]')) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
@@ -221,7 +221,7 @@ function setupDemo(container) {
       </button>`);
     container.insertAdjacentHTML('beforeend', `
       <div class="sequence phrase-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
-      <button type="button" class="play-all">▶ Play all ${keys.length} phrases</button>${status}`);
+      <button type="button" class="play-all">▸ Play all ${keys.length} phrases</button>${status}`);
     for (const key of container.querySelectorAll('[data-phrase]')) {
       key.onclick = () => play(container, { notes: example.phrases[key.dataset.phrase] }, key);
     }
@@ -240,7 +240,7 @@ function setupDemo(container) {
     }).join('');
   }
   container.className = 'demo';
-  container.insertAdjacentHTML('beforeend', `<button type="button">▶ Play · ${example.label}</button>
+  container.insertAdjacentHTML('beforeend', `<button type="button">▸ Play · ${example.label}</button>
     <div class="sequence ${example.gestures ? 'rhythm' : ''}">${sequence}</div>${status}`);
   if (example.beats) {
     container.querySelector('.rhythm').insertAdjacentHTML('beforebegin', `
@@ -260,27 +260,55 @@ function setupDemo(container) {
   button.onclick = () => play(container, example, button);
 }
 
-document.querySelector('.index').innerHTML = guideGroups.map(([heading, keys]) =>
+const listen = document.querySelector('#listen');
+listen.querySelectorAll('[data-demo]').forEach(setupDemo);
+for (const key of listen.querySelectorAll("[data-swara]")) {
+  key.setAttribute("aria-label", key.textContent);
+  key.innerHTML = swaraSymbol(Number(key.dataset.swara));
+}
+listen.querySelector('details').addEventListener('toggle', event => {
+  if (!event.target.open && event.target.contains(playback?.container)) stopAudio();
+});
+
+const sections = guideGroups.map(([heading, keys]) => [
+  heading === 'The programme' ? 'The Anatomy of a Performance' : heading,
+  keys.filter(key => key !== 'listening')
+]);
+document.querySelector('.index').innerHTML = sections.map(([heading, keys]) =>
   `<section><h3>${heading}</h3>
     <div>${keys.map(key => `<a href="#${key}">${guides[key].title}</a>`).join('')}</div>
   </section>`
-).join('');
+).join('') + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
 
-const spread = matchMedia('(min-width: 1050px)');
+const chapters = document.querySelector('.chapters');
+const links = [...chapters.querySelectorAll('a')];
+const destinations = links.map(link => document.querySelector(link.hash));
+function markChapter() {
+  const edge = chapters.offsetHeight + 20;
+  const active = destinations.findLastIndex(section => section.getBoundingClientRect().top <= edge);
+  const current = links[Math.max(0, active)];
+  if (current.hasAttribute('aria-current')) return;
+  chapters.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  current.setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', markChapter, { passive: true });
+window.addEventListener('resize', markChapter);
+markChapter();
+
 const closeButton = document.querySelector('#close');
 const toTop = document.querySelector('#to-top');
-const programme = document.querySelector('.programme');
-const handout = document.querySelector('.handout');
+
+const main = document.querySelector('main');
 
 function readingArea() {
   if (panel.open) return reader;
-  return spread.matches ? programme : document.scrollingElement;
+  return document.scrollingElement;
 }
 
 function updateTopButton() {
   const area = readingArea();
   const shortGuide = panel.open && area.scrollHeight < 2 * area.clientHeight;
-  toTop.hidden = spread.matches || shortGuide || area.scrollTop < area.clientHeight / 2;
+  toTop.hidden = shortGuide || area.scrollTop < area.clientHeight / 2;
 }
 
 toTop.onclick = () => {
@@ -291,33 +319,10 @@ toTop.onclick = () => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   area.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
 };
-for (const target of [window, programme, reader]) {
+for (const target of [window, reader]) {
   target.addEventListener('scroll', updateTopButton, { passive: true });
 }
 window.addEventListener('resize', updateTopButton);
-
-function showGuide() {
-  if (panel.open && panel.matches(':modal') === spread.matches) panel.close();
-  closeButton.textContent = spread.matches ? 'Programme' : '×';
-  closeButton.setAttribute('aria-label', spread.matches ? 'Return to programme' : 'Close article');
-  if (!panel.open) {
-    if (spread.matches) panel.show();
-    else panel.showModal();
-  }
-}
-function updateHint() {
-  document.querySelector('.hint').textContent = spread.matches
-    ? 'Select an underlined word to read more on the right.'
-    : 'Tap underlined words to learn more.';
-}
-updateHint();
-spread.addEventListener('change', () => {
-  updateHint();
-  if (!panel.open) return;
-  const offset = reader.scrollTop;
-  showGuide();
-  reader.scrollTop = offset;
-});
 
 // Each article has its own history entry. Close returns to the original programme entry.
 let opener;
@@ -331,7 +336,7 @@ function render() {
   currentKey = state?.guideKey;
   if (!Object.hasOwn(guides, id)) {
     panel.close();
-    handout.append(toTop);
+    main.append(toTop);
     updateTopButton();
     opener?.focus({ preventScroll: true });
     opener = null;
@@ -350,7 +355,7 @@ function render() {
   }
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
-  showGuide();
+  if (!panel.open) panel.showModal();
   reader.querySelector('h2').focus({ preventScroll: true });
   reader.scrollTop = positions.get(currentKey) || 0;
   updateTopButton();
@@ -367,16 +372,6 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (link.target) stopAudio();
-  if (panel.open && spread.matches && link.closest('.cover nav')) {
-    event.preventDefault();
-    history.pushState(null, '', link.hash);
-    render();
-    const section = document.querySelector(link.hash);
-    section.tabIndex = -1;
-    section.focus({ preventScroll: true });
-    section.scrollIntoView();
-    return;
-  }
   if (!Object.hasOwn(guides, link.hash.slice(1))) return;
   event.preventDefault();
   if (!panel.open) opener = link;
@@ -386,10 +381,7 @@ document.addEventListener('click', event => {
 back.onclick = () => history.back();
 closeButton.onclick = closeGuide;
 panel.oncancel = event => { event.preventDefault(); closeGuide(); };
-panel.onclick = event => { if (!spread.matches && event.target === panel) closeGuide(); };
-document.addEventListener('keydown', event => {
-  if (panel.open && spread.matches && event.key === 'Escape') closeGuide();
-});
+panel.onclick = event => { if (event.target === panel) closeGuide(); };
 window.addEventListener('popstate', render);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
 window.addEventListener('pagehide', stopAudio);
