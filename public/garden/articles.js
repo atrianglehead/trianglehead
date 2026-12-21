@@ -131,9 +131,9 @@ Object.assign(guides, {
   taal: note('Taal', 'Rhythm',
     `A taal is an expression of time through cyclic action. The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali).
 
-    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
+    A taal is defined as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
 
-    In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
+    When a taal is performed on a percussive instrument such as the <a href="#tabla">tabla</a>, it can be recognised by its characteristic sequence of percussive sounds (ṭheka). These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
 
     The first maatra of a taal is called the sam, and is the home maatra of the taal. While <a href="#improvisation">improvising</a> within a taal, a practitioner aims to return to the sam using the primary refrain (mukhda) of the <a href="#bandish">composition</a>.
 
