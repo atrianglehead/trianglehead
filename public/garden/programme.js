@@ -22,10 +22,10 @@ function dryStroke(weight, attackMs, decay, gain) {
 
 // Tuning is relative to Sa. Shorter decay and weaker overtones damp the closed strokes.
 const bolSounds = {
-  Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, lowerOctave: .29, upperOctave: .14 },
+  Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, lowSaGain: .29, upperOctave: .14 },
   Dha: { offset: -17, decay: 9, gain: .57, brightness: .55, saGain: .18 },
   Ge: { offset: -17, decay: 7, gain: .57, brightness: .37, saGain: .18 },
-  Tu: { offset: 2, decay: 6, gain: .45, brightness: .33 },
+  Tu: { offset: 2, decay: 6, gain: .45, brightness: .33, lowSaGain: .29 },
   Na: { offset: 7, decay: 24, gain: .40, brightness: .07 },
   Ti:  dryStroke(.96, .45, 130, .49),
   Ra:  dryStroke(.61, 1.5,  80, .59),
@@ -56,10 +56,9 @@ function renderBol(wav, rate, start, end, bol) {
     const harmonics = Math.sin(2 * phase) + .55 * Math.sin(3 * phase) + .3 * Math.sin(4.02 * phase);
     const attack = .15 * Math.sin(2 * Math.PI * 1250 * t) * Math.exp(-150 * t);
     let sample = sound.gain * (ring + sound.brightness * harmonics * Math.exp(-2 * sound.decay * t)) + attack;
-    // Dha and Ge pair their low Pa with the Sa five semitones above it.
-    if (sound.saGain) sample += sound.saGain * Math.sin(Math.PI * saHz * t) * Math.exp(-sound.decay * t);
+    if (sound.saGain) sample += sound.saGain * Math.sin(2 * Math.PI * saHz * t) * Math.exp(-sound.decay * t);
     if (sound.upperOctave) sample += sound.upperOctave * Math.sin(2 * phase) * Math.exp(-sound.decay * t);
-    if (sound.lowerOctave) sample += sound.lowerOctave * Math.sin(phase / 2) * Math.exp(-sound.decay * t);
+    if (sound.lowSaGain) sample += sound.lowSaGain * Math.sin(Math.PI * saHz * t) * Math.exp(-sound.decay * t);
     wav.setInt16(44 + 2 * j, Math.round(28000 * fade * sample), true);
   }
 }
