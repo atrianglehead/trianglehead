@@ -185,17 +185,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sequence { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
 .sequence span { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; border-radius: 50%; }
 .sequence .active { background: var(--wine); color: white; font-weight: bold; }
-.bol-line button {
-  white-space: nowrap;
-  padding-inline: 4px;
-  font-weight: bold;
-  color: var(--wine);
-  text-decoration: underline var(--gold);
-  text-underline-offset: .22em;
-}
-.bol-line button:has(.active), .bol-line button:hover { background: #f4eadc; }
-.bol-line .active { background: var(--wine); color: var(--paper); border-radius: 3px; }
+[data-demo="cycle"] { border: none; padding-top: 0; }
+.rhythm i { font-style: normal; }
+.rhythm i.active { background: var(--paper); color: var(--wine); border-radius: 3px; }
 .rhythm {
+  margin: 0 0 18px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25em), 1fr));
   gap: 14px 8px;

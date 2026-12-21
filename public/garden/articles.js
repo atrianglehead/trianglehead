@@ -4,11 +4,6 @@ const ektaalBeats = [
   ['Tu'], ['Na'], ['Kat'], ['Ta'],
   ['Dha', 'Ge'], ['Ti', 'Ra', 'Ki', 'Ṭa'], ['Dhin'], ['Na']
 ];
-const ektaalBols = ektaalBeats.map((beat, i) => {
-  const strokes = beat.map(bol => `<span>${bol}</span>`).join('');
-  return `${i === 0 ? '' : i % 2 ? ' ' : ' | '}<button type="button" data-maatra="${i}" aria-label="Play maatra ${i + 1}, ${beat.join(' ')}">${strokes}</button>`;
-}).join('');
-
 // The numbers in the melody examples are semitones from Sa.
 const guides = {
   bhimpalasi: {
@@ -38,9 +33,8 @@ const guides = {
       <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
       <p>Its characteristic pattern uses the <a href="#tabla">tabla bols</a> (syllables) in the following order:</p>
       <p><small>Tap a maatra to hear it.</small></p>
-      <p class="bol-line">${ektaalBols}</p>
-      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <div data-demo="cycle"></div>
+      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
     related: ['taal', 'teentaal', 'tabla', 'naman', 'vilambit', 'bhimpalasi']
   },

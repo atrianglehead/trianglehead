@@ -120,8 +120,7 @@ function stopAudio() {
   URL.revokeObjectURL(player.src);
   if (label !== null) button.textContent = label;
   button.removeAttribute('aria-pressed');
-  container.querySelector('.active')?.classList.remove('active');
-  reader.querySelector('.bol-line .active')?.classList.remove('active');
+  container.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
 }
 
 async function play(container, example, button) {
@@ -162,7 +161,6 @@ async function play(container, example, button) {
     else button.textContent = 'Stop';
     await player.play();
 
-    const bolLine = example.beats ? reader.querySelectorAll('.bol-line button') : [];
     let active;
     let activeStroke;
     function highlight() {
@@ -175,7 +173,7 @@ async function play(container, example, button) {
         step?.classList.add('active');
         active = step;
       }
-      const beat = bolLine[example.maatra ?? index];
+      const beat = example.beats && step.querySelector('b');
       if (beat) {
         const stroke = beat.children[Math.floor((position % 1) * beat.children.length)];
         if (stroke !== activeStroke) {
@@ -242,7 +240,7 @@ function setupDemo(container) {
   } else {
     sequence = example.gestures.map((gesture, i) => {
       const beats = example.beats.slice(2*i, 2*i + 2).map((strokes, j) =>
-        `<button type="button" data-maatra="${2 * i + j}" aria-label="Play maatra ${2 * i + j + 1}, ${strokes.join(' ')}">${2 * i + j + 1} <b>${strokes.join('')}</b></button>`).join('');
+        `<button type="button" data-maatra="${2 * i + j}" aria-label="Play maatra ${2 * i + j + 1}, ${strokes.join(' ')}">${2 * i + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
       return `<div><small>${gesture}</small>${beats}</div>`;
     }).join('');
   }
@@ -250,12 +248,13 @@ function setupDemo(container) {
   container.insertAdjacentHTML('beforeend', `<button type="button">▸ Play · ${example.label}</button>
     <div class="sequence ${example.gestures ? 'rhythm' : ''}">${sequence}</div>${status}`);
   if (example.beats) {
-    container.querySelector('.rhythm').insertAdjacentHTML('beforebegin', `
+    container.prepend(container.querySelector('.rhythm'));
+    container.querySelector('[role=status]').insertAdjacentHTML('beforebegin', `
       <label class="tempo">Slower
         <input type="range" min="16" max="23" step="1" value="${ektaalTempo}" aria-label="Ektaal tempo">
         Faster
       </label>`);
-    for (const key of reader.querySelectorAll('[data-maatra]')) {
+    for (const key of container.querySelectorAll('[data-maatra]')) {
       const maatra = Number(key.dataset.maatra);
       key.onclick = () => play(container, { beats: [example.beats[maatra]], maatra }, key);
     }
@@ -267,7 +266,7 @@ function setupDemo(container) {
       }
     };
   }
-  const button = container.querySelector('button');
+  const button = container.querySelector(':scope > button');
   button.onclick = () => play(container, example, button);
 }
 
