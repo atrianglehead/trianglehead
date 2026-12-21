@@ -185,7 +185,9 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
     ['aalaap', 'jod', 'raag', 'taal', 'bandish']),
   akhilesh: note('Akhilesh Magal', 'Veena',
-    `Coming Soon...`,
+    `Akhilesh studies the <a href="#veena">veena</a> in the Carnatic tradition under Vidushi Hema Rajaraman and <a href="#hindustani-classical-music">Hindustani classical vocal music</a> under <a href="#omkarnath">Shri Omkarnath Havaldar</a>. His musical interests lie at the confluence of these two traditions, with a particular interest in music as a contemplative practice.
+
+An environmental engineer by training, he is the founder of Climate Dot, a not-for-profit organisation dedicated to addressing climate change. He writes on philosophy and the inner life at <a href="https://www.akhileshmagal.in/" target="_blank" rel="noopener">www.akhileshmagal.in</a>.`,
     ['veena', 'omkarnath', 'anirudh', 'pranav', 'jod']),
   naman: note('Naman Bafna', 'Tabla',
     `Coming Soon...`,
