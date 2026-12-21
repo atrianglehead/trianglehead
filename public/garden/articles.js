@@ -23,7 +23,7 @@ const guides = {
         <div data-demo="down"></div>
       </div>
       <div data-demo="phrase">
-        <p>Here are a few characteristic phrases that help identify Bhimpalasi. Tap a phrase to hear it on its own.</p>
+        <p>Here are a few characteristic phrases that help identify Bhimpalasi. Tap a phrase to hear it.</p>
       </div>
       <h3>Further Listening</h3>
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
