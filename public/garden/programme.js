@@ -214,9 +214,9 @@ function setupDemo(container) {
       if (scale) return `<button type="button" data-swara="${note}" aria-label="${label}">${swaraSymbol(note)}</button>`;
       return `<button type="button" data-swara="${note}">${label}</button>`;
     });
-    container.innerHTML = `<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
-      <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}
-      ${scale || location.hash === '#swara' ? '' : '<small>Synthesized tones.</small>'}`;
+    const prompt = scale ? '' : '<p class="listening-prompt">Tap a swara to hear it.</p>';
+    container.innerHTML = `${prompt}<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
+      <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}`;
     for (const key of container.querySelectorAll('[data-swara]')) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
@@ -232,6 +232,7 @@ function setupDemo(container) {
         ${group.map(swaraSymbol).join(' ')}
       </button>`);
     container.insertAdjacentHTML('beforeend', `
+      <p class="listening-prompt">Tap a phrase to hear it.</p>
       <div class="sequence phrase-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
       <button type="button" class="play-all">▸ Play all ${keys.length} phrases</button>${status}`);
     for (const key of container.querySelectorAll('[data-phrase]')) {
@@ -361,11 +362,6 @@ function render() {
   reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}
     <footer><h3>Explore further</h3>${guide.related.map(key =>
       `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>`;
-  if (id === 'kafi' && !reader.querySelector('[data-demo="swaras"]')) {
-    const swaras = document.createElement('div');
-    swaras.dataset.demo = 'swaras';
-    reader.querySelector('footer').before(swaras);
-  }
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
   if (!panel.open) panel.showModal();

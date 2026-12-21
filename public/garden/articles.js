@@ -9,30 +9,30 @@ const guides = {
   bhimpalasi: {
     title: 'Raag Bhimpalasi', category: 'Melody',
     body: `
-      <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#kafi">Kafi thaat</a>. It is typically performed in the late afternoon or early evening.</p>
+      <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#kaafi">Kaafi Thaat</a>. It is typically performed in the late afternoon or early evening.</p>
 
       <p>Sa is the home <a href="#swara">swara</a>. The Aaroha (ascent) skips Re and Dha. All swaras are present in the Avaroha (descent).</p>
       <p><small>The synthesized audio examples below only sketch the swaras. Practitioners slide and bend between these swaras in a variety of ways.</small></p>
+      <p class="listening-prompt">Tap a <a href="#swara">swara</a> to hear it.</p>
       <div class="scales">
         <div data-demo="up"></div>
         <div data-demo="down"></div>
       </div>
       <div data-demo="phrase">
         <h3>The Language of Bhimpalasi</h3>
-        <p>Tap a phrase to hear it.</p>
       </div>
       <h3>Further Listening</h3>
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
       <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>
       <a href="https://tanarang.com/raag-bheempalasi/" target="_blank" rel="noopener">More phrases and recordings on Tanarang</a>`,
-    related: ['raag', 'kafi', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
+    related: ['raag', 'kaafi', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
   },
   ektaal: {
     title: 'Ektaal', category: 'Rhythm',
     body: `
       <p>Ektaal is a <a href="#taal">taal</a> consisting of twelve maatras (beats). Each maatra can be subdivided into smaller units.</p>
       <p>Its characteristic pattern uses the <a href="#tabla">tabla bols</a> (syllables) in the following order:</p>
-      <p><small>Tap a maatra to hear it.</small></p>
+      <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
@@ -109,8 +109,8 @@ Object.assign(guides, {
   swara: note('Swara', 'Melody',
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
-    Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
-    ['bhimpalasi', 'raag', 'thaat', 'kafi', 'samvaad', 'tanpura'], 'swaras'),
+    Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
+    ['bhimpalasi', 'raag', 'thaat', 'kaafi', 'samvaad', 'tanpura'], 'swaras'),
   samvaad: note('Samvaad', 'Melody',
     `Samvaad, which means “to speak in unison” or “to converse,” occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>.
 
@@ -121,17 +121,17 @@ Object.assign(guides, {
 
     In <a href="#hindustani-classical-music">Hindustani classical music</a>, there are ten thaats. Each raag belongs to one thaat.
 
-    Here are the seven swaras of the <a href="#kafi">Kafi thaat</a>, which is the parent thaat of <a href="#bhimpalasi">Raag Bhimpalasi</a>. Tap a swara to hear it on its own.`,
-    ['kafi', 'raag', 'bhimpalasi'], 'swaras'),
-  kafi: note('Kafi Thaat', 'Melody',
-    `Kafi is the name of the <a href="#thaat">thaat</a> to which <a href="#bhimpalasi">Raag Bhimpalasi</a> belongs. Other <a href="#raag">raags</a> in this thaat include Bageshree, Kafi, and Pilu.
+    Here are the seven swaras of the <a href="#kaafi">Kaafi Thaat</a>, which is the parent thaat of <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
+    ['kaafi', 'raag', 'bhimpalasi'], 'swaras'),
+  kaafi: note('Kaafi Thaat', 'Melody',
+    `Kaafi is the name of the <a href="#thaat">thaat</a> to which <a href="#bhimpalasi">Raag Bhimpalasi</a> belongs. Other <a href="#raag">raags</a> in this thaat include Bageshree, Kaafi, and Pilu.
 
-    These are the seven <a href="#swara">swaras</a> of the Kafi thaat. Tap a swara to hear it on its own.`,
-    ['thaat', 'bhimpalasi', 'raag']),
+    These are the seven <a href="#swara">swaras</a> of the Kaafi Thaat.`,
+    ['thaat', 'bhimpalasi', 'raag'], 'swaras'),
   taal: note('Taal', 'Rhythm',
     `A taal is an expression of time through cyclic action. The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali).
 
-    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
+    A taal can be thought of as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called <a href="#ektaal">maatras</a>.
 
     In addition, a sequence of percussive sounds is used as the taal’s characteristic pattern (ṭheka) when played on an instrument such as the <a href="#tabla">tabla</a>. These sounds have oral analogues such as <a href="#ektaal">Dha, Dhin, Kat, Ta, Na, Ge</a>, etc.
 
@@ -229,7 +229,7 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
+  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kaafi', 'thaat', 'ektaal', 'teentaal']],
   ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
@@ -238,5 +238,6 @@ const guideGroups = [
 ];
 
 // Keep previously shared programme links working.
+guides.kafi = guides.kaafi;
 guides.alaap = guides.aalaap;
 guides.jor = guides.jod;

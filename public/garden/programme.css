@@ -379,7 +379,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen, #explore, #programme, #concert-programme, #about-raag { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
 #listen h2 { text-wrap: balance; text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
-#listen p { font-style: italic; color: #655340; }
+.listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
 #listen .demo, .scales .demo { border: none; padding: 0; }
 .scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
 .scales .swara-keys button {
