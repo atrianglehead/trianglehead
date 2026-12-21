@@ -50,7 +50,7 @@ const guides = {
       <a href="https://soundinsight.substack.com/" target="_blank" rel="noopener">Read Anirudh’s essays in Sound Insight</a>
       <a href="https://www.instagram.com/a.trianglehead?evlk=MWVnaTZ3Znl5MGw1cA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Find Anirudh on Instagram</a>
       <a href="https://trianglehead.in/bio" target="_blank" rel="noopener">Read his full bio</a>`,
-    related: ['cello', 'omkarnath', 'akhilesh', 'naman', 'bhimpalasi', 'ektaal', 'hindustani-classical-music']
+    related: ['cello', 'omkarnath', 'akhilesh', 'naman', 'pranav', 'bhimpalasi', 'ektaal', 'hindustani-classical-music']
   }
 };
 
@@ -158,13 +158,16 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     ['jod', 'raag', 'taal', 'bandish']),
   akhilesh: note('Akhilesh Magal', 'Veena',
     `Coming Soon...`,
-    ['veena', 'omkarnath', 'anirudh', 'jod']),
+    ['veena', 'omkarnath', 'anirudh', 'pranav', 'jod']),
   naman: note('Naman Bafna', 'Tabla',
     `Coming Soon...`,
-    ['tabla', 'kiran', 'ektaal', 'teentaal']),
+    ['tabla', 'kiran', 'pranav', 'ektaal', 'teentaal']),
+  pranav: note('Pranav Bharadwaj', 'Tanpura',
+    `Coming Soon...`,
+    ['tanpura', 'omkarnath', 'anirudh', 'akhilesh', 'naman']),
   omkarnath: note('Shri Omkarnath Havaldar', 'Guru',
     `Coming Soon...`,
-    ['anirudh', 'akhilesh', 'lineage', 'nada-yoga', 'bhimpalasi']),
+    ['anirudh', 'akhilesh', 'pranav', 'lineage', 'nada-yoga', 'bhimpalasi']),
   kiran: note('Shri Kiran Yavagal', 'Guru',
     `Coming Soon...`,
     ['naman', 'tabla', 'lineage']),
@@ -192,7 +195,7 @@ The special construction of the tanpura allows it to create a complex sonic soun
 The tuning and playing of a tanpura require a high degree of skill, with the smallest imprecision leading to a harsh, dissonant sound.
 
 The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura in the course of exploring a <a href="#raag">raag</a>.`,
-    ['samvaad', 'swara', 'raag', 'nada-yoga', 'omkarnath', 'bhimpalasi']),
+    ['pranav', 'samvaad', 'swara', 'raag', 'nada-yoga', 'omkarnath', 'bhimpalasi']),
   bhakti: note('Bhakti', 'Poetry',
     `Coming Soon...`,
     ['bandish', 'nada-yoga']),
@@ -215,8 +218,8 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
   ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kafi', 'thaat', 'ektaal', 'teentaal']],
-  ['The programme', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
-  ['The musicians', ['anirudh', 'akhilesh', 'naman']],
+  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
+  ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
   ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
   ['The poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]

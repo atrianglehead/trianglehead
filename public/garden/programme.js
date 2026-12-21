@@ -197,15 +197,19 @@ function swaraSymbol(note) {
 function setupDemo(container) {
   const example = examples[container.dataset.demo];
   const status = '<div role="status"></div>';
-  if (example.interactive) {
+  const scale = container.closest('.scales');
+  if (scale || example.interactive) {
     container.className = 'demo';
     const keys = example.notes.map(note => {
-      const label = (note === 3 || note === 10 ? 'Komal ' : '') + names[note];
+      const degree = (note + 12) % 12;
+      const octave = note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
+      const label = octave + ([3, 10].includes(degree) ? 'Komal ' : '') + names[degree];
+      if (scale) return `<button type="button" data-swara="${note}" aria-label="${label}">${swaraSymbol(note)}</button>`;
       return `<button type="button" data-swara="${note}">${label}</button>`;
     });
-    container.innerHTML = `<div class="swara-keys">${keys.join('')}</div>
+    container.innerHTML = `<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
       <button type="button" class="play-all">▸ Play · ${example.label}</button>${status}
-      <small>Synthesized tones.</small>`;
+      ${scale ? '' : '<small>Synthesized tones.</small>'}`;
     for (const key of container.querySelectorAll('[data-swara]')) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
@@ -262,16 +266,12 @@ function setupDemo(container) {
 
 const listen = document.querySelector('#listen');
 listen.querySelectorAll('[data-demo]').forEach(setupDemo);
-for (const key of listen.querySelectorAll("[data-swara]")) {
-  key.setAttribute("aria-label", key.textContent);
-  key.innerHTML = swaraSymbol(Number(key.dataset.swara));
-}
 listen.querySelector('details').addEventListener('toggle', event => {
   if (!event.target.open && event.target.contains(playback?.container)) stopAudio();
 });
 
 const sections = guideGroups.map(([heading, keys]) => [
-  heading === 'The programme' ? 'The Anatomy of a Performance' : heading,
+  heading,
   keys.filter(key => key !== 'listening')
 ]);
 document.querySelector('.index').innerHTML = sections.map(([heading, keys]) =>
