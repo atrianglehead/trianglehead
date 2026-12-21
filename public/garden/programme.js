@@ -25,7 +25,7 @@ const bolSounds = {
   Dhin: { offset: 0, decay: 4.3, gain: .37, brightness: .44, lowerOctave: .29 },
   Dha: { offset: -17, decay: 9, gain: .57, brightness: .55 },
   Ge: { offset: -17, decay: 7, gain: .57, brightness: .37 },
-  Tu: { offset: 7, decay: 6, gain: .45, brightness: .33 },
+  Tu: { offset: 2, decay: 6, gain: .45, brightness: .33 },
   Na: { offset: 7, decay: 24, gain: .40, brightness: .07 },
   Ti:  dryStroke(.96, .45, 130, .49),
   Ra:  dryStroke(.61, 1.5,  80, .59),
