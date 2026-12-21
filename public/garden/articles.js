@@ -156,7 +156,9 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
     `Coming Soon...`,
     ['bandish', 'teentaal', 'vilambit']),
   improvisation: note('Improvisation', 'Listening',
-    `Spontaneous creation using any and all materials at hand is the basis of improvisation. In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
+    `Spontaneous creation using any and all materials at hand is the basis of improvisation.
+
+    In <a href="#hindustani-classical-music">Hindustani classical music</a>, the <a href="#raag">raag</a> and <a href="#taal">taal</a> provide a framework for improvisation.`,
     ['jod', 'raag', 'taal', 'bandish']),
   akhilesh: note('Akhilesh Magal', 'Veena',
     `Coming Soon...`,
