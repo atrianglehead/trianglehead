@@ -208,8 +208,8 @@ function swaraSymbol(note) {
 function setupLaya(container) {
   container.className = 'demo';
   container.innerHTML = `
+    <p class="listening-prompt" id="laya-hint" style="text-align: center">Move slider to adjust laya.</p>
     <button type="button">Play Laya</button>
-    <p class="listening-prompt" id="laya-hint">Move slider to adjust laya.</p>
     <label class="tempo">Slower
       <input type="range" min="0" max="1200" aria-label="Laya speed" aria-describedby="laya-hint">
       Faster
