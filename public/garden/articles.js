@@ -233,7 +233,13 @@ It is relatively large in size, and can produce a range of <a href="#swara">swar
 Traditionally, the left hand’s fingers are used to press the string at various points to create different swaras. Alternatively, the left hand’s fingers can rest against the sides of the strings to aid in creating the expressive slides used in <a href="#hindustani-classical-music">Hindustani classical music</a>.`,
     ['anirudh', 'veena', 'aalaap', 'jod', 'swara']),
   veena: note('Veena', 'Instrument',
-    `Coming Soon...`,
+    `The veena is a class of ancient Indian stringed instruments.
+
+The Saraswati veena, a South Indian variety of veena, has four main playing strings and three subsidiary strings across its long, hollow neck that ends in a round base.
+
+The four main strings are plucked with plectrums worn on the index and middle finger of the right hand, while the other three strings are played with the little or ring fingers.
+
+While the Saraswati veena is played chiefly in a South Indian classical style, this concert features it in a <a href="#hindustani-classical-music">Hindustani classical</a> context.`,
     ['akhilesh', 'cello', 'tabla', 'jod']),
   tabla: note('Tabla', 'Instrument',
     `Coming Soon...`,
