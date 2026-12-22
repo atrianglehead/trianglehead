@@ -210,7 +210,17 @@ An environmental engineer by training, he is the founder of Climate Dot, a not-f
     related: ['anirudh', 'akhilesh', 'pranav', 'lineage', 'nada-yoga', 'bhimpalasi']
   },
   kiran: note('Shri Kiran Yavagal', 'Guru',
-    `Coming Soon...`,
+    `Shri Kiran Yavagal is a <a href="#hindustani-classical-music">Hindustani classical</a> <a href="#tabla">tabla</a> artiste, soloist, accompanist and teacher.
+
+He was initiated into tabla by his father, <a href="https://www.ravindrayavagal.com/pandit-ji_1/biography" target="_blank" rel="noopener">Pt. Ravindra Yavagal</a>, a recipient of the Sangeet Natak Akademi Award. He received further training from Shri Udayraj Karpur, Shri M. Nagesh, Pt. Sheshagiri Hangal and <a href="https://www.yogeshsamsi.com/about" target="_blank" rel="noopener">Pt. Yogesh Samsi</a> of the Punjab gharana.
+
+A postgraduate in tabla, he is an ‘A’ graded artiste of All India Radio and Doordarshan and a recipient of the national scholarship instituted by the Centre for Cultural Resources and Training (CCRT), Government of India.
+
+His musical engagements extend beyond Hindustani classical music to Kathak, Carnatic percussion ensembles and intercultural musical collaborations.
+
+Alongside his performing career, Shri Kiran Yavagal teaches the tabla at Yavagal Academy, Bengaluru, carrying forward his family’s musical legacy and nurturing emerging tabla artistes.
+
+<a href="#naman">Naman Bafna</a>, the tabla artiste in this concert, is a student of Shri Kiran Yavagal.`,
     ['naman', 'tabla', 'lineage']),
   lineage: note('Guru-Shishya Parampara', 'Teachers',
     `Coming Soon...`,
