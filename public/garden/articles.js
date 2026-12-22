@@ -223,7 +223,15 @@ Alongside his performing career, Shri Kiran Yavagal teaches the tabla at Yavagal
 <a href="#naman">Naman Bafna</a>, the tabla artiste in this concert, is a student of Shri Kiran Yavagal.`,
     ['naman', 'tabla', 'lineage']),
   lineage: note('Guru-Shishya Parampara', 'Teachers',
-    `Coming Soon...`,
+    `The guru-shishya parampara is a long-standing Indian tradition of transmitting knowledge from teacher (guru) to student (shishya) across generations.
+
+In <a href="#hindustani-classical-music">Hindustani classical music</a>, much of the art is transmitted orally. Through repeated listening, imitation and practice, the student gradually imbibes musical nuances that are difficult to communicate through words or notation.
+
+Traditionally, students lived with their guru in a gurukul, participating in the daily life of the guru and learning from the wider community of students.
+
+Over time, the student develops an individual musical expression while carrying forward the tradition inherited from the guru.
+
+A significant part of the learning takes place outside formal instruction, simply by being in the presence of the guru and observing how they engage with music.`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
     `The cello is a four-stringed instrument that is played by drawing a bow across its strings.
