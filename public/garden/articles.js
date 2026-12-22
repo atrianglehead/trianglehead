@@ -235,7 +235,7 @@ A significant part of the learning takes place outside formal instruction, simpl
 
 <a href="#omkarnath">Shri Omkarnath Havaldar</a>, the teacher of three of this concert’s artists, carries forward the work of his musical ancestors through his academy, <a href="https://www.instagram.com/omkarnathhavaldar_musicacademy?dmpr=MTdoZ2ZmZXQ0MjduNg==" target="_blank" rel="noopener">Omkarnath Havaldar Music Academy</a> (OHMA).
 
-<a href="#kiran">Shri Kiran Yavagal</a>, <a href="#naman">Naman Bafna</a>’s teacher, carries forward his musical legacy through his work at Yavagal Academy.`,
+<a href="#kiran">Shri Kiran Yavagal</a>, <a href="#naman">Naman Bafna</a>’s teacher, carries forward his rich musical legacy through his work at Yavagal Academy.`,
     ['omkarnath', 'kiran', 'hindustani-classical-music']),
   cello: note('Cello', 'Instrument',
     `The cello is a four-stringed instrument that is played by drawing a bow across its strings.
