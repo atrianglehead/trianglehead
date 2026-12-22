@@ -291,13 +291,13 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
 });
 
 const guideGroups = [
-  ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'thaat', 'laya', 'ektaal', 'teentaal']],
-  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
-  ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
-  ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
-  ['The poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]
+  ['Their Teachers', ['omkarnath', 'kiran', 'lineage']],
+  ['The Instruments', ['cello', 'veena', 'tabla', 'tanpura']],
+  ['Musical Foundations', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
+  ['Melody and Rhythm', ['swara', 'samvaad', 'bhimpalasi', 'thaat', 'laya', 'ektaal', 'teentaal']],
+  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
+  ['The Poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]
 ];
 
 // Keep previously shared programme links working.
