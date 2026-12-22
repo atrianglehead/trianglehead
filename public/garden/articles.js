@@ -297,7 +297,7 @@ const guideGroups = [
   ['Musical Foundations', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
   ['Melody and Rhythm', ['swara', 'samvaad', 'bhimpalasi', 'thaat', 'laya', 'ektaal', 'teentaal']],
   ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
-  ['The Poetry', ['bhakti', 'nada-yoga', 'ahata-nada', 'anahata-nada']]
+  ['The Poetry', ['bhakti', 'nada-yoga']]
 ];
 
 // Keep previously shared programme links working.
