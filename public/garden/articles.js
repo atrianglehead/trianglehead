@@ -43,7 +43,7 @@ const guides = {
       <div data-demo="cycle"></div>
       <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
-    related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'vilambit', 'bhimpalasi']
+    related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   anirudh: {
     title: 'Anirudh Venkatesh', category: 'Cello',
@@ -146,7 +146,7 @@ Object.assign(guides, {
     The first maatra of a taal is called the sam, and is the home maatra of the taal. While <a href="#improvisation">improvising</a> within a taal, a practitioner aims to return to the sam using the primary refrain (mukhda) of the <a href="#bandish">composition</a>.
 
     In this concert, the artists explore two taals: <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
-    ['ektaal', 'teentaal', 'tabla', 'bandish', 'improvisation']),
+    ['laya', 'ektaal', 'teentaal', 'tabla', 'bandish', 'improvisation']),
   teentaal: {
     title: 'Teentaal', category: 'Rhythm',
     body: `
@@ -156,7 +156,7 @@ Object.assign(guides, {
       <div data-demo="teentaal"></div>
       <p><small>Notice how the sound thins out for part of the second half of the taal. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/teentaal">Explore the tabla pattern on Tabla Focus</a>`,
-    related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'drut', 'bhimpalasi']
+    related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   aalaap: note('Aalaap', 'Programme',
     `The aalaap is a slow, meditative exploration of a <a href="#raag">raag</a> at the start of a <a href="#hindustani-classical-music">Hindustani classical</a> performance.
@@ -172,13 +172,14 @@ The jod, while still relatively slow, introduces the listener to rhythmic emphas
     `Bandish, meaning “binding together”, refers to a melodic composition in <a href="#hindustani-classical-music">Hindustani classical music</a>.
 
 Its name derives from the fact that it is a fixed composition set to (bound to) a <a href="#raag">raag</a>, a <a href="#taal">taal</a> and possibly some lines of poetry.`,
-    ['vilambit', 'drut', 'bhimpalasi', 'ektaal', 'teentaal', 'improvisation']),
-  vilambit: note('Vilambit', 'Tempo',
-    `Coming Soon...`,
-    ['bandish', 'ektaal', 'drut']),
-  drut: note('Drut', 'Tempo',
-    `Coming Soon...`,
-    ['bandish', 'teentaal', 'vilambit']),
+    ['laya', 'bhimpalasi', 'ektaal', 'teentaal', 'improvisation']),
+  laya: note('Laya', 'Tempo',
+    `Laya is the speed of the underlying rhythmic pulse.
+
+Slow laya is called vilambit, while fast laya is called drut.
+
+In this concert, Vilambit <a href="#ektaal">Ektaal</a> is Ektaal played at a slow laya, while Drut <a href="#teentaal">Teentaal</a> is nothing but Teentaal played at a fast laya.`,
+    ['taal', 'ektaal', 'teentaal', 'bandish']),
   improvisation: note('Improvisation', 'Listening',
     `Spontaneous creation using any and all materials at hand is the basis of improvisation.
 
@@ -248,7 +249,7 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
   ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kaafi', 'thaat', 'ektaal', 'teentaal']],
-  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
+  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'laya']],
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
   ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
@@ -259,3 +260,5 @@ const guideGroups = [
 guides.kafi = guides.kaafi;
 guides.alaap = guides.aalaap;
 guides.jor = guides.jod;
+guides.vilambit = guides.laya;
+guides.drut = guides.laya;
