@@ -224,7 +224,9 @@ function setupLaya(container) {
   const minBpm = 16;
   const maxBpm = 240;
   const ratio = maxBpm / minBpm;
-  slider.value = Math.round(slider.max * Math.log(96 / minBpm) / Math.log(ratio));
+  const initialBpm = location.hash === '#vilambit' ? examples.cycle.baseTempo
+    : location.hash === '#drut' ? examples.teentaal.baseTempo : 96;
+  slider.value = Math.round(slider.max * Math.log(initialBpm / minBpm) / Math.log(ratio));
   let period;
 
   slider.oninput = () => {
@@ -379,7 +381,7 @@ listen.querySelector('details').addEventListener('toggle', event => {
 function indexLinks(key) {
   const alias = key === 'vilambit' || key === 'drut';
   const label = alias ? key[0].toUpperCase() + key.slice(1) : guides[key].title;
-  return `<a href="#${alias ? 'laya' : key}">${label}</a>`;
+  return `<a href="#${key}">${label}</a>`;
 }
 
 const sections = guideGroups.map(([heading, keys]) => [
