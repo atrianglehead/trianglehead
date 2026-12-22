@@ -212,7 +212,7 @@ An environmental engineer by training, he is the founder of Climate Dot, a not-f
   kiran: note('Shri Kiran Yavagal', 'Guru',
     `Shri Kiran Yavagal is a <a href="#hindustani-classical-music">Hindustani classical</a> <a href="#tabla">tabla</a> artiste, soloist, accompanist and teacher.
 
-He was initiated into tabla by his father, <a href="https://www.ravindrayavagal.com/pandit-ji_1/biography" target="_blank" rel="noopener">Pt. Ravindra Yavagal</a>, a recipient of the Sangeet Natak Akademi Award. He received further training from Shri Udayraj Karpur, Shri M. Nagesh, Pt. Sheshagiri Hangal and <a href="https://www.yogeshsamsi.com/about" target="_blank" rel="noopener">Pt. Yogesh Samsi</a> of the Punjab gharana.
+He was initiated into tabla by his father, <a href="https://www.ravindrayavagal.com/pandit-ji_1/biography" target="_blank" rel="noopener">Pt. Ravindra Yavagal</a>, a recipient of the Sangeet Natak Akademi Award. He received further training from Shri Udayraj Karpur, Shri M. Nagesh, <a href="https://www.thehindu.com/arts/Majestically-mellow/article16815534.ece" target="_blank" rel="noopener">Pt. Sheshagiri Hangal</a> and <a href="https://www.yogeshsamsi.com/about" target="_blank" rel="noopener">Pt. Yogesh Samsi</a> of the Punjab gharana.
 
 A postgraduate in tabla, he is an ‘A’ graded artiste of All India Radio and Doordarshan and a recipient of the national scholarship instituted by the Centre for Cultural Resources and Training (CCRT), Government of India.
 
