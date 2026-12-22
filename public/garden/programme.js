@@ -209,8 +209,9 @@ function setupLaya(container) {
   container.className = 'demo';
   container.innerHTML = `
     <button type="button">Play Laya</button>
+    <p class="listening-prompt" id="laya-hint">Move slider to adjust laya.</p>
     <label class="tempo">Slower
-      <input type="range" min="16" max="240" value="96" aria-label="Laya speed">
+      <input type="range" min="0" max="1000" aria-label="Laya speed" aria-describedby="laya-hint">
       Faster
     </label>
     <output aria-live="polite"></output>
@@ -220,12 +221,16 @@ function setupLaya(container) {
   const indicator = container.querySelector('output');
   const status = container.querySelector('[role=status]');
   let clock, timer, nextBeat;
-  let period = 60 / slider.valueAsNumber;
+  const minBpm = 16;
+  const maxBpm = 240;
+  const ratio = maxBpm / minBpm;
+  slider.value = Math.round(slider.max * Math.log(96 / minBpm) / Math.log(ratio));
+  let period;
 
   slider.oninput = () => {
-    const speed = slider.valueAsNumber;
+    const speed = Math.round(minBpm * ratio ** (slider.valueAsNumber / slider.max));
     // Illustrative tempo bands for the listening exercise.
-    const name = speed < 60 ? 'Vilambit' : speed < 140 ? 'Madhya' : 'Drut';
+    const name = speed <= 80 ? 'Vilambit' : speed <= 150 ? 'Madhya' : 'Drut';
     if (indicator.value !== name) indicator.value = name;
     slider.setAttribute('aria-valuetext', name);
     // Preserve progress through the beat while the slider moves.
