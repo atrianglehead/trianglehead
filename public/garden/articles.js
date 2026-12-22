@@ -277,7 +277,11 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 In the <a href="#vilambit">vilambit</a> <a href="#bandish">bandish</a> presented at this concert, the sound of Krishna’s flute draws the devotee away from the concerns of everyday life.`,
     ['bandish', 'nada-yoga']),
   'nada-yoga': note('Naada Yoga', 'Poetry',
-    `Coming Soon...`,
+    `Naada Yoga is a meditative practice in which sound is used as a means of turning one's attention inwards.
+
+Aahata Naada is audible sound produced by physical vibration. Anaahata Naada, meaning “unstruck sound”, is the inner sound perceived in deep meditation.
+
+In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner seeks to discover Anaahata Naada through contemplation of Aahata Naada.`,
     ['tanpura', 'veena', 'bhakti']),
   listening: {
     title: 'Recommended listening', category: 'Recordings',
