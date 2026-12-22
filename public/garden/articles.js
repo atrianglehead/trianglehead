@@ -137,9 +137,9 @@ Object.assign(guides, {
     These are the seven <a href="#swara">swaras</a> of the Kaafi Thaat.`,
     ['thaat', 'bhimpalasi', 'raag'], 'swaras'),
   taal: note('Taal', 'Rhythm',
-    `A taal is an expression of time through cyclic action. The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali).
+    `A taal is an expression of time through cyclic action.
 
-    A taal is defined as a fixed sequence of hand-claps and hand-waves. The duration between any two actions can be divided into beats called maatras.
+    The two primary actions used to express a taal are the hand-clap (taali) and the hand-wave (khaali). The duration between any two actions can be divided into beats called maatras.
 
     When a taal is performed on a percussive instrument such as the <a href="#tabla">tabla</a>, it can be recognised by its characteristic sequence of percussive sounds (ṭheka). These sounds have oral analogues such as Dha, Dhin, Kat, Ta, Na, Ge, etc.
 
