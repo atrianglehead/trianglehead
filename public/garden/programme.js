@@ -249,15 +249,17 @@ function setupDemo(container) {
     sequence = example.gestures.map((gesture, i) => {
       const start = i * groupSize;
       const beats = example.beats.slice(start, start + groupSize).map((strokes, j) =>
-        `<button type="button" data-maatra="${start + j}" aria-label="Play maatra ${start + j + 1}, ${strokes.join(' ')}">${start + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
-      return `<div><small>${gesture}</small>${beats}</div>`;
+        `<button type="button" data-maatra="${start + j}" aria-label="Play maatra ${start + j + 1}, ${j === 0 ? gesture + ', ' : ''}${strokes.join(' ')}"><small>${j === 0 ? gesture : ''}</small>${start + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
+      return `<div>${beats}</div>`;
     }).join('');
   }
   container.className = 'demo';
   container.insertAdjacentHTML('beforeend', `<button type="button">Play ${example.label}</button>
     <div class="sequence ${example.gestures ? 'rhythm' : ''}">${sequence}</div>${status}`);
   if (example.beats) {
-    container.prepend(container.querySelector('.rhythm'));
+    const rhythm = container.querySelector('.rhythm');
+    container.prepend(rhythm);
+    rhythm.insertAdjacentHTML('afterend', '<p class="listening-prompt">Try clapping and waving along with the taal.</p>');
     container.querySelector('[role=status]').insertAdjacentHTML('beforebegin', `
       <label class="tempo">Slower
         <input type="range" min="${example.minTempo}" max="${example.maxTempo}" step="1" value="${example.tempo ?? example.baseTempo}" aria-label="${example.name} tempo">
@@ -294,6 +296,31 @@ document.querySelector('.index').innerHTML = sections.map(([heading, keys]) =>
     <div>${keys.map(key => `<a href="#${key}">${guides[key].title}</a>`).join('')}</div>
   </section>`
 ).join('') + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
+
+// One selector controls every stanza of its bandish. Wider layouts show all three.
+for (const movement of document.querySelectorAll('.movement')) {
+  const lyrics = movement.querySelector('.lyrics');
+  if (!lyrics) continue;
+  const options = document.createElement('div');
+  options.className = 'lyric-options';
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', movement.querySelector('h3').textContent + ' lyrics');
+  const blocks = movement.querySelectorAll('.lyrics-block');
+  function select(version) {
+    for (const block of blocks) block.classList.toggle('selected', block.classList.contains(version));
+    for (const button of options.children) button.setAttribute('aria-pressed', button.dataset.version === version);
+  }
+  for (const [version, label] of Object.entries({ devanagari: 'Hindi', transliteration: 'English', translation: 'Translation' })) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset.version = version;
+    button.onclick = () => select(version);
+    options.append(button);
+  }
+  select('transliteration');
+  lyrics.before(options);
+}
 
 const chapters = document.querySelector('.chapters');
 const links = [...chapters.querySelectorAll('a')];

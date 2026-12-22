@@ -164,8 +164,19 @@ h2 { scroll-margin-top: 24px; }
 .index { margin: 20px auto; max-width: 36em; }
 .index section { padding: 18px 0 10px; border-top: 1px solid #d9cbb6; }
 .index h3 { font-size: 16px; margin-bottom: 4px; }
-.index div { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 20px; }
-.index a { padding-block: 9px; line-height: 1.55; }
+.index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.index a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 15px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.index a:is(:hover, :focus-visible) { color: white; background: var(--wine); border-color: var(--wine); }
 .teacher a, .artist-name a:not(.instrument), .subtitle a { color: inherit; }
 html:has(dialog:modal) { overflow: hidden; }
 dialog {
@@ -188,7 +199,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader footer { border-top: 1px solid var(--gold); margin-top: 24px; }
 #reader small { font-style: italic; color: #655340; font-size: 16px; }
 .demo { border-block-start: 1px solid #d9cbb6; padding: 14px 0; }
-.demo button { background: var(--wine); color: var(--paper); padding: 6px 16px; border-radius: 24px; }
+.demo button { background: var(--wine); color: white; padding: 6px 16px; border-radius: 24px; }
 .sequence { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
 .sequence span { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; border-radius: 50%; }
 .sequence .active { background: var(--wine); color: white; font-weight: bold; }
@@ -209,7 +220,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 [data-demo="teentaal"] .rhythm { grid-template-columns: 1fr; }
 [data-demo="teentaal"] .rhythm div { grid-template-columns: repeat(4, 1fr); }
-.rhythm small { grid-column: 1 / -1; padding-block: 3px; }
+#reader .rhythm small { display: block; min-height: 1.4em; font-size: 14px; color: inherit; }
+.rhythm + .listening-prompt { text-align: center; }
 .rhythm button {
   background: transparent;
   color: var(--wine);
@@ -460,7 +472,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index { display: grid; max-width: none; column-gap: 48px; }
 .index section { padding: 22px 0; }
 .index section::before { content: "❋"; color: var(--flower); }
-.index h3 { margin: 6px 0; }
+.index h3 { margin: 6px 0 14px; }
 .index section:last-child { align-content: center; }
 @media (min-width: 700px) {
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -478,3 +490,26 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   .cover { position: sticky; top: min(72px, 100dvh - 1120px); }
 }
 .scales .swara-keys u { text-underline-offset: .2em; }
+
+.listen-link { font-style: italic; }
+.lyric-options { display: none; }
+@media screen and (max-width: 749px) {
+  .lyric-options {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 3px;
+    border: 1px solid var(--gold);
+    border-radius: 32px;
+  }
+  .lyric-options button {
+    padding: 4px clamp(7px, 3vw, 16px);
+    font-size: 16px;
+    color: var(--wine);
+    border-radius: 28px;
+    min-height: 44px;
+  }
+  .lyric-options button[aria-pressed="true"] { background: var(--wine); color: white; }
+  .lyric-options ~ .lyrics .lyrics-block:not(.selected) { display: none; }
+  .lyric-options + .lyrics .lyrics-block { border-top: none; }
+  .lyric-options ~ .lyrics { margin-top: 0; }
+}
