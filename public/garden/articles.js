@@ -188,10 +188,10 @@ In this concert, Vilambit <a href="#ektaal">Ektaal</a> is Ektaal played at a slo
 An environmental engineer by training, he is the founder of Climate Dot, a not-for-profit organisation dedicated to addressing climate change. He writes on philosophy and the inner life at <a href="https://www.akhileshmagal.in/" target="_blank" rel="noopener">www.akhileshmagal.in</a>.`,
     ['veena', 'omkarnath', 'anirudh', 'pranav', 'jod']),
   naman: note('Naman Bafna', 'Tabla',
-    `Coming Soon...`,
+    `Naman Bafna is an electronics engineer and learns <a href="#tabla">tabla</a> from <a href="#kiran">Shri Kiran Yavagal</a>.`,
     ['tabla', 'kiran', 'pranav', 'ektaal', 'teentaal']),
   pranav: note('Pranav Bharadwaj', 'Tanpura',
-    `Coming Soon...`,
+    `Pranav is an industrial designer who learns <a href="#hindustani-classical-music">Hindustani vocal music</a> from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.`,
     ['tanpura', 'omkarnath', 'anirudh', 'akhilesh', 'naman']),
   omkarnath: {
     title: 'Shri Omkarnath Havaldar',
