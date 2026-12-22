@@ -242,7 +242,13 @@ The four main strings are plucked with plectrums worn on the index and middle fi
 While the Saraswati veena is played chiefly in a South Indian classical style, this concert features it in a <a href="#hindustani-classical-music">Hindustani classical</a> context.`,
     ['akhilesh', 'cello', 'tabla', 'jod']),
   tabla: note('Tabla', 'Instrument',
-    `Coming Soon...`,
+    `The tabla is a pair of hand drums differing in size and shape.
+
+The smaller drum, called the daayaan (or confusingly enough, the tabla), creates sounds with more treble and tonality. The bigger drum, called the baayaan or daggaa, creates sounds richer in bass.
+
+Using the fingers and palms of both hands in complex ways, the tabla can create a wide variety of sounds, each of which has an equivalent pronounceable syllable known as bol.
+
+The tabla is the primary percussion instrument in <a href="#hindustani-classical-music">Hindustani classical music</a>.`,
     ['naman', 'taal', 'ektaal', 'teentaal']),
   tanpura: note('Tanpura', 'Instrument',
     `The tanpura (or tambura) is a four-stringed instrument played by plucking its strings with one’s fingers.
