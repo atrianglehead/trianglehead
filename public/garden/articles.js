@@ -204,7 +204,7 @@ An environmental engineer by training, he is the founder of Climate Dot, a not-f
       <p>Through concert initiatives taken up by OHMA, such as Aarohi, Swara Prabhat and Swara Saannidhya Sangeeta Mahotsava, Shri Omkarnath Havaldar creates performance opportunities for emerging musicians and presents established artistes.</p>
       <p>Three of the performers in this concert, <a href="#anirudh">Anirudh Venkatesh</a>, <a href="#akhilesh">Akhilesh Magal</a> and <a href="#pranav">Pranav Bharadwaj</a>, are students of Shri Omkarnath Havaldar.</p>
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
-      <a href="https://www.youtube.com/@OmkarnathHavaldar" target="_blank" rel="noopener">Watch Shri Omkarnath Havaldar on YouTube</a>`,
+      <a href="https://www.youtube.com/@OmkarnathHavaldar/videos" target="_blank" rel="noopener">Watch Shri Omkarnath Havaldar on YouTube</a>`,
     related: ['anirudh', 'akhilesh', 'pranav', 'lineage', 'nada-yoga', 'bhimpalasi']
   },
   kiran: note('Shri Kiran Yavagal', 'Guru',
