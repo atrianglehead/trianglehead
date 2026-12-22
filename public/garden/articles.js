@@ -193,9 +193,19 @@ An environmental engineer by training, he is the founder of Climate Dot, a not-f
   pranav: note('Pranav Bharadwaj', 'Tanpura',
     `Coming Soon...`,
     ['tanpura', 'omkarnath', 'anirudh', 'akhilesh', 'naman']),
-  omkarnath: note('Shri Omkarnath Havaldar', 'Guru',
-    `Coming Soon...`,
-    ['anirudh', 'akhilesh', 'pranav', 'lineage', 'nada-yoga', 'bhimpalasi']),
+  omkarnath: {
+    title: 'Shri Omkarnath Havaldar',
+    category: 'Guru',
+    body: `
+      <p>Shri Omkarnath Havaldar is a <a href="#hindustani-classical-music">Hindustani classical</a> vocalist, composer and teacher.</p>
+      <p>He is the founder of the Omkarnath Havaldar Music Academy (OHMA), Bengaluru, through which he nurtures the next generation of classical musicians and carries forward the <a href="#lineage">guru-shishya parampara</a>.</p>
+      <p>He was initiated into music by his father, Pt. Dr. Nagaraj Rao Havaldar. He received further training from Pt. Madhava Gudi of the Kirana gharana and Pt. Panchakshari Swami Mattigatti of the Jaipur-Atrauli gharana. He also studied Dhrupad and Khayal under the guidance of Pt. Indudhar Nirody of the Agra and Gwalior gharanas.</p>
+      <p>A postgraduate in music and a graded artiste of All India Radio and Doordarshan, he is the recipient of several honours, including the Kishora Pratibha Puraskar and the Pandit Mallikarjuna Mansur Youth Award. He is also involved in designing Indian musical instruments.</p>
+      <p>Through concert initiatives taken up by OHMA, such as Aarohi, Swara Prabhat and Swara Saannidhya Sangeeta Mahotsava, Shri Omkarnath Havaldar creates performance opportunities for emerging musicians and presents established artistes.</p>
+      <p>Three of the performers in this concert, <a href="#anirudh">Anirudh Venkatesh</a>, <a href="#akhilesh">Akhilesh Magal</a> and <a href="#pranav">Pranav Bharadwaj</a>, are students of Shri Omkarnath Havaldar.</p>
+      <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>`,
+    related: ['anirudh', 'akhilesh', 'pranav', 'lineage', 'nada-yoga', 'bhimpalasi']
+  },
   kiran: note('Shri Kiran Yavagal', 'Guru',
     `Coming Soon...`,
     ['naman', 'tabla', 'lineage']),
