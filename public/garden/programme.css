@@ -111,6 +111,7 @@ address { font-style: normal; }
   border-top: 1px solid #d9cbb6;
   min-width: 0;
 }
+.lyrics-block.devanagari, .lyrics-block.transliteration { text-align: center; }
 .lyrics-block p { margin: 0 0 12px; }
 .lyrics-block p:last-child { margin-bottom: 0; }
 .devanagari {
