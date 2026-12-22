@@ -287,13 +287,18 @@ listen.querySelector('details').addEventListener('toggle', event => {
   if (!event.target.open && event.target.contains(playback?.container)) stopAudio();
 });
 
+function indexLinks(key) {
+  const labels = key === 'laya' ? [guides[key].title, 'Vilambit', 'Drut'] : [guides[key].title];
+  return labels.map(label => `<a href="#${key}">${label}</a>`).join('');
+}
+
 const sections = guideGroups.map(([heading, keys]) => [
   heading,
   keys.filter(key => key !== 'listening')
 ]);
 document.querySelector('.index').innerHTML = sections.map(([heading, keys]) =>
   `<section><h3>${heading}</h3>
-    <div>${keys.map(key => `<a href="#${key}">${guides[key].title}</a>`).join('')}</div>
+    <div>${keys.map(indexLinks).join('')}</div>
   </section>`
 ).join('') + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
 
