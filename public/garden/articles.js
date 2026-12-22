@@ -16,7 +16,7 @@ const guides = {
   bhimpalasi: {
     title: 'Raag Bhimpalasi', category: 'Melody',
     body: `
-      <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#kaafi">Kaafi Thaat</a>. It is typically performed in the late afternoon or early evening.</p>
+      <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#thaat">Kaafi Thaat</a>. It is typically performed in the late afternoon or early evening.</p>
 
       <p>Sa is the home <a href="#swara">swara</a>. The Aaroha (ascent) skips Re and Dha. All swaras are present in the Avaroha (descent).</p>
       <p><small>The synthesized audio examples below only sketch the swaras. Practitioners slide and bend between these swaras in a variety of ways.</small></p>
@@ -32,7 +32,7 @@ const guides = {
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
       <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>
       <a href="https://tanarang.com/raag-bheempalasi/" target="_blank" rel="noopener">More phrases and recordings on Tanarang</a>`,
-    related: ['raag', 'kaafi', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
+    related: ['raag', 'thaat', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
   },
   ektaal: {
     title: 'Ektaal', category: 'Rhythm',
@@ -120,7 +120,7 @@ Object.assign(guides, {
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
     Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
-    ['bhimpalasi', 'raag', 'thaat', 'kaafi', 'samvaad', 'tanpura'], 'swaras'),
+    ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura'], 'swaras'),
   samvaad: note('Samvaad', 'Melody',
     `Samvaad, which means “to speak in unison” or “to converse,” occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>.
 
@@ -131,13 +131,8 @@ Object.assign(guides, {
 
     In <a href="#hindustani-classical-music">Hindustani classical music</a>, there are ten thaats. Each raag belongs to one thaat.
 
-    Here are the seven swaras of the <a href="#kaafi">Kaafi Thaat</a>, which is the parent thaat of <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
-    ['kaafi', 'raag', 'bhimpalasi'], 'swaras'),
-  kaafi: note('Kaafi Thaat', 'Melody',
-    `Kaafi is the name of the <a href="#thaat">thaat</a> to which <a href="#bhimpalasi">Raag Bhimpalasi</a> belongs. Other <a href="#raag">raags</a> in this thaat include Bageshree, Kaafi, and Pilu.
-
-    These are the seven <a href="#swara">swaras</a> of the Kaafi Thaat.`,
-    ['thaat', 'bhimpalasi', 'raag'], 'swaras'),
+    Here are the seven swaras of the Kaafi Thaat, which is the parent thaat of <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
+    ['raag', 'bhimpalasi'], 'swaras'),
   taal: note('Taal', 'Rhythm',
     `A taal is an expression of time through cyclic action.
 
@@ -250,7 +245,7 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kaafi', 'thaat', 'laya', 'ektaal', 'teentaal']],
+  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'thaat', 'laya', 'ektaal', 'teentaal']],
   ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
@@ -259,7 +254,8 @@ const guideGroups = [
 ];
 
 // Keep previously shared programme links working.
-guides.kafi = guides.kaafi;
+guides.kaafi = guides.thaat;
+guides.kafi = guides.thaat;
 guides.alaap = guides.aalaap;
 guides.jor = guides.jod;
 guides.vilambit = guides.laya;
