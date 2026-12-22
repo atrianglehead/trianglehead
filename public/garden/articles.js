@@ -272,7 +272,9 @@ The tuning and playing of a tanpura require a high degree of skill, with the sma
 The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura in the course of exploring a <a href="#raag">raag</a>.`,
     ['pranav', 'samvaad', 'swara', 'raag', 'nada-yoga', 'omkarnath', 'bhimpalasi']),
   bhakti: note('Bhakti', 'Poetry',
-    `Coming Soon...`,
+    `Bhakti is a Sanskrit word meaning devotion. In the Indian musical tradition, bhakti is often depicted as a personal relationship between the devotee and the divine.
+
+In the <a href="#vilambit">vilambit</a> <a href="#bandish">bandish</a> presented at this concert, the sound of Krishna’s flute draws the devotee away from the concerns of everyday life.`,
     ['bandish', 'nada-yoga']),
   'nada-yoga': note('Naada Yoga', 'Poetry',
     `Coming Soon...`,
