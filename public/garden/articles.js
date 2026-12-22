@@ -191,7 +191,7 @@ An environmental engineer by training, he is the founder of Climate Dot, a not-f
     `Naman Bafna is an electronics engineer and learns <a href="#tabla">tabla</a> from <a href="#kiran">Shri Kiran Yavagal</a>.`,
     ['tabla', 'kiran', 'pranav', 'ektaal', 'teentaal']),
   pranav: note('Pranav Bharadwaj', 'Tanpura',
-    `Pranav is an industrial designer who learns <a href="#hindustani-classical-music">Hindustani vocal music</a> from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.`,
+    `Pranav is an industrial designer who learns <a href="#hindustani-classical-music">Hindustani vocal music</a> from <a href="#omkarnath">Shri Omkarnath Havaldar</a>. He answers yes to the question “How much can you deadlift?” and has mentioned his distaste for overly long lifespans.`,
     ['tanpura', 'omkarnath', 'anirudh', 'akhilesh', 'naman']),
   omkarnath: {
     title: 'Shri Omkarnath Havaldar',
