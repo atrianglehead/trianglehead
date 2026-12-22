@@ -108,7 +108,9 @@ Object.assign(guides, {
     In this concert, the musicians explore a raag called <a href="#bhimpalasi">Bhimpalasi</a> and two taals - <a href="#ektaal">Ektaal</a> and <a href="#teentaal">Teentaal</a>.`,
     ['raag', 'taal', 'improvisation', 'lineage', 'bhimpalasi', 'bandish', 'listening']),
   raag: note('Raag', 'Melody',
-    `A raag is the expression of emotion through melody. It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni. Sa is the home swara, serving as a resting place in almost every raag.
+    `A raag is the expression of emotion through melody.
+
+    It uses five or more of the basic seven <a href="#swara">swaras</a>: Sa, Re, Ga, Ma, Pa, Dha, and Ni. Sa is the home swara, serving as a resting place in almost every raag.
 
     A raag's identity is established in the mind of the listener by exploring the characteristic relationships among the raag's <a href="#swara">swaras</a>. The raag's identity is the bridge that connects the artist and the listener, allowing them to share a musical experience.
 
