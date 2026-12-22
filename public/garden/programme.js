@@ -211,7 +211,7 @@ function setupLaya(container) {
     <button type="button">Play Laya</button>
     <p class="listening-prompt" id="laya-hint">Move slider to adjust laya.</p>
     <label class="tempo">Slower
-      <input type="range" min="0" max="1000" aria-label="Laya speed" aria-describedby="laya-hint">
+      <input type="range" min="0" max="1200" aria-label="Laya speed" aria-describedby="laya-hint">
       Faster
     </label>
     <output aria-live="polite"></output>
@@ -221,18 +221,26 @@ function setupLaya(container) {
   const indicator = container.querySelector('output');
   const status = container.querySelector('[role=status]');
   let clock, timer, nextBeat;
-  const minBpm = 16;
-  const maxBpm = 240;
-  const ratio = maxBpm / minBpm;
+  // Each laya occupies an equal stretch of the slider with its own logarithmic scale.
+  const bands = [
+    { name: 'Vilambit', min: 16, max: 80 },
+    { name: 'Madhya', min: 81, max: 150 },
+    { name: 'Drut', min: 151, max: 240 }
+  ];
+  const width = slider.max / bands.length;
   const initialBpm = location.hash === '#vilambit' ? examples.cycle.baseTempo
     : location.hash === '#drut' ? examples.teentaal.baseTempo : 96;
-  slider.value = Math.round(slider.max * Math.log(initialBpm / minBpm) / Math.log(ratio));
+  const initialIndex = bands.findIndex(band => initialBpm <= band.max);
+  const initial = bands[initialIndex];
+  const fraction = Math.log(initialBpm / initial.min) / Math.log(initial.max / initial.min);
+  slider.value = Math.round(width * (initialIndex + fraction));
   let period;
 
   slider.oninput = () => {
-    const speed = Math.round(minBpm * ratio ** (slider.valueAsNumber / slider.max));
-    // Illustrative tempo bands for the listening exercise.
-    const name = speed <= 80 ? 'Vilambit' : speed <= 150 ? 'Madhya' : 'Drut';
+    const position = slider.valueAsNumber / width;
+    const index = Math.min(Math.floor(position), bands.length - 1);
+    const { name, min, max } = bands[index];
+    const speed = Math.round(min * (max / min) ** (position - index));
     if (indicator.value !== name) indicator.value = name;
     slider.setAttribute('aria-valuetext', name);
     // Preserve progress through the beat while the slider moves.
