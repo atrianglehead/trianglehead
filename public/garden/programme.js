@@ -113,11 +113,15 @@ function makeClip(example) {
 
 function stopAudio() {
   if (!playback) return;
-  const { player, button, label, container, frame } = playback;
+  const { player, button, label, container, frame, stopPulse } = playback;
   playback = null;
-  cancelAnimationFrame(frame);
-  player.pause();
-  URL.revokeObjectURL(player.src);
+  if (player) {
+    cancelAnimationFrame(frame);
+    player.pause();
+    URL.revokeObjectURL(player.src);
+  } else {
+    stopPulse();
+  }
   if (label !== null) {
     button.textContent = label;
     button.classList.remove('playing');
@@ -201,7 +205,87 @@ function swaraSymbol(note) {
   return `<span>${komal ? `<u>${names[note]}</u>` : names[note]}</span>`;
 }
 
+function setupLaya(container) {
+  container.className = 'demo';
+  container.innerHTML = `
+    <button type="button">Play Laya</button>
+    <label class="tempo">Slower
+      <input type="range" min="16" max="240" value="96" aria-label="Laya speed">
+      Faster
+    </label>
+    <output aria-live="polite"></output>
+    <div role="status"></div>`;
+  const slider = container.querySelector('input');
+  const button = container.querySelector('button');
+  const indicator = container.querySelector('output');
+  const status = container.querySelector('[role=status]');
+  let clock, timer, nextBeat;
+  let period = 60 / slider.valueAsNumber;
+
+  slider.oninput = () => {
+    const speed = slider.valueAsNumber;
+    // Illustrative tempo bands for the listening exercise.
+    const name = speed < 60 ? 'Vilambit' : speed < 140 ? 'Madhya' : 'Drut';
+    if (indicator.value !== name) indicator.value = name;
+    slider.setAttribute('aria-valuetext', name);
+    // Preserve progress through the beat while the slider moves.
+    const newPeriod = 60 / speed;
+    if (clock) {
+      const now = clock.currentTime;
+      const lastBeat = nextBeat - period;
+      nextBeat = lastBeat > now ? lastBeat + newPeriod : now + (nextBeat - now) * newPeriod / period;
+    }
+    period = newPeriod;
+  };
+  slider.oninput();
+
+  function schedule() {
+    const now = clock.currentTime;
+    if (nextBeat > now + .06) return;
+    const start = Math.max(now, nextBeat);
+    const tone = clock.createOscillator();
+    const envelope = clock.createGain();
+    tone.frequency.value = 2 * saHz;
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(.45, start + .003);
+    envelope.gain.exponentialRampToValueAtTime(.0001, start + .18);
+    tone.connect(envelope).connect(clock.destination);
+    tone.start(start);
+    tone.stop(start + .19);
+    nextBeat = start + period;
+  }
+
+  function stopPulse() {
+    clearInterval(timer);
+    clock?.close();
+    clock = null;
+  }
+  button.onclick = async () => {
+    const stopping = playback?.button === button;
+    stopAudio();
+    if (stopping) return;
+    const session = { container, button, label: button.textContent, stopPulse };
+    playback = session;
+    status.textContent = '';
+    button.textContent = 'Stop';
+    button.classList.add('playing');
+    try {
+      clock = new AudioContext();
+      await clock.resume();
+      if (playback !== session) return;
+      nextBeat = clock.currentTime;
+      schedule();
+      timer = setInterval(schedule, 25);
+    } catch {
+      if (playback !== session) return;
+      stopAudio();
+      status.textContent = 'Audio unavailable. Please try again.';
+    }
+  };
+}
+
 function setupDemo(container) {
+  if (container.dataset.demo === 'laya') return setupLaya(container);
   const example = examples[container.dataset.demo];
   const status = '<div role="status"></div>';
   const scale = container.closest('.scales');
@@ -288,8 +372,9 @@ listen.querySelector('details').addEventListener('toggle', event => {
 });
 
 function indexLinks(key) {
-  const labels = key === 'laya' ? [guides[key].title, 'Vilambit', 'Drut'] : [guides[key].title];
-  return labels.map(label => `<a href="#${key}">${label}</a>`).join('');
+  const alias = key === 'vilambit' || key === 'drut';
+  const label = alias ? key[0].toUpperCase() + key.slice(1) : guides[key].title;
+  return `<a href="#${alias ? 'laya' : key}">${label}</a>`;
 }
 
 const sections = guideGroups.map(([heading, keys]) => [

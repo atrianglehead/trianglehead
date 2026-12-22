@@ -513,3 +513,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   .lyric-options + .lyrics .lyrics-block { border-top: none; }
   .lyric-options ~ .lyrics { margin-top: 0; }
 }
+
+[data-demo="laya"] output {
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  color: var(--wine);
+  margin-top: 4px;
+}

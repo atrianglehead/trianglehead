@@ -176,10 +176,10 @@ Its name derives from the fact that it is a fixed composition set to (bound to) 
   laya: note('Laya', 'Tempo',
     `Laya is the speed of the underlying rhythmic pulse.
 
-Slow laya is called vilambit, while fast laya is called drut.
+A slow laya is called vilambit, a fast one is called drut, while the laya between them is called madhya.
 
 In this concert, Vilambit <a href="#ektaal">Ektaal</a> is Ektaal played at a slow laya, while Drut <a href="#teentaal">Teentaal</a> is nothing but Teentaal played at a fast laya.`,
-    ['taal', 'ektaal', 'teentaal', 'bandish']),
+    ['taal', 'ektaal', 'teentaal', 'bandish'], 'laya'),
   improvisation: note('Improvisation', 'Listening',
     `Spontaneous creation using any and all materials at hand is the basis of improvisation.
 
@@ -248,8 +248,8 @@ The practitioner aims to be in <a href="#samvaad">samvaad</a> with the tanpura i
 
 const guideGroups = [
   ['Getting started', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kaafi', 'thaat', 'ektaal', 'teentaal']],
-  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'laya']],
+  ['Melody and rhythm', ['swara', 'samvaad', 'bhimpalasi', 'kaafi', 'thaat', 'laya', 'ektaal', 'teentaal']],
+  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their teachers', ['omkarnath', 'kiran', 'lineage']],
   ['The instruments', ['cello', 'veena', 'tabla', 'tanpura']],
