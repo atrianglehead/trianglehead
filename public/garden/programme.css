@@ -386,11 +386,16 @@ body { background: var(--paper); }
 }
 .chapters a {
   text-decoration: none;
-  font-size: clamp(13px, 2vw, 16px);
+  font-size: clamp(14px, 2.25vw, 18px);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .09em;
   padding: 13px 0 11px;
   border-bottom: 2px solid transparent;
+}
+@media (max-width: 360px) {
+  .chapters { gap: 4vw; }
+  .chapters a { letter-spacing: .05em; }
 }
 .chapters a[aria-current] { border-color: var(--wine); }
 body:has(dialog[open]) .chapters { visibility: hidden; }
