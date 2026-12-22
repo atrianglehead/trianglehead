@@ -387,6 +387,8 @@ listen.querySelector('details').addEventListener('toggle', event => {
 });
 
 function indexLinks(key) {
+  if (key === 'ahata-nada') return '<a href="#nada-yoga">Aahata Naada</a>';
+  if (key === 'anahata-nada') return '<a href="#nada-yoga">Anaahata Naada</a>';
   const alias = key === 'vilambit' || key === 'drut';
   const label = alias ? key[0].toUpperCase() + key.slice(1) : guides[key].title;
   return `<a href="#${key}">${label}</a>`;

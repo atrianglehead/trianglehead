@@ -278,13 +278,7 @@ In the <a href="#vilambit">vilambit</a> <a href="#bandish">bandish</a> presented
     ['bandish', 'nada-yoga']),
   'nada-yoga': note('Naada Yoga', 'Poetry',
     `Coming Soon...`,
-    ['ahata-nada', 'anahata-nada', 'tanpura', 'bhakti']),
-  'ahata-nada': note('Aahata Naada', 'Poetry',
-    `Coming Soon...`,
-    ['anahata-nada', 'nada-yoga', 'veena']),
-  'anahata-nada': note('Anaahata Naada', 'Poetry',
-    `Coming Soon...`,
-    ['ahata-nada', 'nada-yoga', 'veena']),
+    ['tanpura', 'veena', 'bhakti']),
   listening: {
     title: 'Recommended listening', category: 'Recordings',
     body: `<p>Coming Soon...</p>`,
@@ -309,3 +303,5 @@ guides.alaap = guides.aalaap;
 guides.jor = guides.jod;
 guides.vilambit = guides.laya;
 guides.drut = guides.laya;
+guides['ahata-nada'] = guides['nada-yoga'];
+guides['anahata-nada'] = guides['nada-yoga'];
