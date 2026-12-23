@@ -451,15 +451,6 @@ function markChapter() {
   chapters.querySelector('[aria-current]')?.removeAttribute('aria-current');
   current.setAttribute('aria-current', 'location');
 }
-// Start the unfragmented companion on Listen, even after browser scroll restoration.
-if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-  window.addEventListener('pageshow', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!location.hash) {
-      window.scrollTo(0, 0);
-      markChapter();
-    }
-  })), { once: true });
-}
 window.addEventListener('scroll', markChapter, { passive: true });
 window.addEventListener('resize', markChapter);
 markChapter();
