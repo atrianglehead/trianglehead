@@ -310,7 +310,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
     ['tanpura', 'veena', 'bhakti']),
   listening: {
     title: 'Recommended listening', category: 'Recordings',
-    body: `<p>Coming Soon...</p>`,
+    body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
 });
