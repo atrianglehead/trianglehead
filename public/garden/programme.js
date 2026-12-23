@@ -327,6 +327,10 @@ function setupDemo(container) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
     const all = container.querySelector('.play-all');
+    if (location.hash === '#swara' && container.dataset.demo === 'swaras') {
+      all.remove();
+      return;
+    }
     all.onclick = () => play(container, example, all);
     return;
   }
