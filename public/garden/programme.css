@@ -168,13 +168,13 @@ h2 { scroll-margin-top: 24px; }
 .index h3 { font-size: 16px; margin-bottom: 4px; }
 .index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .index a {
-  background: var(--button-bg, var(--beige));
+  background: var(--paper);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 6px 15px;
-  border: 1px solid var(--gold);
+  border: 1px solid #c0aa89;
   border-radius: 30px;
   text-decoration: none;
   line-height: 1.35;
@@ -492,11 +492,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index section:last-child { align-content: center; }
 @media (min-width: 700px) {
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .index section:nth-child(4n + 1), .index section:nth-child(4n) { background: var(--beige); --button-bg: var(--paper); }
+  .index section:nth-child(4n + 1), .index section:nth-child(4n) { background: var(--beige); }
 
 }
 @media (max-width: 699px) {
-  .index section:nth-child(odd) { background: var(--beige); --button-bg: var(--paper); }
+  .index section:nth-child(odd) { background: var(--beige); }
   .intro::before, .intro::after { width: 16%; top: 6px; }
   .intro { padding-bottom: 18px; }
   .intro p:nth-child(2) { margin-inline: auto; max-width: 78%; }
