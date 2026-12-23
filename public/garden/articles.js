@@ -127,7 +127,9 @@ Object.assign(guides, {
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="twelveSwaras"></div>
       </div>
-      <p>This pattern of twelve swaras repeats in both higher and lower directions. A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>`,
+      <p>This pattern of twelve swaras repeats in both higher and lower directions. A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
+      <p>Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.</p>
+      <div data-demo="swaras"></div>`,
     related: ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura']
   },
   samvaad: note('Samvaad', 'Melody',
