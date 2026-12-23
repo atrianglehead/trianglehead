@@ -66,7 +66,7 @@ const examples = {
   swaras: { label: 'all seven swaras', notes: bhimpalasiSwaras, interactive: true },
   threeOctaves: {
     label: 'all swaras',
-    notes: [-12, 0, 12].flatMap(offset => bhimpalasiSwaras.map(note => note + offset))
+    notes: [-12, 0, 12].flatMap(offset => bhimpalasiSwaras.map(note => note + offset)).concat(24)
   },
   up: { label: 'Aaroha', notes: [-2, 0, 3, 5, 7, 10, 12] },
   down: { label: 'Avaroha', notes: [12, 10, 9, 7, 5, 3, 2, 0] },

@@ -206,13 +206,13 @@ function swaraSymbol(note) {
   const degree = (note + 12) % 12;
   const lowerCase = degree === 5 || komalDegrees.includes(degree);
   const name = lowerCase ? names[degree].toLowerCase() : names[degree];
-  const dot = note < 0 ? '\u0323' : note >= 12 ? '\u0307' : '';
+  const dot = note >= 24 ? '\u0308' : note < 0 ? '\u0323' : note >= 12 ? '\u0307' : '';
   return `<span>${(name[0] + dot + name.slice(1)).normalize('NFC')}</span>`;
 }
 
 function swaraLabel(note) {
   const degree = (note + 12) % 12;
-  const octave = note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
+  const octave = note >= 24 ? 'Two octaves above ' : note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
   const variant = komalDegrees.includes(degree) ? 'Komal ' : degree === 6 ? 'Tivra ' : degree === 5 ? 'Shuddha ' : '';
   return octave + variant + names[degree];
 }

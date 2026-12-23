@@ -425,8 +425,12 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
 .scales [data-demo="threeOctaves"] .swara-keys {
   display: grid;
-  grid-template-columns: repeat(7, var(--circle-size));
+  grid-template-columns: repeat(8, var(--circle-size));
   row-gap: 10px;
+}
+.scales [data-demo="threeOctaves"] button[data-swara="0"],
+.scales [data-demo="threeOctaves"] button[data-swara="12"] {
+  grid-column-start: 1;
 }
 .scales [data-demo="twelveSwaras"] .swara-keys {
   display: grid;
