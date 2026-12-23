@@ -159,7 +159,15 @@ a:hover { text-decoration-color: var(--wine); }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .notation, .hint { text-align: center; font-size: 16px; text-wrap: balance; }
 .notation { margin: -8px 0 20px; }
-.hint { font-style: italic; margin: 0 0 18px; color: #655340; }
+.cover .hint {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 7px 12px;
+  background: rgba(84, 37, 30, .055);
+  color: #655340;
+  font-style: italic;
+}
 .cover nav a, #reader footer a, #reader > a[target] { display: inline-block; padding: 10px 4px; }
 .bandish-links {
   display: flex;
