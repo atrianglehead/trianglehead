@@ -423,6 +423,19 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
 #listen .demo, .scales .demo { border: none; padding: 0; }
 .scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
+/* Keep Sa together even when a font gives combining marks their own width. */
+.double-octave { position: relative; white-space: nowrap; }
+.double-octave::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - .66em);
+  left: .12em;
+  width: .11em;
+  height: .11em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: .21em 0 currentColor;
+}
 .scales [data-demo="threeOctaves"] .swara-keys {
   display: grid;
   grid-template-columns: repeat(8, var(--circle-size));

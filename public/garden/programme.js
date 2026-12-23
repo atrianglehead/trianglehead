@@ -206,7 +206,8 @@ function swaraSymbol(note) {
   const degree = (note + 12) % 12;
   const lowerCase = degree === 5 || komalDegrees.includes(degree);
   const name = lowerCase ? names[degree].toLowerCase() : names[degree];
-  const dot = note >= 24 ? '\u0308' : note < 0 ? '\u0323' : note >= 12 ? '\u0307' : '';
+  if (note >= 24) return `<span class="double-octave">${name}</span>`;
+  const dot = note < 0 ? '\u0323' : note >= 12 ? '\u0307' : '';
   return `<span>${(name[0] + dot + name.slice(1)).normalize('NFC')}</span>`;
 }
 
