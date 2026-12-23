@@ -139,11 +139,11 @@ Object.assign(guides, {
         <div data-demo="swaras"></div>
       </div>
       <p>This sequence can be repeated in both higher and lower directions.</p>
-      <p>A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
       <div class="scales">
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="threeOctaves"></div>
-      </div>`,
+      </div>
+      <p>A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>`,
     related: ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura']
   },
   samvaad: note('Samvaad', 'Melody',
