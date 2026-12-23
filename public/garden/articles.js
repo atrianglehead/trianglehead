@@ -122,11 +122,12 @@ Object.assign(guides, {
     title: 'Swara', category: 'Melody',
     body: `
       <p>A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.</p>
-      <p>Including all basic variants, there are twelve swaras in all.</p>
+      <p>Including their basic variants, there are twelve swaras.</p>
       <div class="scales">
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="twelveSwaras"></div>
       </div>
+      <p>Wherever a swara has two variants, the lower one is represented by a lowercase letter and the higher one by an uppercase letter.</p>
       <p>This pattern of twelve swaras repeats in both higher and lower directions. A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
       <p>Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.</p>
       <div class="scales">

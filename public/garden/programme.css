@@ -161,11 +161,19 @@ a:hover { text-decoration-color: var(--wine); }
 .notation { margin: -8px 0 20px; }
 .hint { font-style: italic; margin: 0 0 18px; color: #655340; }
 .cover nav a, #reader footer a, #reader > a[target] { display: inline-block; padding: 10px 4px; }
+.bandish-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: clamp(16px, 4.3vw, 18px);
+}
 .cover nav a { text-decoration-style: solid; }
 h2 { scroll-margin-top: 24px; }
 .index { margin: 20px auto; max-width: 36em; }
 .index section { padding: 18px 0 10px; border-top: 1px solid #d9cbb6; }
-.index h3 { font-size: 16px; margin-bottom: 4px; }
+.index h3 { font-size: 18px; margin-bottom: 4px; }
 .index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .index a {
   background: var(--paper);
@@ -401,7 +409,7 @@ body { background: var(--paper); }
 }
 .chapters a[aria-current] { border-color: var(--wine); }
 body:has(dialog[open]) .chapters { visibility: hidden; }
-#listen, #explore, #programme, #concert-programme, #about-raag { scroll-margin-top: 64px; }
+#listen, #explore, #programme, #concert-programme, #about-raag, .movement[id] { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
 #listen h2 { text-wrap: balance; text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
 .listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
@@ -492,6 +500,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index section:last-child { align-content: center; }
 @media (min-width: 700px) {
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index section:first-child div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-items: center;
+  }
 }
 @media (max-width: 699px) {
   .intro::before, .intro::after { width: 16%; top: 6px; }
