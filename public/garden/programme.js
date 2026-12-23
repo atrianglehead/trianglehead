@@ -318,8 +318,7 @@ function setupDemo(container) {
     container.className = 'demo';
     const keys = example.notes.map(note => {
       const label = swaraLabel(note);
-      if (scale) return `<button type="button" data-swara="${note}" aria-label="${label}">${swaraSymbol(note)}</button>`;
-      return `<button type="button" data-swara="${note}">${label}</button>`;
+      return `<button type="button" data-swara="${note}" aria-label="${label}">${swaraSymbol(note)}</button>`;
     });
     const prompt = scale ? '' : '<p class="listening-prompt">Tap a swara to hear it.</p>';
     container.innerHTML = `${prompt}<div class="swara-keys" role="group" aria-label="${example.label}">${keys.join('')}</div>
