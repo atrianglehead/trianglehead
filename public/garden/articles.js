@@ -25,7 +25,7 @@ const guides = {
         <div data-demo="up"></div>
         <div data-demo="down"></div>
       </div>
-      <div class="notation"><a href="#swara">Understanding the notation</a></div>
+      <div class="notation"><a href="#swara">Why are some swaras in lowercase?</a></div>
       <div data-demo="phrase">
         <h3>The Language of Bhimpalasi</h3>
       </div>
