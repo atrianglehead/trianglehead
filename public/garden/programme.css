@@ -445,6 +445,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .scales [data-demo="threeOctaves"] button[data-swara="12"] {
   grid-column-start: 1;
 }
+/* Centre the two seven-note rows over the eight-note final row. */
+.scales [data-demo="threeOctaves"] .swara-keys button:nth-child(-n+14) {
+  position: relative;
+  left: calc((var(--circle-size) + var(--key-gap)) / 2);
+}
 .scales [data-demo="twelveSwaras"] .swara-keys {
   display: grid;
   grid-template-columns: repeat(6, var(--circle-size));
