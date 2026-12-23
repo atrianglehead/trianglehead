@@ -423,6 +423,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
 #listen .demo, .scales .demo { border: none; padding: 0; }
 .scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
+.scales [data-demo="threeOctaves"] .swara-keys {
+  display: grid;
+  grid-template-columns: repeat(7, var(--circle-size));
+  row-gap: 10px;
+}
 .scales [data-demo="twelveSwaras"] .swara-keys {
   display: grid;
   grid-template-columns: repeat(6, var(--circle-size));

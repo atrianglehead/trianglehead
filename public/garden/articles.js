@@ -60,9 +60,14 @@ const guides = {
   }
 };
 
+const bhimpalasiSwaras = [0, 2, 3, 5, 7, 9, 10];
 const examples = {
   twelveSwaras: { label: 'all twelve swaras', notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
-  swaras: { label: 'all seven swaras', notes: [0, 2, 3, 5, 7, 9, 10], interactive: true },
+  swaras: { label: 'all seven swaras', notes: bhimpalasiSwaras, interactive: true },
+  threeOctaves: {
+    label: 'all swaras',
+    notes: [-12, 0, 12].flatMap(offset => bhimpalasiSwaras.map(note => note + offset))
+  },
   up: { label: 'Aaroha', notes: [-2, 0, 3, 5, 7, 10, 12] },
   down: { label: 'Avaroha', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
   phrase: {
@@ -128,11 +133,16 @@ Object.assign(guides, {
         <div data-demo="twelveSwaras"></div>
       </div>
       <p>Wherever a swara has two variants, the lower one is represented by a lowercase letter and the higher one by an uppercase letter.</p>
-      <p>This pattern of twelve swaras repeats in both higher and lower directions. A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
+      <p>This sequence of twelve swaras repeats in both higher and lower directions.</p>
       <p>Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.</p>
       <div class="scales">
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="swaras"></div>
+      </div>
+      <p>A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
+      <div class="scales">
+        <p class="listening-prompt">Tap a swara to hear it.</p>
+        <div data-demo="threeOctaves"></div>
       </div>`,
     related: ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura']
   },
