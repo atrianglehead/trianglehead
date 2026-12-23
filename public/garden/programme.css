@@ -157,7 +157,9 @@ address { font-style: normal; }
 a { color: var(--wine); text-decoration: underline solid var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--wine); }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-.hint { font-style: italic; margin: 16px 0 0; color: #655340; }
+.notation, .hint { text-align: center; font-size: 16px; text-wrap: balance; }
+.notation { margin: -8px 0 20px; }
+.hint { font-style: italic; margin: 0 0 18px; color: #655340; }
 .cover nav a, #reader footer a, #reader > a[target] { display: inline-block; padding: 10px 4px; }
 .cover nav a { text-decoration-style: solid; }
 h2 { scroll-margin-top: 24px; }
@@ -314,7 +316,6 @@ dialog header { touch-action: none; }
 .swara-keys button.active { background: var(--wine); color: var(--paper); }
 .play-all { margin-bottom: 10px; }
 
-.sequence u { text-underline-offset: .24em; text-decoration-skip-ink: none; }
 .phrase-keys {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
@@ -408,7 +409,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .scales .swara-keys button {
   display: grid;
   place-content: center;
-  flex: 0 0 min(68px, (100% - 7 * var(--key-gap)) / 8);
+  flex: 0 0 min(60px, (100vw - 32px - 7 * var(--key-gap)) / 8);
   min-width: 0;
   aspect-ratio: 1;
   padding: 0;
@@ -427,15 +428,14 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen small { display: block; color: #655340; font-style: italic; }
 .scales {
-  --key-gap: clamp(2px, 5vw - 18px, 20px);
+  --key-gap: clamp(2px, 5vw - 18px, 8px);
   display: grid;
   gap: 16px;
-  margin: 20px -12px;
+  margin: 20px 0;
   text-align: center;
 }
 #reader .scales {
-  --key-gap: clamp(2px, 5vw - 18px, 8px);
-  margin-inline: -20px;
+  margin-inline: -16px;
 }
 #reader .scales .swara-keys button {
   min-height: 0;
@@ -494,7 +494,6 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 @media (min-width: 1050px) and (min-height: 800px) {
   .cover { position: sticky; top: min(72px, 100dvh - 1120px); }
 }
-.scales .swara-keys u { text-underline-offset: .2em; }
 
 .listen-link { font-style: italic; }
 .lyric-options { display: none; }

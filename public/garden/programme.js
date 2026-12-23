@@ -131,7 +131,7 @@ function stopAudio() {
 }
 
 async function play(container, example, button) {
-  const toggleOff = playback?.button === button;
+  const toggleOff = playback?.button === button && !button.matches('[data-swara], [data-maatra]');
   stopAudio();
   if (toggleOff) return;
 
@@ -201,8 +201,16 @@ async function play(container, example, button) {
 }
 
 function swaraSymbol(note) {
-  const komal = [3, 10].includes((note + 12) % 12);
-  return `<span>${komal ? `<u>${names[note]}</u>` : names[note]}</span>`;
+  const degree = (note + 12) % 12;
+  const lowerCase = [3, 5, 10].includes(degree);
+  return `<span>${lowerCase ? names[note].toLowerCase() : names[note]}</span>`;
+}
+
+function swaraLabel(note) {
+  const degree = (note + 12) % 12;
+  const octave = note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
+  const variant = [3, 10].includes(degree) ? 'Komal ' : degree === 5 ? 'Shuddha ' : '';
+  return octave + variant + names[degree];
 }
 
 function setupLaya(container) {
@@ -307,9 +315,7 @@ function setupDemo(container) {
   if (scale || example.interactive) {
     container.className = 'demo';
     const keys = example.notes.map(note => {
-      const degree = (note + 12) % 12;
-      const octave = note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
-      const label = octave + ([3, 10].includes(degree) ? 'Komal ' : '') + names[degree];
+      const label = swaraLabel(note);
       if (scale) return `<button type="button" data-swara="${note}" aria-label="${label}">${swaraSymbol(note)}</button>`;
       return `<button type="button" data-swara="${note}">${label}</button>`;
     });
@@ -326,7 +332,7 @@ function setupDemo(container) {
   if (example.phrases) {
     container.className = 'demo';
     const keys = example.phrases.map((group, i) =>
-      `<button type="button" data-phrase="${i}" aria-label="Play phrase ${i + 1}: ${group.map(n => names[n]).join(' ')}">
+      `<button type="button" data-phrase="${i}" aria-label="Play phrase ${i + 1}: ${group.map(swaraLabel).join(' ')}">
         ${group.map(swaraSymbol).join(' ')}
       </button>`);
     container.insertAdjacentHTML('beforeend', `

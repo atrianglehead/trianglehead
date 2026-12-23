@@ -19,12 +19,13 @@ const guides = {
       <p>Bhimpalasi is a <a href="#raag">raag</a> that belongs to the <a href="#thaat">Kaafi Thaat</a>. It is typically performed in the late afternoon or early evening.</p>
 
       <p>Sa is the home <a href="#swara">swara</a>. The Aaroha (ascent) skips Re and Dha. All swaras are present in the Avaroha (descent).</p>
-      <p><small>The synthesized audio examples below only sketch the swaras. Practitioners slide and bend between these swaras in a variety of ways.</small></p>
+      <p><small>These simple sounds outline the swaras of Bhimpalasi. Listen for how the performers slide and bend between them.</small></p>
       <p class="listening-prompt">Tap a <a href="#swara">swara</a> to hear it.</p>
       <div class="scales">
         <div data-demo="up"></div>
         <div data-demo="down"></div>
       </div>
+      <div class="notation"><a href="#swara">Understanding the notation</a></div>
       <div data-demo="phrase">
         <h3>The Language of Bhimpalasi</h3>
       </div>
@@ -41,7 +42,7 @@ const guides = {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
-      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
+      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
     related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
@@ -119,6 +120,12 @@ Object.assign(guides, {
   swara: note('Swara', 'Melody',
     `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
 
+    <strong>Understanding the notation</strong>
+
+    In this companion, komal swaras and shuddha Ma begin with a lowercase letter. In Bhimpalasi, we write komal Ga as ga, shuddha Ma as ma and komal Ni as ni. The other swaras begin with a capital letter, as in Sa, Re, Pa and Dha.
+
+    A dot above a swara indicates the higher octave (Ṡa). A dot below indicates the lower octave (ṇi).
+
     Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
     ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura'], 'swaras'),
   samvaad: note('Samvaad', 'Melody',
@@ -151,7 +158,7 @@ Object.assign(guides, {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="teentaal"></div>
-      <p><small>Notice how the sound thins out for part of the second half of the taal. These sounds are synthesized and are a pale imitation of the actual tabla sounds.</small></p>
+      <p><small>Notice how the sound thins out for part of the second half of the taal. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>
       <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/teentaal">Explore the tabla pattern on Tabla Focus</a>`,
     related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
@@ -249,7 +256,7 @@ Traditionally, the left hand’s fingers are used to press the string at various
 
 The Saraswati veena, a South Indian variety of veena, has four main playing strings and three subsidiary strings across its long, hollow neck that ends in a round base.
 
-The four main strings are plucked with plectrums worn on the index and middle finger of the right hand, while the other three strings are played with the little or ring fingers.
+The four main strings are plucked with plectrums worn on the index and middle fingers of the right hand, while the other three strings are played with the little or ring fingers.
 
 While the Saraswati veena is played chiefly in a South Indian classical style, this concert features it in a <a href="#hindustani-classical-music">Hindustani classical</a> context.`,
     ['akhilesh', 'cello', 'tabla', 'jod']),
@@ -258,7 +265,7 @@ While the Saraswati veena is played chiefly in a South Indian classical style, t
 
 The smaller drum, called the daayaan (or confusingly enough, the tabla), creates sounds with more treble and tonality. The bigger drum, called the baayaan or daggaa, creates sounds richer in bass.
 
-Using the fingers and palms of both hands in complex ways, the tabla can create a wide variety of sounds, each of which has an equivalent pronounceable syllable known as bol.
+By using the fingers and palms of both hands in complex ways, a tabla player can create a wide variety of sounds, each of which has an equivalent pronounceable syllable known as bol.
 
 The tabla is the primary percussion instrument in <a href="#hindustani-classical-music">Hindustani classical music</a>.`,
     ['naman', 'taal', 'ektaal', 'teentaal']),
