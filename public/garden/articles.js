@@ -138,7 +138,7 @@ Object.assign(guides, {
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="swaras"></div>
       </div>
-      <p>This sequence of twelve swaras repeats in both higher and lower directions.</p>
+      <p>This sequence can be repeated in both higher and lower directions.</p>
       <p>A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>
       <div class="scales">
         <p class="listening-prompt">Tap a swara to hear it.</p>
