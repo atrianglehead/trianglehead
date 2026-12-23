@@ -481,7 +481,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen details[open] summary::before { transform: translateY(.22em) rotate(225deg); }
 #listen details[open] { padding-bottom: 12px; }
 #explore { padding: 12px 22px 24px; max-width: 1040px; }
-.index { --beige: #f3eee5; display: grid; max-width: none; column-gap: 48px; }
+.index { --beige: #f7f3ec; display: grid; max-width: none; column-gap: 48px; }
 .index section {
   margin-inline: -14px;
   padding: 22px 14px;
