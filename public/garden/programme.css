@@ -485,18 +485,15 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index section {
   margin-inline: -14px;
   padding: 22px 14px;
-  background: var(--paper);
+  background: var(--beige);
 }
 .index section::before { content: "❋"; color: var(--flower); }
 .index h3 { margin: 6px 0 14px; }
 .index section:last-child { align-content: center; }
 @media (min-width: 700px) {
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .index section:nth-child(4n + 1), .index section:nth-child(4n) { background: var(--beige); }
-
 }
 @media (max-width: 699px) {
-  .index section:nth-child(odd) { background: var(--beige); }
   .intro::before, .intro::after { width: 16%; top: 6px; }
   .intro { padding-bottom: 18px; }
   .intro p:nth-child(2) { margin-inline: auto; max-width: 78%; }
