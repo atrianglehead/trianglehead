@@ -1,7 +1,7 @@
 const panel = document.querySelector('dialog');
 const reader = document.querySelector('#reader');
 const back = document.querySelector('#back');
-const names = { '-5': 'P̣a', '-2': 'Ṇi', 0: 'Sa', 2: 'Re', 3: 'Ga', 5: 'Ma', 7: 'Pa', 9: 'Dha', 10: 'Ni', 12: 'Ṡa', 14: 'Ṙe', 15: 'Ġa' };
+const names = { '-5': 'P̣a', '-2': 'Ṇi', 0: 'Sa', 1: 'Re', 2: 'Re', 3: 'Ga', 4: 'Ga', 5: 'Ma', 6: 'Ma', 7: 'Pa', 8: 'Dha', 9: 'Dha', 10: 'Ni', 11: 'Ni', 12: 'Ṡa', 14: 'Ṙe', 15: 'Ġa' };
 // All concert examples share one tonic, with equal-tempered semitone offsets.
 const saHz = 440 * 2 ** (-10 / 12); // B3
 const pitchHz = semitones => saHz * 2 ** (semitones / 12);
@@ -200,16 +200,18 @@ async function play(container, example, button) {
   }
 }
 
+const komalDegrees = [1, 3, 8, 10];
+
 function swaraSymbol(note) {
   const degree = (note + 12) % 12;
-  const lowerCase = [3, 5, 10].includes(degree);
+  const lowerCase = degree === 5 || komalDegrees.includes(degree);
   return `<span>${lowerCase ? names[note].toLowerCase() : names[note]}</span>`;
 }
 
 function swaraLabel(note) {
   const degree = (note + 12) % 12;
   const octave = note < 0 ? 'Lower ' : note >= 12 ? 'Upper ' : '';
-  const variant = [3, 10].includes(degree) ? 'Komal ' : degree === 5 ? 'Shuddha ' : '';
+  const variant = komalDegrees.includes(degree) ? 'Komal ' : degree === 6 ? 'Tivra ' : degree === 5 ? 'Shuddha ' : '';
   return octave + variant + names[degree];
 }
 

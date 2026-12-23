@@ -61,6 +61,7 @@ const guides = {
 };
 
 const examples = {
+  twelveSwaras: { label: 'all twelve swaras', notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
   swaras: { label: 'all seven swaras', notes: [0, 2, 3, 5, 7, 9, 10], interactive: true },
   up: { label: 'Aaroha', notes: [-2, 0, 3, 5, 7, 10, 12] },
   down: { label: 'Avaroha', notes: [12, 10, 9, 7, 5, 3, 2, 0] },
@@ -117,17 +118,18 @@ Object.assign(guides, {
 
     In this concert, the artists explore <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
     ['bhimpalasi', 'swara', 'thaat', 'aalaap', 'bandish', 'improvisation']),
-  swara: note('Swara', 'Melody',
-    `A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.
-
-    <strong>Understanding the notation</strong>
-
-    In this companion, komal swaras and shuddha Ma begin with a lowercase letter. In Bhimpalasi, we write komal Ga as ga, shuddha Ma as ma and komal Ni as ni. The other swaras begin with a capital letter, as in Sa, Re, Pa and Dha.
-
-    A dot above a swara indicates the higher octave (Ṡa). A dot below indicates the lower octave (ṇi).
-
-    Here are the swara variants used in <a href="#bhimpalasi">Raag Bhimpalasi</a>.`,
-    ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura'], 'swaras'),
+  swara: {
+    title: 'Swara', category: 'Melody',
+    body: `
+      <p>A swara is an inherently appealing, resonant utterance. The seven basic swara names are Sa, Re, Ga, Ma, Pa, Dha and Ni. Some swaras have multiple variants.</p>
+      <p>Including all basic variants, there are twelve swaras in all.</p>
+      <div class="scales">
+        <p class="listening-prompt">Tap a swara to hear it.</p>
+        <div data-demo="twelveSwaras"></div>
+      </div>
+      <p>This pattern of twelve swaras repeats in both higher and lower directions. A dot above a swara indicates a higher version of the swara (Ṡa). A dot below indicates the lower version (ṇi).</p>`,
+    related: ['bhimpalasi', 'raag', 'thaat', 'samvaad', 'tanpura']
+  },
   samvaad: note('Samvaad', 'Melody',
     `Samvaad, which means “to speak in unison” or “to converse,” occurs when a <a href="#swara">swara</a> is precisely in tune with the <a href="#tanpura">tanpura</a>.
 
