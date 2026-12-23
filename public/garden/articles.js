@@ -241,9 +241,9 @@ Alongside his performing career, Shri Kiran Yavagal teaches the tabla at Yavagal
 
 In <a href="#hindustani-classical-music">Hindustani classical music</a>, much of the art is transmitted orally. Through repeated listening, imitation and practice, the student gradually imbibes musical nuances that are difficult to communicate through words or notation.
 
-Traditionally, students lived with their guru in a gurukul, participating in the daily life of the guru and learning from the wider community of students.
-
 Over time, the student develops an individual musical expression while carrying forward the tradition inherited from the guru.
+
+Traditionally, students lived with their guru in a gurukul, participating in the daily life of the guru and learning from the wider community of students.
 
 A significant part of the learning takes place outside formal instruction, simply by being in the presence of the guru and observing how they engage with music.
 
