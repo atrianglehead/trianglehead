@@ -507,7 +507,15 @@ body { background: var(--paper); }
   .chapters { gap: 4vw; }
   .chapters a { letter-spacing: .05em; }
 }
-.chapters a[aria-current] { box-shadow: inset 0 -2px var(--wine); }
+.chapters a[aria-current] { position: relative; }
+.chapters a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--wine);
+  pointer-events: none;
+}
 body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen, #explore, #programme, #performing-artists, #concert-programme, #about-raag, .movement[id] { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
