@@ -339,6 +339,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=SNH-fYD0O9c" target="_blank" rel="noopener"><span>Janani Kulkarni Deshpande&nbsp;· Vocal&nbsp;· Ahir Bhairav</span> <time datetime="PT1960S">32:40</time></a>
       <h4 class="recording-group">Asavari</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=jZ3-eTPGeQM" target="_blank" rel="noopener"><span>Bade Ghulam Ali Khan&nbsp;· Vocal&nbsp;· Asavari</span> <time datetime="PT2804S">46:44</time></a>
+      <h4 class="recording-group">Bageshree Kanhra</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=S1ooRXcJx6A" target="_blank" rel="noopener"><span>N. Rajam&nbsp;· Violin&nbsp;· Bageshree Kanhra</span> <time datetime="PT1778S">29:38</time></a>
       <h4 class="recording-group">Basant Bahar</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=oYk_RFLA2Vc" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Basant Bahar</span> <time datetime="PT1091S">18:11</time></a>
       <h4 class="recording-group">Bhairav</h4>
@@ -353,11 +355,19 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=YfGV7wba1x0" target="_blank" rel="noopener"><span>Ashwini Bhide&nbsp;· Vocal&nbsp;· Bhoopeshwari</span> <time datetime="PT1079S">17:59</time></a>
       <h4 class="recording-group">Chhayanat</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener"><span>Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</span> <time datetime="PT1682S">28:02</time></a>
+      <h4 class="recording-group">Jaunpuri</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=b9MBljh89SQ" target="_blank" rel="noopener"><span>Jyoti Hegde&nbsp;· Rudra Veena&nbsp;· Jaunpuri</span> <time datetime="PT368S">6:08</time></a>
+      <h4 class="recording-group">Jog</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=9FrOItGM5yU" target="_blank" rel="noopener"><span>Zakir Hussain &amp; Rakesh Chaurasia&nbsp;· Tabla &amp; Bansuri&nbsp;· Jog</span> <time datetime="PT14408S">4:00:08</time></a>
+      <h4 class="recording-group">Kirwani</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=1NnV779-v9s" target="_blank" rel="noopener"><span>Shivkumar Sharma &amp; Zakir Hussain&nbsp;· Santoor &amp; Tabla&nbsp;· Kirwani</span> <time datetime="PT3635S">1:00:35</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=2ugBEbILDyE" target="_blank" rel="noopener"><span>Bhaskar Das &amp; Manas Kumar&nbsp;· Bansuri &amp; Violin&nbsp;· Kirwani</span> <time datetime="PT3306S">55:06</time></a>
       <h4 class="recording-group">Malkauns</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener"><span>Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</span> <time datetime="PT1294S">21:34</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener"><span>D. K. Datar&nbsp;· Violin&nbsp;· Malkauns</span> <time datetime="PT1526S">25:26</time></a>
       <h4 class="recording-group">Maru Bihag</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener"><span>Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</span> <time datetime="PT1238S">20:38</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=wmgBE1siShY" target="_blank" rel="noopener"><span>Gajananbuwa Joshi&nbsp;· Violin&nbsp;· Maru Bihag</span> <time datetime="PT2710S">45:10</time></a>
       <h4 class="recording-group">Multani</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=kJVJOPkBZPM" target="_blank" rel="noopener"><span>Brij Bhushan Kabra &amp; Zakir Hussain&nbsp;· Slide Guitar &amp; Tabla&nbsp;· Multani &amp; Dhun</span> <time datetime="PT2694S">44:54</time></a>
       <h4 class="recording-group">Nand</h4>
@@ -366,6 +376,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=WpaJLGN9MDY" target="_blank" rel="noopener"><span>Manik Khan&nbsp;· Sarod&nbsp;· Nat Bhairav</span> <time datetime="PT2078S">34:38</time></a>
       <h4 class="recording-group">Sampoorna Malkauns</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=Co2KGOkEbyc" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Sampoorna Malkauns</span> <time datetime="PT843S">14:03</time></a>
+      <h4 class="recording-group">Tilak Kamod</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=ZAU5ytweMAg" target="_blank" rel="noopener"><span>Rajan &amp; Sajan Mishra&nbsp;· Vocal&nbsp;· Tilak Kamod</span> <time datetime="PT1812S">30:12</time></a>
       <h4 class="recording-group">Todi</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=6CXDLya310M" target="_blank" rel="noopener"><span>Rashid Khan&nbsp;· Vocal&nbsp;· Todi</span> <time datetime="PT2429S">40:29</time></a>
       <h4 class="recording-group">Yaman</h4>
@@ -382,7 +394,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</span> <time datetime="PT1168S">19:28</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla Solo</span> <time datetime="PT1032S">17:12</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla Solo</span> <time datetime="PT251S">4:11</time></a>`,
-    related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
+    related: ['bhimpalasi', 'omkarnath', 'kiran', 'aalaap', 'jod']
   }
 });
 
