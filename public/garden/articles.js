@@ -141,7 +141,7 @@ Object.assign(guides, {
         <div data-demo="swaras"></div>
       </div>
       <p><strong>What do the dots above and below swaras mean?</strong></p>
-      <p>This sequence can be repeated in both higher and lower directions.</p>
+      <p>The above sequence can be repeated in both higher and lower directions.</p>
       <div class="scales">
         <p class="listening-prompt">Tap a swara to hear it.</p>
         <div data-demo="threeOctaves"></div>
