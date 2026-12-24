@@ -183,19 +183,24 @@ h2 { scroll-margin-top: 24px; }
 .index section { padding: 18px 0 10px; border-top: 1px solid #d9cbb6; }
 .index h3 { font-size: 18px; margin-bottom: 4px; }
 .index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-.index a {
-  background: var(--paper);
+.index a, .recording-nav button {
+  background: #fffdf9;
+  color: var(--wine);
+  -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 6px 15px;
-  border: 1px solid #c0aa89;
+  border: 1px solid #a08460;
   border-radius: 30px;
   text-decoration: none;
   line-height: 1.35;
 }
-.index a:is(:hover, :focus-visible) { color: white; background: var(--wine); border-color: var(--wine); }
+@media (hover: hover) {
+  .index div a:hover, .recording-nav button:hover { border-color: #805e40; }
+}
+.index div a:active, .recording-nav button:active { background: #f2eadf; }
 .teacher a, .artist-name a:not(.instrument), .subtitle a { color: inherit; }
 html:has(dialog:modal) { overflow: hidden; }
 dialog {
@@ -215,16 +220,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
 #reader footer a { display: block; padding-inline: 0; }
 .recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
-.recording-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.recording-nav button {
-  border: 1px solid #c0aa89;
-  border-radius: 24px;
-  min-height: 44px;
-  padding: 4px 12px;
-  color: var(--wine);
-  font-size: 16px;
-}
-.recording-nav button:is(:hover, :focus-visible) { background: var(--wine); color: white; }
+.recording-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #reader > a[target] {
   display: flex;
   padding-inline: 0;
@@ -572,21 +568,11 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   padding: 22px 14px;
   background: var(--beige);
 }
-.index section::before { content: "❋"; color: var(--flower); }
+.index section::before { content: "❋"; color: var(--flower); font-size: 14px; }
 .index h3 { margin: 4px 0 11px; }
 #explore .index section { padding-block: 18px 20px; }
 #explore .index section:first-child { border-top: none; padding-top: 4px; }
-#explore .index div a {
-  background: #fffdf9;
-  color: var(--wine);
-  border-color: #a08460;
-  -webkit-tap-highlight-color: transparent;
-}
-@media (hover: hover) {
-  #explore .index div a:hover { border-color: #805e40; }
-}
-#explore .index div a:active { background: #f2eadf; }
-#explore .index section::before { font-size: 14px; }
+
 .index section:last-child { align-content: center; }
 .index .dive-link {
   margin-top: 16px;
@@ -602,7 +588,10 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   letter-spacing: normal;
   text-transform: none;
 }
-.index .dive-link:is(:hover, :focus-visible) { background: #71382e; }
+@media (hover: hover) {
+  .index .dive-link:hover { background: #71382e; }
+}
+.index .dive-link:active { background: #71382e; }
 #reader .deep-index { text-align: center; margin-bottom: 0; }
 #reader .deep-index section { padding-block: 14px 20px; }
 #reader .deep-index h3 { margin: 4px 0 12px; font-size: 18px; font-weight: normal; }
