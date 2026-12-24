@@ -213,8 +213,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader { overflow-y: auto; overscroll-behavior: contain; padding: 26px clamp(20px, 6vw, 42px) calc(36px + env(safe-area-inset-bottom)); }
 #reader h2 { text-transform: none; letter-spacing: 0; font-size: clamp(30px, 7vw, 40px); line-height: 1.15; }
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
-#reader footer a, #reader > a[target] { display: block; padding-inline: 0; }
-#reader > a[target]::after { content: ' ↗'; }
+#reader footer a { display: block; padding-inline: 0; }
 .recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
 .recording-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .recording-nav button {
@@ -226,17 +225,18 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   font-size: 16px;
 }
 .recording-nav button:is(:hover, :focus-visible) { background: var(--wine); color: white; }
-#reader > a.recording {
+#reader > a[target] {
   display: flex;
+  padding-inline: 0;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   line-height: 1.5;
   text-decoration: none;
 }
-#reader > a.recording:is(:hover, :focus-visible) { text-decoration: underline; }
+#reader > a[target]:is(:hover, :focus-visible) { text-decoration: underline; }
 #reader > a.recording + a.recording { border-top: 1px solid #e7ded0; }
-#reader > a.recording::after {
+#reader > a[target]::after {
   content: "";
   flex: 0 0 16px;
   height: 16px;
