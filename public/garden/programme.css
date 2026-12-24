@@ -160,6 +160,7 @@ address { font-style: normal; }
 /* Listening guides */
 .corner { width: min(24%, 132px); aspect-ratio: 135/130; background: url(sprig.svg) center/contain no-repeat; }
 .cover { padding-block: clamp(62px, 8vw, 104px); }
+.cover .venue-name + .subtitle { margin-top: 8px; }
 .cover .divider { margin-block: 21px; width: 48%; }
 .crest { margin-bottom: 14px; }
 a { color: var(--wine); text-decoration: underline solid var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1px; }
