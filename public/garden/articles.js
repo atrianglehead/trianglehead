@@ -368,7 +368,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <h4 class="recording-group">Yaman</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener">Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</a>
       <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener">Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</a>
-      <h4 class="recording-group">Rhythm</h4>
+      <h3>Teentaal</h3>
       <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener">Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
