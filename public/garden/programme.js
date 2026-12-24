@@ -363,8 +363,8 @@ function setupDemo(container) {
     sequence = example.gestures.map((gesture, i) => {
       const start = i * groupSize;
       const beats = example.beats.slice(start, start + groupSize).map((strokes, j) =>
-        `<button type="button" data-maatra="${start + j}" aria-label="Play maatra ${start + j + 1}, ${j === 0 ? gesture + ', ' : ''}${strokes.join(' ')}"><small>${j === 0 ? gesture : ''}</small>${start + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
-      return `<div>${beats}</div>`;
+        `<button type="button" data-maatra="${start + j}" aria-label="Play maatra ${start + j + 1}, ${j === 0 ? gesture + ', ' : ''}${strokes.join(' ')}">${start + j + 1} <b>${strokes.map(bol => `<i>${bol}</i>`).join('')}</b></button>`).join('');
+      return `<div><small aria-hidden="true">${gesture}</small>${beats}</div>`;
     }).join('');
   }
   container.className = 'demo';

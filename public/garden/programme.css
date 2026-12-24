@@ -301,14 +301,22 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .rhythm div {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 5px 4px;
+  padding-top: 7px;
   text-align: center;
   border-top: 1px solid var(--gold);
 }
 [data-demo="teentaal"] .rhythm { grid-template-columns: 1fr; }
 [data-demo="teentaal"] .rhythm div { grid-template-columns: repeat(4, 1fr); }
-#reader .rhythm small { display: block; min-height: 1.4em; font-size: 14px; color: inherit; }
+#reader .rhythm small {
+  grid-area: 1 / 1;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--wine);
+}
 .rhythm + .listening-prompt { text-align: center; }
 .rhythm button {
+  grid-row: 2;
   background: transparent;
   color: var(--wine);
   border: 1px solid var(--gold);
@@ -316,7 +324,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   padding: 4px 0;
   line-height: 1.4;
 }
-.rhythm div { gap: 4px; }
 .rhythm button:hover { border-color: var(--wine); }
 .rhythm button.active { background: var(--wine); color: var(--paper); }
 .rhythm b { display: block; font-size: .94em; font-weight: normal; }
