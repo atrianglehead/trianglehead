@@ -480,10 +480,15 @@ function readingArea() {
   return document.scrollingElement;
 }
 
-function updateTopButton() {
+function updateReadingProgress() {
   const area = readingArea();
-  const shortGuide = panel.open && area.scrollHeight < 2 * area.clientHeight;
-  toTop.hidden = shortGuide || area.scrollTop < area.clientHeight / 2;
+  const distance = area.scrollHeight - area.clientHeight;
+  const progress = distance > 0 ? Math.min(1, Math.max(0, area.scrollTop / distance)) : 0;
+  const indicator = panel.open ? toTop : chapters;
+  indicator.style.setProperty('--progress', progress);
+  toTop.hidden = panel.open
+    ? distance < area.clientHeight / 2 || area.scrollTop < 48
+    : area.scrollTop < area.clientHeight / 2;
 }
 
 toTop.onclick = () => {
@@ -495,9 +500,14 @@ toTop.onclick = () => {
   area.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
 };
 for (const target of [window, reader]) {
-  target.addEventListener('scroll', updateTopButton, { passive: true });
+  target.addEventListener('scroll', updateReadingProgress, { passive: true });
 }
-window.addEventListener('resize', updateTopButton);
+window.addEventListener('resize', updateReadingProgress);
+window.addEventListener('pageshow', updateReadingProgress);
+// Expanding phrases or switching lyrics can change the page height without a scroll.
+const readingResize = new ResizeObserver(updateReadingProgress);
+readingResize.observe(main);
+readingResize.observe(reader);
 
 // Each article has its own history entry. Close returns to the original programme entry.
 let opener;
@@ -538,7 +548,7 @@ function render() {
   if (!Object.hasOwn(guides, id)) {
     panel.close();
     main.append(toTop);
-    updateTopButton();
+    updateReadingProgress();
     opener?.focus({ preventScroll: true });
     opener = null;
     return;
@@ -553,14 +563,14 @@ function render() {
   // Restore expanded sections before applying the saved scroll offset.
   reader.querySelectorAll('.recording-section').forEach((section, index) => {
     section.open = position?.expanded?.[index] ?? section.open;
-    section.addEventListener('toggle', updateTopButton);
+    section.addEventListener('toggle', updateReadingProgress);
   });
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
   if (!panel.open) panel.showModal();
   reader.querySelector('h2').focus({ preventScroll: true });
   reader.scrollTop = position?.top ?? 0;
-  updateTopButton();
+  updateReadingProgress();
 }
 
 function closeGuide() {
