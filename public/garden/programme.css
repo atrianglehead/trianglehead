@@ -162,8 +162,7 @@ address { font-style: normal; }
 .cover { padding-block: clamp(62px, 8vw, 104px); }
 .cover .venue-name + .subtitle { margin-top: 8px; }
 .cover .divider { margin-block: 21px; width: 48%; }
-.cover .bandish-links + .divider { height: 23px; gap: 0; font-size: 0; }
-.cover .bandish-links + .divider::after { content: none; }
+.cover .artists { margin-top: 28px; }
 .crest { margin-bottom: 14px; }
 a { color: var(--wine); text-decoration: underline solid var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--wine); }
@@ -346,7 +345,8 @@ dialog header { touch-action: none; }
   .handout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .panel { padding-inline: clamp(16px, 2vw, 32px); }
   .cover { order: -1; align-self: start; }
-  .cover .hint { display: block; }
+  .cover .hint { display: block; margin-top: 20px; }
+  .cover .artists { margin-top: 0; }
   .programme .hint { display: none; }
   .bandish-links { display: grid; }
   .cover h1 { font-size: clamp(42px, 4vw, 58px); }
