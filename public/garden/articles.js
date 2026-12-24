@@ -50,7 +50,7 @@ const guides = {
     title: 'Anirudh Venkatesh', category: 'Cello',
     body: `
       <p>Anirudh is a Bengaluru-based music practitioner, composer and teacher.</p>
-      <p>After leaving his job at Flipkart to pursue music, Anirudh spent three years at a <a href="#lineage">gurukul</a>, and now learns Khayal from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.</p>
+      <p>After leaving his job at Flipkart to pursue music, Anirudh spent three years at a <a href="#lineage">gurukul</a>, and now learns <a href="#hindustani-classical-music">Hindustani classical music</a> from <a href="#omkarnath">Shri Omkarnath Havaldar</a>.</p>
       <p>He teaches voice, instruments, <a href="#taal">rhythm</a> and <a href="#bandish">composition</a>, and shares musical experiments under the name <a href="https://trianglehead.in/" target="_blank" rel="noopener">Trianglehead</a>.</p>
       <a href="https://www.youtube.com/@trianglehead" target="_blank" rel="noopener">Watch Trianglehead on YouTube</a>
       <a href="https://soundinsight.substack.com/" target="_blank" rel="noopener">Read Anirudh’s essays in Sound Insight</a>
