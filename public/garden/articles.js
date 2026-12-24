@@ -22,8 +22,14 @@ const guides = {
       <p><small>These simple sounds outline the swaras of Bhimpalasi. Listen for how the performers slide and bend between them.</small></p>
       <p class="listening-prompt">Tap a <a href="#swara">swara</a> to hear it.</p>
       <div class="scales">
-        <div data-demo="up"></div>
-        <div data-demo="down"></div>
+        <div>
+          <small>Aaroha (ascent)</small>
+          <div data-demo="up"></div>
+        </div>
+        <div>
+          <small>Avaroha (descent)</small>
+          <div data-demo="down"></div>
+        </div>
       </div>
       <div class="notation"><a href="#swara">Why are some swaras in lowercase?</a></div>
       <div data-demo="phrase">
