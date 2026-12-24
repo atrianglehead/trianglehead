@@ -378,10 +378,14 @@ const guideGroups = [
   ['The Performers', ['anirudh', 'akhilesh', 'naman', 'pranav']],
   ['Their Teachers', ['omkarnath', 'kiran', 'lineage']],
   ['The Instruments', ['cello', 'veena', 'tabla', 'tanpura']],
-  ['Musical Foundations', ['hindustani-classical-music', 'raag', 'taal', 'improvisation', 'listening']],
-  ['Melody and Rhythm', ['swara', 'samvaad', 'bhimpalasi', 'thaat', 'laya', 'ektaal', 'teentaal']],
-  ['Concert Elements', ['aalaap', 'jod', 'bandish', 'vilambit', 'drut']],
-  ['The Poetry', ['bhakti', 'nada-yoga']]
+  ['The Poetry', ['bhakti', 'nada-yoga']],
+  ['Musical Foundations', ['hindustani-classical-music', 'raag', 'taal', 'bandish', 'improvisation'], 'dive-deep']
+];
+
+const deepGroups = [
+  ['Tone', ['swara', 'samvaad', 'thaat', 'bhimpalasi']],
+  ['Time', ['laya', 'vilambit', 'drut', 'ektaal', 'teentaal']],
+  ['Concert Elements', ['aalaap', 'jod', 'vilambit-bandish', 'drut-bandish']]
 ];
 
 // Keep previously shared programme links working.

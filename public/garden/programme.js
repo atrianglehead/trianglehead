@@ -400,23 +400,35 @@ listen.querySelector('details').addEventListener('toggle', event => {
   if (!event.target.open && event.target.contains(playback?.container)) stopAudio();
 });
 
+const indexLabels = {
+  bhimpalasi: 'Bhimpalasi',
+  vilambit: 'Vilambit',
+  drut: 'Drut',
+  'vilambit-bandish': 'Vilambit Bandish',
+  'drut-bandish': 'Drut Bandish'
+};
+
 function indexLinks(key) {
-  if (key === 'ahata-nada') return '<a href="#nada-yoga">Aahata Naada</a>';
-  if (key === 'anahata-nada') return '<a href="#nada-yoga">Anaahata Naada</a>';
-  const alias = key === 'vilambit' || key === 'drut';
-  const label = alias ? key[0].toUpperCase() + key.slice(1) : guides[key].title;
-  return `<a href="#${key}">${label}</a>`;
+  return `<a href="#${key}">${indexLabels[key] ?? guides[key].title}</a>`;
 }
 
-const sections = guideGroups.map(([heading, keys]) => [
-  heading,
-  keys.filter(key => key !== 'listening')
-]);
-document.querySelector('.index').innerHTML = sections.map(([heading, keys]) =>
-  `<section><h3>${heading}</h3>
-    <div>${keys.map(indexLinks).join('')}</div>
-  </section>`
-).join('') + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
+function indexSections(groups) {
+  return groups.map(([heading, keys, more]) =>
+    `<section><h3>${heading}</h3>
+      <div>${keys.map(indexLinks).join('')}</div>
+      ${more ? `<a class="dive-link" href="#${more}">${guides[more].title} <span aria-hidden="true">→</span></a>` : ''}
+    </section>`
+  ).join('');
+}
+
+guides['dive-deep'] = {
+  title: 'Dive Deep', category: 'Explore',
+  body: `<nav class="index deep-index" aria-label="Musical topics">${indexSections(deepGroups)}</nav>`,
+  related: []
+};
+
+document.querySelector('#explore .index').innerHTML = indexSections(guideGroups)
+  + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
 
 // One selector controls every stanza of its bandish. Wider layouts show all three.
 for (const movement of document.querySelectorAll('.movement')) {
@@ -508,9 +520,9 @@ function render() {
   const guide = guides[id];
   back.hidden = !(state?.depth > 1);
   document.querySelector('#category').textContent = guide.category;
-  reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}
-    <footer><h3>Explore further</h3>${guide.related.map(key =>
-      `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>`;
+  const footer = guide.related.length ? `<footer><h3>Explore further</h3>${guide.related.map(key =>
+      `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>` : '';
+  reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}${footer}`;
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
   if (!panel.open) panel.showModal();
