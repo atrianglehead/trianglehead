@@ -162,8 +162,8 @@ address { font-style: normal; }
 .cover { padding-block: clamp(62px, 8vw, 104px); }
 .cover .venue-name + .subtitle { margin-top: 8px; }
 .cover .divider { margin-block: 21px; width: 48%; }
-.cover .subtitle + .divider { height: 23px; gap: 0; font-size: 0; }
-.cover .subtitle + .divider::after { content: none; }
+.cover .bandish-links + .divider { height: 23px; gap: 0; font-size: 0; }
+.cover .bandish-links + .divider::after { content: none; }
 .crest { margin-bottom: 14px; }
 a { color: var(--wine); text-decoration: underline solid var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--wine); }
