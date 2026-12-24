@@ -166,7 +166,7 @@ a:hover { text-decoration-color: var(--wine); }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .notation, .hint { text-align: center; font-size: 16px; text-wrap: balance; }
 .notation { margin: -8px 0 20px; }
-.cover .hint {
+.handout .hint {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto 18px;
@@ -176,8 +176,8 @@ a:hover { text-decoration-color: var(--wine); }
   font-style: italic;
 }
 #reader footer a, #reader > a[target], #reader .recording { display: inline-block; padding: 10px 4px; }
+.cover .hint, .bandish-links { display: none; }
 .bandish-links {
-  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.9em), 1fr));
   gap: 10px;
   width: min(100%, 19.5em);
@@ -341,7 +341,10 @@ dialog header { touch-action: none; }
 @media (min-width: 1050px) {
   .handout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .panel { padding-inline: clamp(16px, 2vw, 32px); }
-  .cover { align-self: start; }
+  .cover { order: -1; align-self: start; }
+  .cover .hint { display: block; }
+  .programme .hint { display: none; }
+  .bandish-links { display: grid; }
   .cover h1 { font-size: clamp(42px, 4vw, 58px); }
   .cover .venue-name { font-size: 26px; }
   .cover .subtitle { font-size: 15px; }
@@ -482,7 +485,7 @@ body { background: var(--paper); }
 }
 .chapters a[aria-current] { border-color: var(--wine); }
 body:has(dialog[open]) .chapters { visibility: hidden; }
-#listen, #explore, #programme, #concert-programme, #about-raag, .movement[id] { scroll-margin-top: 64px; }
+#listen, #explore, #programme, #performing-artists, #concert-programme, #about-raag, .movement[id] { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
 #listen h2 { text-wrap: balance; text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
 .listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
