@@ -103,7 +103,14 @@ function note(title, category, text, related, demo) {
     .split(/\n(?:[ \t]*\n)+/)
     .map(paragraph => `<p>${paragraph.trim().replaceAll('\n', '<br>')}</p>`)
     .join('\n');
-  return { title, category, body: demo ? body + `<div data-demo="${demo}"></div>` : body, related };
+  let player = demo ? `<div data-demo="${demo}"></div>` : '';
+  if (demo === 'swaras') {
+    player = `<div class="scales">
+      <p class="listening-prompt">Tap a swara to hear it.</p>
+      ${player}
+    </div>`;
+  }
+  return { title, category, body: body + player, related };
 }
 
 Object.assign(guides, {
