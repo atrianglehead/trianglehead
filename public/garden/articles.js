@@ -312,8 +312,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
     title: 'Recommended Listening', category: 'Recordings',
     body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>
       <h3>Learn Bhimpalasi</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar teaches Bhimpalasi.</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy teaches Bhimpalasi.</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar teaches Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy teaches Bhimpalasi</a>
       <h3>Bhimpalasi</h3>
       <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener">Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
