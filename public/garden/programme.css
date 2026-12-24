@@ -566,6 +566,15 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index section::before { content: "❋"; color: var(--flower); }
 .index h3 { margin: 4px 0 11px; }
 #explore .index section { padding-block: 18px 20px; }
+#explore .index div a:not(:hover, :focus-visible) {
+  background: #fffdf9;
+  border-color: #a08460;
+}
+#explore .index div a:active {
+  background: #ebdfce;
+  color: var(--wine);
+  border-color: var(--wine);
+}
 #explore .index section::before { font-size: 14px; }
 .index section:last-child { align-content: center; }
 .index .dive-link {
