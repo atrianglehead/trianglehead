@@ -167,7 +167,7 @@ a:hover { text-decoration-color: var(--wine); }
   color: #655340;
   font-style: italic;
 }
-.cover nav a, #reader footer a, #reader > a[target] { display: inline-block; padding: 10px 4px; }
+.cover nav a, #reader footer a, #reader > a[target], #reader .recording { display: inline-block; padding: 10px 4px; }
 .bandish-links {
   display: flex;
   align-items: center;
@@ -182,7 +182,7 @@ h2 { scroll-margin-top: 24px; }
 .index section { padding: 18px 0 10px; border-top: 1px solid #d9cbb6; }
 .index h3 { font-size: 18px; margin-bottom: 4px; }
 .index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-.index a, .recording-nav button {
+.index a {
   background: #fffdf9;
   color: var(--wine);
   -webkit-tap-highlight-color: transparent;
@@ -197,9 +197,9 @@ h2 { scroll-margin-top: 24px; }
   line-height: 1.35;
 }
 @media (hover: hover) {
-  .index div a:hover, .recording-nav button:hover { border-color: #805e40; }
+  .index div a:hover { border-color: #805e40; }
 }
-.index div a:active, .recording-nav button:active { background: #f2eadf; }
+.index div a:active { background: #f2eadf; }
 .teacher a, .artist-name a:not(.instrument), .subtitle a { color: inherit; }
 html:has(dialog:modal) { overflow: hidden; }
 dialog {
@@ -219,14 +219,19 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
 #reader footer a { display: block; padding-inline: 0; }
 .recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
-.recording-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 8px;
-  margin-top: 10px;
+.recording-section { border-top: 1px solid #d9cbb6; }
+.recording-section:first-of-type { margin-top: 14px; }
+.recording-section[open] { padding-bottom: 12px; }
+.recording-section summary {
+  display: flex;
+  align-items: center;
+  padding: 14px 4px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--wine);
 }
-.recording-nav button { padding-inline: 4px; text-wrap: balance; }
+#reader .recording-section summary h3 { margin: 0; }
+.recording-section summary + .recording-group { margin-top: 0; }
 .recording > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .recording time {
   color: #655340;
@@ -234,7 +239,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-#reader > a[target] {
+#reader > a[target], #reader .recording {
   display: flex;
   padding-inline: 0;
   align-items: center;
@@ -243,13 +248,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   line-height: 1.5;
   text-decoration: none;
 }
-#reader > a[target]:is(:hover, :focus-visible) { text-decoration: underline; }
-#reader:not(:has(> .recording-nav)) > a[target] {
+#reader > a[target]:is(:hover, :focus-visible), #reader .recording:is(:hover, :focus-visible) { text-decoration: underline; }
+#reader:not(:has(> .recording-section)) > a[target] {
   background: #f5f0e8;
   padding-inline: 14px;
 }
-#reader > a[target] + a[target] { border-top: 1px solid #e7ded0; }
-#reader > a[target]::after {
+#reader > a[target] + a[target], #reader .recording + .recording { border-top: 1px solid #e7ded0; }
+#reader > a[target]::after, #reader .recording::after {
   content: "";
   flex: 0 0 16px;
   height: 16px;
@@ -552,8 +557,8 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen details[open] summary .listening-prompt { display: none; }
 #listen details[open] summary { margin-bottom: 10px; }
-#listen summary::-webkit-details-marker { display: none; }
-#listen summary::before {
+#listen summary::-webkit-details-marker, .recording-section summary::-webkit-details-marker { display: none; }
+#listen summary::before, .recording-section summary::before {
   content: "";
   display: inline-block;
   width: .48em;
@@ -563,7 +568,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-#listen details[open] summary::before { transform: translateY(.22em) rotate(225deg); }
+#listen details[open] summary::before, .recording-section[open] summary::before { transform: translateY(.22em) rotate(225deg); }
 #listen details[open] { padding-bottom: 12px; }
 #explore { padding: 12px 22px 24px; max-width: 1040px; }
 #explore, .index { --beige: #f7f3ec; }

@@ -311,10 +311,13 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
   listening: {
     title: 'Recommended Listening', category: 'Recordings',
     body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>
-      <h3>Learn Bhimpalasi</h3>
+      <details class="recording-section" open>
+        <summary><h3>Learn Bhimpalasi</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener"><span>Omkarnath Havaldar teaches Bhimpalasi</span> <time datetime="PT282S">4:42</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener"><span>Divya Shenoy teaches Bhimpalasi</span> <time datetime="PT993S">16:33</time></a>
-      <h3>Bhimpalasi</h3>
+      </details>
+      <details class="recording-section">
+        <summary><h3>Bhimpalasi</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener"><span>Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</span> <time datetime="PT1254S">20:54</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener"><span>Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT2394S">39:54</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=nnt_fpn4_fg" target="_blank" rel="noopener"><span>Bismillah Khan&nbsp;· Shehnai&nbsp;· Bhimpalasi</span> <time datetime="PT1315S">21:55</time></a>
@@ -330,7 +333,9 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=ddimw49-waw" target="_blank" rel="noopener"><span>Kishori Amonkar&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT3152S">52:32</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=T18dKx2ic7k" target="_blank" rel="noopener"><span>Manali Bose &amp; Emon Sarkar&nbsp;· Vocal &amp; Tabla&nbsp;· Bhimpalasi</span> <time datetime="PT515S">8:35</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=0enhwDMbgEU" target="_blank" rel="noopener"><span>Malini Rajurkar&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT1810S">30:10</time></a>
-      <h3>Other Raags</h3>
+      </details>
+      <details class="recording-section">
+        <summary><h3>Other Raags</h3></summary>
       <h4 class="recording-group">Ahir Bhairav</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AkeJcgZC4zU" target="_blank" rel="noopener"><span>Lakshmi Shankar&nbsp;· Vocal&nbsp;· Ahir Bhairav</span> <time datetime="PT1288S">21:28</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=SNH-fYD0O9c" target="_blank" rel="noopener"><span>Janani Kulkarni Deshpande&nbsp;· Vocal&nbsp;· Ahir Bhairav</span> <time datetime="PT1960S">32:40</time></a>
@@ -362,6 +367,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <h4 class="recording-group">Malkauns</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener"><span>Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</span> <time datetime="PT1294S">21:34</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener"><span>D. K. Datar&nbsp;· Violin&nbsp;· Malkauns</span> <time datetime="PT1526S">25:26</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=MisUVjwwwQo" target="_blank" rel="noopener"><span>Pelva Naik&nbsp;· Vocal&nbsp;· Malkauns</span> <time datetime="PT908S">15:08</time></a>
       <h4 class="recording-group">Maru Bihag</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener"><span>Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</span> <time datetime="PT1238S">20:38</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=wmgBE1siShY" target="_blank" rel="noopener"><span>Gajananbuwa Joshi&nbsp;· Violin&nbsp;· Maru Bihag</span> <time datetime="PT2710S">45:10</time></a>
@@ -382,17 +388,24 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <h4 class="recording-group">Yaman</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener"><span>Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT3483S">58:03</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener"><span>Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT1493S">24:53</time></a>
-      <h3>Ektaal</h3>
+      </details>
+      <details class="recording-section">
+        <summary><h3>Ektaal</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=SlSpZj5Z4lE" target="_blank" rel="noopener"><span>Anindo Chatterjee&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT701S">11:41</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=EIveiOwrDiI" target="_blank" rel="noopener"><span>Ojas Adhiya&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT453S">7:33</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener"><span>Suresh Talwalkar&nbsp;· Tabla&nbsp;· Sohini in Ektaal</span> <time datetime="PT1188S">19:48</time></a>
-      <h3>Teentaal</h3>
+      </details>
+      <details class="recording-section">
+        <summary><h3>Teentaal</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener"><span>Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT1929S">32:09</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT640S">10:40</time></a>
-      <h3>Other Taals</h3>
+      </details>
+      <details class="recording-section">
+        <summary><h3>Other Taals</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</span> <time datetime="PT1168S">19:28</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla Solo</span> <time datetime="PT1032S">17:12</time></a>
-      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla Solo</span> <time datetime="PT251S">4:11</time></a>`,
+      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla Solo</span> <time datetime="PT251S">4:11</time></a>
+      </details>`,
     related: ['bhimpalasi', 'omkarnath', 'kiran', 'aalaap', 'jod']
   }
 });

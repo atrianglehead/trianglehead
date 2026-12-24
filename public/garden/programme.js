@@ -507,40 +507,26 @@ let currentKey;
 // Keep positions per visit so a newly opened article always starts at the top.
 function saveReadingPosition() {
   if (!currentKey || !panel.open) return;
-  positions.set(currentKey, reader.scrollTop);
+  const position = { top: reader.scrollTop };
+  const sections = reader.querySelectorAll('.recording-section');
+  if (sections.length) position.expanded = Array.from(sections, section => section.open);
+  positions.set(currentKey, position);
   try {
-    sessionStorage.setItem('garden:scroll:' + currentKey, String(reader.scrollTop));
+    sessionStorage.setItem('garden:scroll:' + currentKey, JSON.stringify(position));
   } catch {
     // The in-memory position still works when tab storage is unavailable.
   }
 }
 
 function readingPosition() {
-  if (!currentKey) return 0;
+  if (!currentKey) return null;
   if (positions.has(currentKey)) return positions.get(currentKey);
   try {
-    return Number(sessionStorage.getItem('garden:scroll:' + currentKey)) || 0;
+    const saved = JSON.parse(sessionStorage.getItem('garden:scroll:' + currentKey));
+    return typeof saved === 'number' ? { top: saved } : saved;
   } catch {
-    return 0;
+    return null;
   }
-}
-
-function addRecordingNavigation() {
-  const nav = document.createElement('nav');
-  nav.className = 'recording-nav';
-  nav.setAttribute('aria-label', 'Jump to a listening section');
-  for (const heading of reader.querySelectorAll(':scope > h3')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = heading.textContent;
-    heading.tabIndex = -1;
-    button.onclick = () => {
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start' });
-    };
-    nav.append(button);
-  }
-  reader.querySelector('a[target]').after(nav);
 }
 
 function render() {
@@ -563,12 +549,17 @@ function render() {
   const footer = guide.related.length ? `<footer><h3>Explore further</h3>${guide.related.map(key =>
       `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>` : '';
   reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}${footer}`;
-  if (id === 'listening') addRecordingNavigation();
+  const position = readingPosition();
+  // Restore expanded sections before applying the saved scroll offset.
+  reader.querySelectorAll('.recording-section').forEach((section, index) => {
+    section.open = position?.expanded?.[index] ?? section.open;
+    section.addEventListener('toggle', updateTopButton);
+  });
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
   if (!panel.open) panel.showModal();
   reader.querySelector('h2').focus({ preventScroll: true });
-  reader.scrollTop = readingPosition();
+  reader.scrollTop = position?.top ?? 0;
   updateTopButton();
 }
 
