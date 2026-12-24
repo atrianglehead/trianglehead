@@ -630,9 +630,9 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #explore, .index, .programme { --beige: #f7f3ec; }
 .programme > section[aria-labelledby="concert-programme"] {
   background: var(--beige);
-  margin-inline: -8px;
-  padding-inline: 8px;
-  box-shadow: 0 14px var(--beige), 0 -14px var(--beige);
+  margin: -14px -8px;
+  padding: 13px 7px;
+  border: 1px solid rgba(173, 147, 110, .35);
 }
 #explore > .listening-prompt {
   position: relative;
