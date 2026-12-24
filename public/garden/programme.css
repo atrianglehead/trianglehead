@@ -133,7 +133,7 @@ address { font-style: normal; }
   text-transform: uppercase;
   margin-top: 20px;
 }
-.tea { margin: 22px 0 0; font-size: 23px; }
+.tea { margin: 22px 0 0; font-size: 18px; text-transform: none; letter-spacing: .04em; }
 
 @media (min-width: 750px) {
   .lyrics-block { padding: 0 13px; border-top: none; border-left: 1px solid var(--gold); }
@@ -216,9 +216,32 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader footer a, #reader > a[target] { display: block; padding-inline: 0; }
 #reader > a[target]::after { content: ' ↗'; }
 .recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
-#reader > a.recording { line-height: 1.5; text-wrap: balance; }
+.recording-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.recording-nav button {
+  border: 1px solid #c0aa89;
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 4px 12px;
+  color: var(--wine);
+  font-size: 16px;
+}
+.recording-nav button:is(:hover, :focus-visible) { background: var(--wine); color: white; }
+#reader > a.recording {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+#reader > a.recording:is(:hover, :focus-visible) { text-decoration: underline; }
 #reader > a.recording + a.recording { border-top: 1px solid #e7ded0; }
-#reader > a.recording::after { content: "\00a0↗"; }
+#reader > a.recording::after {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='%23572620' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 #reader footer { border-top: 1px solid var(--gold); margin-top: 24px; }
 #reader small { font-style: italic; color: #655340; font-size: 16px; }
 .demo { border-block-start: 1px solid #d9cbb6; padding: 14px 0; }
@@ -395,7 +418,7 @@ body { background: var(--paper); }
 .intro h1 { font-size: clamp(32px, 8vw, 75px); letter-spacing: -.035em; }
 .intro em { font-size: clamp(21px, 2.8vw, 30px); color: var(--leaf); }
 .intro .divider { margin: 12px auto; width: 160px; font-size: 19px; gap: 8px; }
-#explore > .divider { margin: 12px auto; width: 160px; height: 19px; font-size: 0; gap: 0; }
+.intro a:not(:hover, :focus-visible) { text-decoration: none; }
 .intro p:nth-child(2) { text-wrap: balance; font-size: clamp(15px, 2vw, 18px); }
 .chapters {
   position: sticky;
@@ -472,6 +495,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen button:hover, .scales button:hover { border-color: var(--wine); }
 #listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
+#listen .scales .play-all { width: 10em; max-width: 100%; }
 .demo > button:not(.playing)::before {
   content: "";
   display: inline-block;
@@ -536,7 +560,9 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   background: var(--beige);
 }
 .index section::before { content: "❋"; color: var(--flower); }
-.index h3 { margin: 6px 0 14px; }
+.index h3 { margin: 4px 0 11px; }
+#explore .index section { padding-block: 18px 20px; }
+#explore .index section::before { font-size: 14px; }
 .index section:last-child { align-content: center; }
 .index .dive-link {
   margin-top: 16px;
@@ -545,6 +571,12 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   color: var(--paper);
   background: var(--wine);
   border-color: var(--wine);
+}
+.index h3 .dive-link {
+  margin-top: 4px;
+  font-size: 17px;
+  letter-spacing: normal;
+  text-transform: none;
 }
 .index .dive-link:is(:hover, :focus-visible) { background: #71382e; }
 #reader .deep-index { text-align: center; margin-bottom: 0; }

@@ -428,7 +428,7 @@ guides['dive-deep'] = {
 };
 
 document.querySelector('#explore .index').innerHTML = indexSections(guideGroups)
-  + '<section><h3><a href="#listening">Recommended Listening</a></h3></section>';
+  + '<section><h3><a class="dive-link" href="#listening">Recommended Listening <span aria-hidden="true">→</span></a></h3></section>';
 
 // One selector controls every stanza of its bandish. Wider layouts show all three.
 for (const movement of document.querySelectorAll('.movement')) {
@@ -503,6 +503,24 @@ window.addEventListener('resize', updateTopButton);
 let opener;
 const positions = new Map();
 let currentKey;
+function addRecordingNavigation() {
+  const nav = document.createElement('nav');
+  nav.className = 'recording-nav';
+  nav.setAttribute('aria-label', 'Jump to a listening section');
+  for (const heading of reader.querySelectorAll(':scope > h3')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = heading.textContent;
+    heading.tabIndex = -1;
+    button.onclick = () => {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    };
+    nav.append(button);
+  }
+  reader.querySelector('a[target]').after(nav);
+}
+
 function render() {
   stopAudio();
   if (currentKey) positions.set(currentKey, reader.scrollTop);
@@ -523,6 +541,7 @@ function render() {
   const footer = guide.related.length ? `<footer><h3>Explore further</h3>${guide.related.map(key =>
       `<a href="#${key}">${guides[key].title} ›</a>`).join('')}</footer>` : '';
   reader.innerHTML = `<h2 id="topic" tabindex="-1">${guide.title}</h2>${guide.body}${footer}`;
+  if (id === 'listening') addRecordingNavigation();
   reader.querySelectorAll('[data-demo]').forEach(setupDemo);
   panel.append(toTop);
   if (!panel.open) panel.showModal();
