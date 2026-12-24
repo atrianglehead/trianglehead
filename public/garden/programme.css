@@ -555,10 +555,13 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #explore { padding: 12px 22px 24px; max-width: 1040px; }
 #explore, .index { --beige: #f7f3ec; }
 #explore > .listening-prompt {
-  margin: 20px -14px 0;
-  padding: 14px 14px 0;
+  position: relative;
+  width: fit-content;
+  margin: 20px auto -1px;
+  padding: 6px 16px 4px;
   background: var(--beige);
-  border-top: 1px solid #d9cbb6;
+  border: 1px solid #d9cbb6;
+  border-bottom: 0;
 }
 #explore > .listening-prompt small { font-size: 17px; }
 #explore > .index { margin-top: 0; }
@@ -571,7 +574,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 .index section::before { content: "❋"; color: var(--flower); font-size: 14px; }
 .index h3 { margin: 4px 0 11px; }
 #explore .index section { padding-block: 18px 20px; }
-#explore .index section:first-child { border-top: none; padding-top: 4px; }
+#explore .index section:first-child { padding-top: 4px; }
 
 .index section:last-child { align-content: center; }
 .index .dive-link {
@@ -597,7 +600,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #reader .deep-index h3 { margin: 4px 0 12px; font-size: 18px; font-weight: normal; }
 @media (min-width: 700px) {
   #explore .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #explore .index section:nth-child(2) { border-top: none; padding-top: 4px; }
+  #explore .index section:nth-child(2) { padding-top: 4px; }
   #explore .index section:first-child div {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
