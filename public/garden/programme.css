@@ -218,7 +218,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader h2 { text-transform: none; letter-spacing: 0; font-size: clamp(30px, 7vw, 40px); line-height: 1.15; }
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
 #reader footer a { display: block; padding-inline: 0; }
-.recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
+.recording-group { margin: 18px 0 8px; color: var(--wine); font-size: 18px; }
 .recording-section { border-top: 1px solid #d9cbb6; }
 .recording-section:first-of-type { margin-top: 14px; }
 .recording-section[open] { padding-bottom: 12px; }
@@ -249,7 +249,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   text-decoration: none;
 }
 #reader > a[target]:is(:hover, :focus-visible), #reader .recording:is(:hover, :focus-visible) { text-decoration: underline; }
-#reader:not(:has(> .recording-section)) > a[target] {
+#reader > a[target], #reader .recording {
   background: #f5f0e8;
   padding-inline: 14px;
 }
