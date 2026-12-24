@@ -190,7 +190,7 @@ Object.assign(guides, {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="teentaal"></div>
-      <p><small>Notice how the sound thins out for part of the second half of the taal. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>`,
+      <p><small>These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.<br>Guide to Listening: Notice how the sound thins out for part of the second half of the taal.</small></p>`,
     related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   aalaap: note('Aalaap', 'Programme',
