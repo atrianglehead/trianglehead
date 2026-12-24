@@ -315,73 +315,73 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
     title: 'Recommended Listening', category: 'Recordings',
     body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>
       <h3>Learn Bhimpalasi</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar teaches Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy teaches Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener"><span>Omkarnath Havaldar teaches Bhimpalasi</span> <time datetime="PT282S">4:42</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener"><span>Divya Shenoy teaches Bhimpalasi</span> <time datetime="PT993S">16:33</time></a>
       <h3>Bhimpalasi</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener">Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=nnt_fpn4_fg" target="_blank" rel="noopener">Bismillah Khan&nbsp;· Shehnai&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=yfMHiTIm-zc" target="_blank" rel="noopener">Debasmita Bhattacharya&nbsp;· Sarod&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=haqJOrj3bEw" target="_blank" rel="noopener">Ranadhir Roy&nbsp;· Esraj&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=iZSLIAEsawE" target="_blank" rel="noopener">Zia Mohiuddin Dagar&nbsp;· Rudra Veena&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=kGshSs6eH8I" target="_blank" rel="noopener">Hariprasad Chaurasia&nbsp;· Bansuri&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Ravi Shankar&nbsp;· Sitar&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=apXXxyOGOhQ" target="_blank" rel="noopener">Mita Nag &amp; Rimpa Siva&nbsp;· Sitar &amp; Tabla&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=YdHe4dTc4Dw" target="_blank" rel="noopener">Nikhil Banerjee&nbsp;· Sitar&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=-lzurpNhpIQ" target="_blank" rel="noopener">Bhimsen Joshi&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=OBWoroYDvxU" target="_blank" rel="noopener">Debashish Bhattacharya&nbsp;· Slide Guitar&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=ddimw49-waw" target="_blank" rel="noopener">Kishori Amonkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=T18dKx2ic7k" target="_blank" rel="noopener">Manali Bose &amp; Emon Sarkar&nbsp;· Vocal &amp; Tabla&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=0enhwDMbgEU" target="_blank" rel="noopener">Malini Rajurkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener"><span>Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</span> <time datetime="PT1254S">20:54</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener"><span>Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT2394S">39:54</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=nnt_fpn4_fg" target="_blank" rel="noopener"><span>Bismillah Khan&nbsp;· Shehnai&nbsp;· Bhimpalasi</span> <time datetime="PT1315S">21:55</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=yfMHiTIm-zc" target="_blank" rel="noopener"><span>Debasmita Bhattacharya&nbsp;· Sarod&nbsp;· Bhimpalasi</span> <time datetime="PT648S">10:48</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=haqJOrj3bEw" target="_blank" rel="noopener"><span>Ranadhir Roy&nbsp;· Esraj&nbsp;· Bhimpalasi</span> <time datetime="PT2310S">38:30</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=iZSLIAEsawE" target="_blank" rel="noopener"><span>Zia Mohiuddin Dagar&nbsp;· Rudra Veena&nbsp;· Bhimpalasi</span> <time datetime="PT659S">10:59</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=kGshSs6eH8I" target="_blank" rel="noopener"><span>Hariprasad Chaurasia&nbsp;· Bansuri&nbsp;· Bhimpalasi</span> <time datetime="PT4567S">1:16:07</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener"><span>Ravi Shankar&nbsp;· Sitar&nbsp;· Bhimpalasi</span> <time datetime="PT729S">12:09</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=apXXxyOGOhQ" target="_blank" rel="noopener"><span>Mita Nag &amp; Rimpa Siva&nbsp;· Sitar &amp; Tabla&nbsp;· Bhimpalasi</span> <time datetime="PT2451S">40:51</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=YdHe4dTc4Dw" target="_blank" rel="noopener"><span>Nikhil Banerjee&nbsp;· Sitar&nbsp;· Bhimpalasi</span> <time datetime="PT2138S">35:38</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=-lzurpNhpIQ" target="_blank" rel="noopener"><span>Bhimsen Joshi&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT1766S">29:26</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=OBWoroYDvxU" target="_blank" rel="noopener"><span>Debashish Bhattacharya&nbsp;· Slide Guitar&nbsp;· Bhimpalasi</span> <time datetime="PT4702S">1:18:22</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=ddimw49-waw" target="_blank" rel="noopener"><span>Kishori Amonkar&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT3152S">52:32</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=T18dKx2ic7k" target="_blank" rel="noopener"><span>Manali Bose &amp; Emon Sarkar&nbsp;· Vocal &amp; Tabla&nbsp;· Bhimpalasi</span> <time datetime="PT515S">8:35</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=0enhwDMbgEU" target="_blank" rel="noopener"><span>Malini Rajurkar&nbsp;· Vocal&nbsp;· Bhimpalasi</span> <time datetime="PT1810S">30:10</time></a>
       <h3>Other Raags</h3>
       <h4 class="recording-group">Ahir Bhairav</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=AkeJcgZC4zU" target="_blank" rel="noopener">Lakshmi Shankar&nbsp;· Vocal&nbsp;· Ahir Bhairav</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=SNH-fYD0O9c" target="_blank" rel="noopener">Janani Kulkarni Deshpande&nbsp;· Vocal&nbsp;· Ahir Bhairav</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=AkeJcgZC4zU" target="_blank" rel="noopener"><span>Lakshmi Shankar&nbsp;· Vocal&nbsp;· Ahir Bhairav</span> <time datetime="PT1288S">21:28</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=SNH-fYD0O9c" target="_blank" rel="noopener"><span>Janani Kulkarni Deshpande&nbsp;· Vocal&nbsp;· Ahir Bhairav</span> <time datetime="PT1960S">32:40</time></a>
       <h4 class="recording-group">Asavari</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=jZ3-eTPGeQM" target="_blank" rel="noopener">Bade Ghulam Ali Khan&nbsp;· Vocal&nbsp;· Asavari</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=jZ3-eTPGeQM" target="_blank" rel="noopener"><span>Bade Ghulam Ali Khan&nbsp;· Vocal&nbsp;· Asavari</span> <time datetime="PT2804S">46:44</time></a>
       <h4 class="recording-group">Basant Bahar</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=oYk_RFLA2Vc" target="_blank" rel="noopener">Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Basant Bahar</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=oYk_RFLA2Vc" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Basant Bahar</span> <time datetime="PT1091S">18:11</time></a>
       <h4 class="recording-group">Bhairav</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhairav</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener"><span>Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhairav</span> <time datetime="PT5143S">1:25:43</time></a>
       <h4 class="recording-group">Bhairavi</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=T-gtqeUPiaQ" target="_blank" rel="noopener">Sharan Rani&nbsp;· Sarod&nbsp;· Bhairavi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=T-gtqeUPiaQ" target="_blank" rel="noopener"><span>Sharan Rani&nbsp;· Sarod&nbsp;· Bhairavi</span> <time datetime="PT1196S">19:56</time></a>
       <h4 class="recording-group">Bhatiyar</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=zKbf6i6Lwfs" target="_blank" rel="noopener">Parveen Sultana &amp; Dilshad Khan&nbsp;· Vocal&nbsp;· Bhatiyar</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=zKbf6i6Lwfs" target="_blank" rel="noopener"><span>Parveen Sultana &amp; Dilshad Khan&nbsp;· Vocal&nbsp;· Bhatiyar</span> <time datetime="PT1292S">21:32</time></a>
       <h4 class="recording-group">Bhoopali</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=e95HDnxKf3g" target="_blank" rel="noopener">Nazakat Ali Khan &amp; Salamat Ali Khan&nbsp;· Vocal&nbsp;· Bhoopali</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=e95HDnxKf3g" target="_blank" rel="noopener"><span>Nazakat Ali Khan &amp; Salamat Ali Khan&nbsp;· Vocal&nbsp;· Bhoopali</span> <time datetime="PT1648S">27:28</time></a>
       <h4 class="recording-group">Bhoopeshwari</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=YfGV7wba1x0" target="_blank" rel="noopener">Ashwini Bhide&nbsp;· Vocal&nbsp;· Bhoopeshwari</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=YfGV7wba1x0" target="_blank" rel="noopener"><span>Ashwini Bhide&nbsp;· Vocal&nbsp;· Bhoopeshwari</span> <time datetime="PT1079S">17:59</time></a>
       <h4 class="recording-group">Chhayanat</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener">Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener"><span>Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</span> <time datetime="PT1682S">28:02</time></a>
       <h4 class="recording-group">Malkauns</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener">Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener">D. K. Datar&nbsp;· Violin&nbsp;· Malkauns</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener"><span>Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</span> <time datetime="PT1294S">21:34</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener"><span>D. K. Datar&nbsp;· Violin&nbsp;· Malkauns</span> <time datetime="PT1526S">25:26</time></a>
       <h4 class="recording-group">Maru Bihag</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener">Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener"><span>Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</span> <time datetime="PT1238S">20:38</time></a>
       <h4 class="recording-group">Multani</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=kJVJOPkBZPM" target="_blank" rel="noopener">Brij Bhushan Kabra &amp; Zakir Hussain&nbsp;· Slide Guitar &amp; Tabla&nbsp;· Multani &amp; Dhun</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=kJVJOPkBZPM" target="_blank" rel="noopener"><span>Brij Bhushan Kabra &amp; Zakir Hussain&nbsp;· Slide Guitar &amp; Tabla&nbsp;· Multani &amp; Dhun</span> <time datetime="PT2694S">44:54</time></a>
       <h4 class="recording-group">Nand</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=W3kCjgrStW8" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Nand</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=W3kCjgrStW8" target="_blank" rel="noopener"><span>Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Nand</span> <time datetime="PT501S">8:21</time></a>
       <h4 class="recording-group">Nat Bhairav</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=WpaJLGN9MDY" target="_blank" rel="noopener">Manik Khan&nbsp;· Sarod&nbsp;· Nat Bhairav</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=WpaJLGN9MDY" target="_blank" rel="noopener"><span>Manik Khan&nbsp;· Sarod&nbsp;· Nat Bhairav</span> <time datetime="PT2078S">34:38</time></a>
       <h4 class="recording-group">Sampoorna Malkauns</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=Co2KGOkEbyc" target="_blank" rel="noopener">Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Sampoorna Malkauns</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Co2KGOkEbyc" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Sampoorna Malkauns</span> <time datetime="PT843S">14:03</time></a>
       <h4 class="recording-group">Todi</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=6CXDLya310M" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Todi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=6CXDLya310M" target="_blank" rel="noopener"><span>Rashid Khan&nbsp;· Vocal&nbsp;· Todi</span> <time datetime="PT2429S">40:29</time></a>
       <h4 class="recording-group">Yaman</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener">Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener">Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener"><span>Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT3483S">58:03</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener"><span>Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT1493S">24:53</time></a>
       <h3>Ektaal</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=SlSpZj5Z4lE" target="_blank" rel="noopener">Anindo Chatterjee&nbsp;· Tabla&nbsp;· Ektaal</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=EIveiOwrDiI" target="_blank" rel="noopener">Ojas Adhiya&nbsp;· Tabla&nbsp;· Ektaal</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener">Suresh Talwalkar&nbsp;· Tabla&nbsp;· Sohini in Ektaal</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=SlSpZj5Z4lE" target="_blank" rel="noopener"><span>Anindo Chatterjee&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT701S">11:41</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=EIveiOwrDiI" target="_blank" rel="noopener"><span>Ojas Adhiya&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT453S">7:33</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener"><span>Suresh Talwalkar&nbsp;· Tabla&nbsp;· Sohini in Ektaal</span> <time datetime="PT1188S">19:48</time></a>
       <h3>Teentaal</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener">Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener">Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener"><span>Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT1929S">32:09</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT640S">10:40</time></a>
       <h3>Other Taals</h3>
-      <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener">Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener">Kedarnath Havaldar&nbsp;· Tabla Solo</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener">Karthik Bhat&nbsp;· Tabla Solo</a>`,
+      <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</span> <time datetime="PT1168S">19:28</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla Solo</span> <time datetime="PT1032S">17:12</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla Solo</span> <time datetime="PT251S">4:11</time></a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
 });

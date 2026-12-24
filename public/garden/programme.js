@@ -503,6 +503,28 @@ window.addEventListener('resize', updateTopButton);
 let opener;
 const positions = new Map();
 let currentKey;
+
+// Keep positions per visit so a newly opened article always starts at the top.
+function saveReadingPosition() {
+  if (!currentKey || !panel.open) return;
+  positions.set(currentKey, reader.scrollTop);
+  try {
+    sessionStorage.setItem('garden:scroll:' + currentKey, String(reader.scrollTop));
+  } catch {
+    // The in-memory position still works when tab storage is unavailable.
+  }
+}
+
+function readingPosition() {
+  if (!currentKey) return 0;
+  if (positions.has(currentKey)) return positions.get(currentKey);
+  try {
+    return Number(sessionStorage.getItem('garden:scroll:' + currentKey)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
 function addRecordingNavigation() {
   const nav = document.createElement('nav');
   nav.className = 'recording-nav';
@@ -523,7 +545,7 @@ function addRecordingNavigation() {
 
 function render() {
   stopAudio();
-  if (currentKey) positions.set(currentKey, reader.scrollTop);
+  saveReadingPosition();
   const id = location.hash.slice(1);
   const state = history.state;
   currentKey = state?.guideKey;
@@ -546,7 +568,7 @@ function render() {
   panel.append(toTop);
   if (!panel.open) panel.showModal();
   reader.querySelector('h2').focus({ preventScroll: true });
-  reader.scrollTop = positions.get(currentKey) || 0;
+  reader.scrollTop = readingPosition();
   updateTopButton();
 }
 
@@ -572,8 +594,12 @@ closeButton.onclick = closeGuide;
 panel.oncancel = event => { event.preventDefault(); closeGuide(); };
 panel.onclick = event => { if (event.target === panel) closeGuide(); };
 window.addEventListener('popstate', render);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
-window.addEventListener('pagehide', stopAudio);
+function suspendReader() {
+  saveReadingPosition();
+  stopAudio();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) suspendReader(); });
+window.addEventListener('pagehide', suspendReader);
 if (Object.hasOwn(guides, location.hash.slice(1)) && !history.state?.depth) {
   const hash = location.hash;
   history.replaceState(null, '', location.pathname + location.search);
