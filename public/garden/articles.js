@@ -377,7 +377,11 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener">Suresh Talwalkar&nbsp;· Tabla&nbsp;· Sohini in Ektaal</a>
       <h3>Teentaal</h3>
       <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener">Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener">Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</a>`,
+      <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener">Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</a>
+      <h3>Other Tabla Solos</h3>
+      <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener">Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener">Kedarnath Havaldar&nbsp;· Tabla Solo</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener">Karthik Bhat&nbsp;· Tabla Solo</a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
 });
