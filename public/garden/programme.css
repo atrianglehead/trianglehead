@@ -215,6 +215,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 #reader h3 { margin: 26px 0 10px; font-size: 16px; font-weight: bold; }
 #reader footer a, #reader > a[target] { display: block; padding-inline: 0; }
 #reader > a[target]::after { content: ' ↗'; }
+.recording-group { margin: 18px 0 0; color: var(--wine); font-size: 18px; }
+#reader > a.recording { line-height: 1.5; text-wrap: balance; }
+#reader > a.recording + a.recording { border-top: 1px solid #e7ded0; }
+#reader > a.recording::after { content: "\00a0↗"; }
 #reader footer { border-top: 1px solid var(--gold); margin-top: 24px; }
 #reader small { font-style: italic; color: #655340; font-size: 16px; }
 .demo { border-block-start: 1px solid #d9cbb6; padding: 14px 0; }

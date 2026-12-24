@@ -309,8 +309,66 @@ Aahata Naada is audible sound produced by physical vibration. Anaahata Naada, me
 In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner seeks to discover Anaahata Naada through contemplation of Aahata Naada.`,
     ['tanpura', 'veena', 'bhakti']),
   listening: {
-    title: 'Recommended listening', category: 'Recordings',
-    body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>`,
+    title: 'Recommended Listening', category: 'Recordings',
+    body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>
+      <h3>Bhimpalasi</h3>
+      <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener">Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=nnt_fpn4_fg" target="_blank" rel="noopener">Bismillah Khan&nbsp;· Shehnai&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=yfMHiTIm-zc" target="_blank" rel="noopener">Debasmita Bhattacharya&nbsp;· Sarod&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=haqJOrj3bEw" target="_blank" rel="noopener">Ranadhir Roy&nbsp;· Esraj&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=iZSLIAEsawE" target="_blank" rel="noopener">Zia Mohiuddin Dagar&nbsp;· Rudra Veena&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=kGshSs6eH8I" target="_blank" rel="noopener">Hariprasad Chaurasia&nbsp;· Bansuri&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Ravi Shankar&nbsp;· Sitar&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=apXXxyOGOhQ" target="_blank" rel="noopener">Mita Nag &amp; Rimpa Siva&nbsp;· Sitar &amp; Tabla&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=YdHe4dTc4Dw" target="_blank" rel="noopener">Nikhil Banerjee&nbsp;· Sitar&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=-lzurpNhpIQ" target="_blank" rel="noopener">Bhimsen Joshi&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=OBWoroYDvxU" target="_blank" rel="noopener">Debashish Bhattacharya&nbsp;· Slide Guitar&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=ddimw49-waw" target="_blank" rel="noopener">Kishori Amonkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=T18dKx2ic7k" target="_blank" rel="noopener">Manali Bose &amp; Emon Sarkar&nbsp;· Vocal &amp; Tabla&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=0enhwDMbgEU" target="_blank" rel="noopener">Malini Rajurkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <h3>Other Raags</h3>
+      <h4 class="recording-group">Ahir Bhairav</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=AkeJcgZC4zU" target="_blank" rel="noopener">Lakshmi Shankar&nbsp;· Vocal&nbsp;· Ahir Bhairav</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=SNH-fYD0O9c" target="_blank" rel="noopener">Janani Kulkarni Deshpande&nbsp;· Vocal&nbsp;· Ahir Bhairav</a>
+      <h4 class="recording-group">Asavari</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=jZ3-eTPGeQM" target="_blank" rel="noopener">Bade Ghulam Ali Khan&nbsp;· Vocal&nbsp;· Asavari</a>
+      <h4 class="recording-group">Basant Bahar</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=oYk_RFLA2Vc" target="_blank" rel="noopener">Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Basant Bahar</a>
+      <h4 class="recording-group">Bhairavi</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=T-gtqeUPiaQ" target="_blank" rel="noopener">Sharan Rani&nbsp;· Sarod&nbsp;· Bhairavi</a>
+      <h4 class="recording-group">Bhatiyar</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=zKbf6i6Lwfs" target="_blank" rel="noopener">Parveen Sultana &amp; Dilshad Khan&nbsp;· Vocal&nbsp;· Bhatiyar</a>
+      <h4 class="recording-group">Bhoopali</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=e95HDnxKf3g" target="_blank" rel="noopener">Nazakat Ali Khan &amp; Salamat Ali Khan&nbsp;· Vocal&nbsp;· Bhoopali</a>
+      <h4 class="recording-group">Bhoopeshwari</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=YfGV7wba1x0" target="_blank" rel="noopener">Ashwini Bhide&nbsp;· Vocal&nbsp;· Bhoopeshwari</a>
+      <h4 class="recording-group">Chhayanat</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener">Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</a>
+      <h4 class="recording-group">Malkauns</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener">Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</a>
+      <h4 class="recording-group">Maru Bihag</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener">Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</a>
+      <h4 class="recording-group">Multani</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=kJVJOPkBZPM" target="_blank" rel="noopener">Brij Bhushan Kabra &amp; Zakir Hussain&nbsp;· Slide Guitar &amp; Tabla&nbsp;· Multani &amp; Dhun</a>
+      <h4 class="recording-group">Nand</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=W3kCjgrStW8" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Nand</a>
+      <h4 class="recording-group">Nat Bhairav</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=WpaJLGN9MDY" target="_blank" rel="noopener">Manik Khan&nbsp;· Sarod&nbsp;· Nat Bhairav</a>
+      <h4 class="recording-group">Sampoorna Malkauns</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=Co2KGOkEbyc" target="_blank" rel="noopener">Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Sampoorna Malkauns</a>
+      <h4 class="recording-group">Todi</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=6CXDLya310M" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Todi</a>
+      <h4 class="recording-group">Yaman</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener">Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener">Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</a>
+      <h4 class="recording-group">Recitals</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Hindustani Classical Vocal Recital</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener">D. K. Datar&nbsp;· Violin&nbsp;· Archival Recital</a>
+      <h4 class="recording-group">Rhythm</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener">Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
   }
 });
