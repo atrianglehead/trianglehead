@@ -588,7 +588,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   }
   .lyric-options button[aria-pressed="true"] { background: var(--wine); color: white; }
   .lyric-options ~ .lyrics .lyrics-block:not(.selected) { display: none; }
-  .lyric-options + .lyrics .lyrics-block { border-top: none; }
+  .lyric-options ~ .lyrics .lyrics-block { border-top: none; }
   .lyric-options ~ .lyrics { margin-top: 0; }
 }
 
