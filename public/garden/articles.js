@@ -47,7 +47,7 @@ const guides = {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
-      <p><small>Listen for the four strokes in TiRaKiṬa. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>`,
+      <p><small>These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>`,
     related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   anirudh: {
