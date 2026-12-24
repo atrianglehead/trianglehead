@@ -396,7 +396,21 @@ function setupDemo(container) {
 
 const listen = document.querySelector('#listen');
 listen.querySelectorAll('[data-demo]').forEach(setupDemo);
-listen.querySelector('details').addEventListener('toggle', event => {
+// Keep the companion usable even when the browser blocks session storage.
+function readPreference(key) {
+  try { return sessionStorage.getItem('garden:' + key); }
+  catch { return null; }
+}
+
+function savePreference(key, value) {
+  try { sessionStorage.setItem('garden:' + key, value); }
+  catch { /* The current selection still works for this page. */ }
+}
+
+const phraseSection = listen.querySelector('details');
+phraseSection.open = readPreference('phrases') === 'open';
+phraseSection.addEventListener('toggle', event => {
+  savePreference('phrases', phraseSection.open ? 'open' : 'closed');
   if (!event.target.open && event.target.contains(playback?.container)) stopAudio();
 });
 
@@ -438,6 +452,7 @@ for (const movement of document.querySelectorAll('.movement')) {
   options.className = 'lyric-options';
   options.setAttribute('role', 'group');
   options.setAttribute('aria-label', movement.querySelector('h3').textContent + ' lyrics');
+  const preference = 'lyrics:' + movement.id;
   const blocks = movement.querySelectorAll('.lyrics-block');
   function select(version) {
     for (const block of blocks) block.classList.toggle('selected', block.classList.contains(version));
@@ -448,10 +463,14 @@ for (const movement of document.querySelectorAll('.movement')) {
     button.type = 'button';
     button.textContent = label;
     button.dataset.version = version;
-    button.onclick = () => select(version);
+    button.onclick = () => {
+      select(version);
+      savePreference(preference, version);
+    };
     options.append(button);
   }
-  select('transliteration');
+  const saved = readPreference(preference);
+  select(['devanagari', 'translation'].includes(saved) ? saved : 'transliteration');
   lyrics.before(options);
 }
 

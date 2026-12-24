@@ -145,6 +145,7 @@ address { font-style: normal; }
 @media (min-width: 750px) {
   .lyrics-block { padding: 0 13px; border-top: none; border-left: 1px solid var(--gold); }
   .lyrics-block:first-child { border-left: none; padding-left: 0; }
+  .lyrics + .lyrics { margin-top: 12px; }
   .lyrics { grid-template-columns: 1fr 1.1fr; gap: 12px 0; }
   .lyrics-block.translation { grid-column: 1 / -1; border: none; padding: 0; }
   .lyrics-block.transliteration { padding-right: 0; }
@@ -520,7 +521,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen, #explore, #programme, #performing-artists, #concert-programme, #about-raag, .movement[id] { scroll-margin-top: 64px; }
 #listen { max-width: 740px; padding: clamp(24px, 4vw, 46px) 16px 12px; }
 #listen h2 { text-wrap: balance; text-transform: none; letter-spacing: normal; font-size: clamp(24px, 4vw, 36px); margin-bottom: 5px; }
-.listening-prompt { font-style: italic; color: #655340; margin: 0 0 13px; }
+.listening-prompt { text-align: center; font-style: italic; color: #655340; margin: 0 0 13px; }
 #listen .demo, .scales .demo { border: none; padding: 0; }
 .scales .swara-keys { flex-wrap: nowrap; justify-content: center; gap: var(--key-gap); margin: 4px auto 8px; }
 /* Keep Sa together even when a font gives combining marks their own width. */
@@ -711,6 +712,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   .lyric-options ~ .lyrics .lyrics-block:not(.selected) { display: none; }
   .lyric-options ~ .lyrics .lyrics-block { border-top: none; }
   .lyric-options ~ .lyrics { margin-top: 0; }
+  .lyrics + .lyrics .lyrics-block { padding-top: 5px; }
 }
 
 [data-demo="laya"] output {
