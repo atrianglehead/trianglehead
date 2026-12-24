@@ -394,8 +394,8 @@ body { background: var(--paper); }
 .intro p:first-child { text-transform: uppercase; letter-spacing: .24em; font-size: clamp(12px, 1.5vw, 16px); }
 .intro h1 { font-size: clamp(32px, 8vw, 75px); letter-spacing: -.035em; }
 .intro em { font-size: clamp(21px, 2.8vw, 30px); color: var(--leaf); }
-.intro .divider,
-#explore > .divider { margin: 12px auto; width: 160px; font-size: 19px; gap: 8px; }
+.intro .divider { margin: 12px auto; width: 160px; font-size: 19px; gap: 8px; }
+#explore > .divider { margin: 12px auto; width: 160px; height: 19px; font-size: 0; gap: 0; }
 .intro p:nth-child(2) { text-wrap: balance; font-size: clamp(15px, 2vw, 18px); }
 .chapters {
   position: sticky;
