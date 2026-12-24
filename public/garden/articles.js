@@ -311,6 +311,9 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
   listening: {
     title: 'Recommended Listening', category: 'Recordings',
     body: `<a href="https://youtube.com/playlist?list=PLCmx0EfOGQGk&amp;si=V_oeZxSE7cCnmBHv" target="_blank" rel="noopener">Listen to the full playlist on YouTube</a>
+      <h3>Learn Bhimpalasi</h3>
+      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
       <h3>Bhimpalasi</h3>
       <a class="recording" href="https://www.youtube.com/watch?v=rpO_KT_Fsq4" target="_blank" rel="noopener">Sultan Khan&nbsp;· Sarangi&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=780FNl9vnhw" target="_blank" rel="noopener">Rashid Khan&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
@@ -325,10 +328,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=-lzurpNhpIQ" target="_blank" rel="noopener">Bhimsen Joshi&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=OBWoroYDvxU" target="_blank" rel="noopener">Debashish Bhattacharya&nbsp;· Slide Guitar&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=ddimw49-waw" target="_blank" rel="noopener">Kishori Amonkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=Svx0LeoXteY" target="_blank" rel="noopener">Divya Shenoy&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=T18dKx2ic7k" target="_blank" rel="noopener">Manali Bose &amp; Emon Sarkar&nbsp;· Vocal &amp; Tabla&nbsp;· Bhimpalasi</a>
       <a class="recording" href="https://www.youtube.com/watch?v=0enhwDMbgEU" target="_blank" rel="noopener">Malini Rajurkar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhimpalasi</a>
       <h3>Other Raags</h3>
       <h4 class="recording-group">Ahir Bhairav</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AkeJcgZC4zU" target="_blank" rel="noopener">Lakshmi Shankar&nbsp;· Vocal&nbsp;· Ahir Bhairav</a>
@@ -337,6 +338,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=jZ3-eTPGeQM" target="_blank" rel="noopener">Bade Ghulam Ali Khan&nbsp;· Vocal&nbsp;· Asavari</a>
       <h4 class="recording-group">Basant Bahar</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=oYk_RFLA2Vc" target="_blank" rel="noopener">Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Basant Bahar</a>
+      <h4 class="recording-group">Bhairav</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhairav</a>
       <h4 class="recording-group">Bhairavi</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=T-gtqeUPiaQ" target="_blank" rel="noopener">Sharan Rani&nbsp;· Sarod&nbsp;· Bhairavi</a>
       <h4 class="recording-group">Bhatiyar</h4>
@@ -349,6 +352,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener">Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</a>
       <h4 class="recording-group">Malkauns</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=vMidQAtLxLU" target="_blank" rel="noopener">Amir Khan&nbsp;· Vocal&nbsp;· Malkauns</a>
+      <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener">D. K. Datar&nbsp;· Violin&nbsp;· Malkauns</a>
       <h4 class="recording-group">Maru Bihag</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=1zNuemR7KeA" target="_blank" rel="noopener">Prabha Atre&nbsp;· Vocal&nbsp;· Maru Bihag</a>
       <h4 class="recording-group">Multani</h4>
@@ -364,9 +368,6 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <h4 class="recording-group">Yaman</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener">Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</a>
       <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener">Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</a>
-      <h4 class="recording-group">Recitals</h4>
-      <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener">Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Hindustani Classical Vocal Recital</a>
-      <a class="recording" href="https://www.youtube.com/watch?v=1KqpR1HO8mM" target="_blank" rel="noopener">D. K. Datar&nbsp;· Violin&nbsp;· Archival Recital</a>
       <h4 class="recording-group">Rhythm</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener">Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</a>`,
     related: ['bhimpalasi', 'omkarnath', 'aalaap', 'jod']
