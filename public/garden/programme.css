@@ -99,13 +99,13 @@ p:last-child { margin-bottom: 0; }
 address { font-style: normal; }
 
 .movement { margin: 22px 0 0; }
-.movement + .movement::before {
-  content: "";
-  display: block;
-  width: min(60%, 240px);
-  height: 1px;
-  margin: 0 auto 22px;
-  background: #d9cbb6;
+.movement > h3 {
+  background: var(--paper);
+  margin-inline: -8px;
+  padding: 9px 8px;
+}
+@media (max-width: 340px) {
+  .movement > h3 { font-size: 16px; letter-spacing: .08em; }
 }
 .movement:first-of-type { margin-top: 18px; }
 .lyrics {
