@@ -98,7 +98,15 @@ p:last-child { margin-bottom: 0; }
 .date-separator { color: var(--gold); margin: 0 8px; }
 address { font-style: normal; }
 
-.movement { margin: 25px 0 0; }
+.movement { margin: 22px 0 0; }
+.movement + .movement::before {
+  content: "";
+  display: block;
+  width: min(60%, 240px);
+  height: 1px;
+  margin: 0 auto 22px;
+  background: #d9cbb6;
+}
 .movement:first-of-type { margin-top: 18px; }
 .lyrics {
   display: grid;
@@ -167,22 +175,22 @@ a:hover { text-decoration-color: var(--wine); }
   color: #655340;
   font-style: italic;
 }
-.cover nav a, #reader footer a, #reader > a[target], #reader .recording { display: inline-block; padding: 10px 4px; }
+#reader footer a, #reader > a[target], #reader .recording { display: inline-block; padding: 10px 4px; }
 .bandish-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 8px;
-  font-size: clamp(16px, 4.3vw, 18px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.9em), 1fr));
+  gap: 10px;
+  width: min(100%, 19.5em);
+  margin: 14px auto 0;
+  font-size: clamp(16px, 4.3vw, 17px);
 }
-.cover nav a { text-decoration-style: solid; }
+.bandish-links > span { display: none; }
 h2 { scroll-margin-top: 24px; }
 .index { margin: 20px auto; max-width: 36em; }
 .index section { padding: 18px 0 10px; border-top: 1px solid #d9cbb6; }
 .index h3 { font-size: 18px; margin-bottom: 4px; }
 .index div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-.index a {
+.index a, .bandish-links a {
   background: #fffdf9;
   color: var(--wine);
   -webkit-tap-highlight-color: transparent;
@@ -345,7 +353,7 @@ dialog header { touch-action: none; }
   .cover .crest { display: none; }
   .cover .divider { margin-block: 6px; }
   .cover .corner { width: 56px; }
-  .cover nav a { padding-block: 5px; }
+  .bandish-links { margin-top: 10px; }
   .cover .teacher, .cover address { line-height: 1.4; }
   .cover .artists li { margin-bottom: 6px; }
 }
@@ -606,10 +614,9 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #explore .index section:first-child { padding-top: 4px; }
 
 .index section:last-child { align-content: center; }
-.index .dive-link {
-  margin-top: 16px;
-  padding-inline: 22px;
-  gap: 10px;
+.index .dive-link { margin-top: 16px; padding-inline: 22px; gap: 10px; }
+.bandish-links a { padding-inline: 8px; }
+.index .dive-link, .bandish-links a {
   color: var(--paper);
   background: var(--wine);
   border-color: var(--wine);
@@ -621,9 +628,9 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   text-transform: none;
 }
 @media (hover: hover) {
-  .index .dive-link:hover { background: #71382e; }
+  .index .dive-link:hover, .bandish-links a:hover { background: #71382e; }
 }
-.index .dive-link:active { background: #71382e; }
+.index .dive-link:active, .bandish-links a:active { background: #71382e; }
 #reader .deep-index { text-align: center; margin-bottom: 0; }
 #reader .deep-index section { padding-block: 14px 20px; }
 #reader .deep-index h3 { margin: 4px 0 12px; font-size: 18px; font-weight: normal; }
