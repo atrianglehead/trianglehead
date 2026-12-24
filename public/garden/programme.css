@@ -627,7 +627,13 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen details[open] summary::before, .recording-section[open] summary::before { transform: translateY(.22em) rotate(225deg); }
 #listen details[open] { padding-bottom: 12px; }
 #explore { padding: 12px 22px 24px; max-width: 1040px; }
-#explore, .index { --beige: #f7f3ec; }
+#explore, .index, .programme { --beige: #f7f3ec; }
+.programme > section[aria-labelledby="concert-programme"] {
+  background: var(--beige);
+  margin-inline: -8px;
+  padding-inline: 8px;
+  box-shadow: 0 14px var(--beige), 0 -14px var(--beige);
+}
 #explore > .listening-prompt {
   position: relative;
   width: fit-content;
