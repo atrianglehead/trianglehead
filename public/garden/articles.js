@@ -31,8 +31,7 @@ const guides = {
       </div>
       <h3>Further Listening</h3>
       <a href="https://www.youtube.com/watch?v=XcjpdHfFOjw" target="_blank" rel="noopener">Shri Omkarnath Havaldar teaches Raag Bhimpalasi (vocal) · YouTube</a>
-      <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>
-      <a href="https://tanarang.com/raag-bheempalasi/" target="_blank" rel="noopener">More phrases and recordings on Tanarang</a>`,
+      <a href="https://www.youtube.com/watch?v=zzKtwjVY1ZA" target="_blank" rel="noopener">Pandit Ravi Shankar plays Raag Bhimpalasi (sitar) · YouTube</a>`,
     related: ['raag', 'thaat', 'swara', 'aalaap', 'jod', 'omkarnath', 'ektaal', 'listening']
   },
   ektaal: {
@@ -42,8 +41,7 @@ const guides = {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="cycle"></div>
-      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>
-      <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/ektaal">Explore the tabla pattern on Tabla Focus</a>`,
+      <p><small>Listen for the four strokes in TiRaKiṬa. Each group takes one <a href="#taal">maatra</a>. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>`,
     related: ['taal', 'teentaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   anirudh: {
@@ -179,8 +177,7 @@ Object.assign(guides, {
       <p>It can be recognised by the following characteristic pattern of <a href="#tabla">bols</a> (percussive syllables).</p>
       <p class="listening-prompt">Tap a maatra to hear it.</p>
       <div data-demo="teentaal"></div>
-      <p><small>Notice how the sound thins out for part of the second half of the taal. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>
-      <a target="_blank" rel="noopener" href="https://www.tablafocus.com/studio/taal-guide/teentaal">Explore the tabla pattern on Tabla Focus</a>`,
+      <p><small>Notice how the sound thins out for part of the second half of the taal. These simple sounds illustrate the rhythmic pattern. Listen for the much greater variety of sounds produced by the tabla in performance.</small></p>`,
     related: ['taal', 'ektaal', 'tabla', 'naman', 'bandish', 'laya', 'bhimpalasi']
   },
   aalaap: note('Aalaap', 'Programme',
@@ -376,6 +373,8 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=WpaJLGN9MDY" target="_blank" rel="noopener"><span>Manik Khan&nbsp;· Sarod&nbsp;· Nat Bhairav</span> <time datetime="PT2078S">34:38</time></a>
       <h4 class="recording-group">Sampoorna Malkauns</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=Co2KGOkEbyc" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Sampoorna Malkauns</span> <time datetime="PT843S">14:03</time></a>
+      <h4 class="recording-group">Shree</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=Xg0kQFV18cI" target="_blank" rel="noopener"><span>D. V. Paluskar&nbsp;· Vocal&nbsp;· Shree</span> <time datetime="PT1093S">18:13</time></a>
       <h4 class="recording-group">Tilak Kamod</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=ZAU5ytweMAg" target="_blank" rel="noopener"><span>Rajan &amp; Sajan Mishra&nbsp;· Vocal&nbsp;· Tilak Kamod</span> <time datetime="PT1812S">30:12</time></a>
       <h4 class="recording-group">Todi</h4>

@@ -133,7 +133,6 @@ address { font-style: normal; }
   text-transform: uppercase;
   margin-top: 20px;
 }
-.tea { margin: 22px 0 0; font-size: 18px; text-transform: none; letter-spacing: .04em; }
 
 @media (min-width: 750px) {
   .lyrics-block { padding: 0 13px; border-top: none; border-left: 1px solid var(--gold); }
