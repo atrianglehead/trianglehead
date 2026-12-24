@@ -330,7 +330,8 @@ function setupDemo(container) {
       key.onclick = () => play(container, { notes: [Number(key.dataset.swara)] }, key);
     }
     const all = container.querySelector('.play-all');
-    if (location.hash === '#swara' && container.dataset.demo === 'swaras') {
+    const articleScale = container.closest('#reader') && location.hash === '#bhimpalasi' && ['up', 'down'].includes(container.dataset.demo);
+    if (articleScale || (location.hash === '#swara' && container.dataset.demo === 'swaras')) {
       all.remove();
       return;
     }
