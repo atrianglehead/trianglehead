@@ -235,7 +235,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   text-decoration: none;
 }
 #reader > a[target]:is(:hover, :focus-visible) { text-decoration: underline; }
-#reader > a.recording + a.recording { border-top: 1px solid #e7ded0; }
+#reader:not(:has(> .recording-nav)) > a[target] {
+  background: #f5f0e8;
+  padding-inline: 14px;
+}
+#reader > a[target] + a[target] { border-top: 1px solid #e7ded0; }
 #reader > a[target]::after {
   content: "";
   flex: 0 0 16px;
