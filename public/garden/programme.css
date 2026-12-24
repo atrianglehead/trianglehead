@@ -98,16 +98,14 @@ p:last-child { margin-bottom: 0; }
 .date-separator { color: var(--gold); margin: 0 8px; }
 address { font-style: normal; }
 
-.movement {
-  margin-inline: -8px;
-  padding: 20px 8px;
-  background: var(--paper);
-}
-.movement:nth-of-type(odd) { background: var(--beige); }
-.movement > p:last-child { margin-bottom: 0; }
-.movement > .lyrics:last-child .lyrics-block { padding-bottom: 0; }
-@media (max-width: 340px) {
-  .movement > h3 { font-size: 16px; letter-spacing: .08em; }
+.movement { margin: 22px 0 0; }
+.movement + .movement::before {
+  content: "";
+  display: block;
+  width: min(60%, 240px);
+  height: 1px;
+  margin: 0 auto 22px;
+  background: #d9cbb6;
 }
 .movement:first-of-type { margin-top: 18px; }
 .lyrics {
@@ -630,6 +628,12 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen details[open] { padding-bottom: 12px; }
 #explore { padding: 12px 22px 24px; max-width: 1040px; }
 #explore, .index, .programme { --beige: #f7f3ec; }
+.programme > section[aria-labelledby="concert-programme"] {
+  background: var(--beige);
+  margin-inline: -8px;
+  padding-inline: 8px;
+  box-shadow: 0 14px var(--beige), 0 -14px var(--beige);
+}
 #explore > .listening-prompt {
   position: relative;
   width: fit-content;
