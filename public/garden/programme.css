@@ -653,6 +653,14 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #explore > .listening-prompt small { font-size: 17px; }
 #explore > .index { margin-top: 0; }
+#explore .index a:is([href="#omkarnath"], [href="#kiran"]) {
+  background: #f9e5ac;
+  border-color: #424e83;
+}
+@media (hover: hover) {
+  #explore .index a:is([href="#omkarnath"], [href="#kiran"]):hover { border-color: #222c59; }
+}
+#explore .index a:is([href="#omkarnath"], [href="#kiran"]):active { background: #efd18c; }
 .index { display: grid; max-width: none; column-gap: 48px; }
 .index section {
   margin-inline: -14px;
