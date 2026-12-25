@@ -108,7 +108,7 @@ function makeClip(example) {
       wav.setInt16(44 + 2 * (i * length + j), Math.round(12500 * envelope * tone), true);
     }
   }
-  return { interval, notes, blob: new Blob([wav], { type: 'audio/wav' }) };
+  return { interval, count, notes, blob: new Blob([wav], { type: 'audio/wav' }) };
 }
 
 function stopAudio() {
@@ -148,7 +148,7 @@ async function play(container, example, button, pathKeys) {
     container.querySelector('[role=status]').textContent = 'Audio unavailable. Please try again.';
   }
   try {
-    const { interval, notes, blob } = makeClip(example);
+    const { interval, count, notes, blob } = makeClip(example);
     container.querySelector('[role=status]').textContent = '';
     const symbols = pathKeys || (single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara], .rhythm button'));
     // Use the same rests as the audio, without consuming a written swara.
@@ -176,6 +176,8 @@ async function play(container, example, button, pathKeys) {
     function highlight() {
       if (playback !== session) return;
       const position = player.currentTime / interval;
+      // Only wrap between taal cycles, never at the end of the clip.
+      if (position >= count) return;
       const index = Math.floor(position) % steps.length;
       const step = steps[example.maatra ?? index];
       if (step !== active) {
