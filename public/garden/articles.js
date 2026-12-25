@@ -406,18 +406,26 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
         <summary><h3>Ektaal</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=SlSpZj5Z4lE" target="_blank" rel="noopener"><span>Anindo Chatterjee&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT701S">11:41</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=EIveiOwrDiI" target="_blank" rel="noopener"><span>Ojas Adhiya&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT453S">7:33</time></a>
-      <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener"><span>Suresh Talwalkar&nbsp;· Tabla&nbsp;· Sohini in Ektaal</span> <time datetime="PT1188S">19:48</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener"><span>Suresh Talwalkar&nbsp;· Tabla&nbsp;· Ektaal in Sohini</span> <time datetime="PT1188S">19:48</time></a>
       </details>
       <details class="recording-section">
         <summary><h3>Teentaal</h3></summary>
       <a class="recording" href="https://www.youtube.com/watch?v=6innZXdWHC0" target="_blank" rel="noopener"><span>Zakir Hussain&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT1929S">32:09</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT640S">10:40</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT1032S">17:12</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT251S">4:11</time></a>
       </details>
       <details class="recording-section">
         <summary><h3>Other Taals</h3></summary>
+      <h4 class="recording-group">Jhaptaal</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=la_bXZemMcM" target="_blank" rel="noopener"><span>Kumar Bose&nbsp;· Tabla&nbsp;· Jhaptaal</span> <time datetime="PT2935S">48:55</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Y8ohQ_147bU" target="_blank" rel="noopener"><span>Yashwant Vaishnav&nbsp;· Tabla&nbsp;· Jhaptaal</span> <time datetime="PT3271S">54:31</time></a>
+      <h4 class="recording-group">Pancham Sawari</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=kglLQThvEpw" target="_blank" rel="noopener"><span>Alla Rakha &amp; Zakir Hussain&nbsp;· Tabla&nbsp;· Pancham Sawari</span> <time datetime="PT1649S">27:29</time></a>
+      <h4 class="recording-group">Punjabi Dhamar</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</span> <time datetime="PT1168S">19:28</time></a>
-      <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla Solo</span> <time datetime="PT1032S">17:12</time></a>
-      <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla Solo</span> <time datetime="PT251S">4:11</time></a>
+      <h4 class="recording-group">Rupak</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=4W-702m0rmo" target="_blank" rel="noopener"><span>Shahbaz Hussain &amp; Sabir Khan&nbsp;· Tabla &amp; Sarangi&nbsp;· Rupak</span> <time datetime="PT1231S">20:31</time></a>
       </details>`,
     related: ['bhimpalasi', 'omkarnath', 'kiran', 'aalaap', 'jod']
   }
