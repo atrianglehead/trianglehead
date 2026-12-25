@@ -125,7 +125,7 @@ address { font-style: normal; }
   font-family: "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", serif;
   font-size: 1.05em;
 }
-.transliteration { color: var(--wine); font-style: italic; }
+.transliteration { color: var(--wine); font-size: clamp(17px, 5.3vw, 18px); line-height: 1.8; text-wrap: balance; }
 .translation { line-height: 1.55; text-wrap: balance; }
 /* Keep the first line centred and inset only wrapped continuations. */
 .translation p > span {
@@ -151,6 +151,7 @@ address { font-style: normal; }
   .lyrics-block.transliteration { padding-right: 0; }
 }
 @media (max-width: 420px) {
+  .transliteration { margin-inline: -5px; }
   .event-date span { display: block; }
   .date-separator { display: none !important; }
   .panel { padding-left: 23px; padding-right: 23px; }
