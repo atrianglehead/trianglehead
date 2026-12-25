@@ -35,14 +35,14 @@ const bolSounds = {
   Ta: { offset: 0, decay: 20, gain: .40, brightness: .03, upperOctave: .14, attackGain: .05 }
 };
 
-function renderBol(wav, rate, start, end, bol) {
+function renderBol(samples, rate, start, end, bol) {
   const sound = bolSounds[bol];
   if (sound.noise) {
     const size = Math.min(end - start, sound.noise.length);
     for (let i = 0; i < size; i++) {
       const t = i / rate;
       const envelope = Math.min(1, t / sound.attack, (size - i) / 100) * Math.exp(-sound.decay * t);
-      wav.setInt16(44 + 2 * (start + i), Math.round(28000 * sound.gain * sound.noise[i] * envelope), true);
+      samples[start + i] = Math.round(28000 * sound.gain * sound.noise[i] * envelope) / 32768;
     }
     return;
   }
@@ -59,69 +59,42 @@ function renderBol(wav, rate, start, end, bol) {
     if (sound.saGain) sample += sound.saGain * Math.sin(2 * Math.PI * saHz * t) * Math.exp(-sound.decay * t);
     if (sound.upperOctave) sample += sound.upperOctave * Math.sin(2 * phase) * Math.exp(-sound.decay * t);
     if (sound.lowSaGain) sample += sound.lowSaGain * Math.sin(Math.PI * saHz * t) * Math.exp(-sound.decay * t);
-    wav.setInt16(44 + 2 * j, Math.round(28000 * fade * sample), true);
+    samples[j] = Math.round(28000 * fade * sample) / 32768;
   }
 }
 
-// Render a short mono WAV on demand so a tap starts normal media playback.
-function makeClip(example) {
-  const rhythm = !!example.beats;
-  // Each phrase break occupies one silent step in both the audio and the notation.
-  const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
-  const interval = rhythm ? 60 / example.baseTempo : notes.length === 1 ? 1.4 : 0.52;
-  const count = rhythm ? example.beats.length * (example.maatra == null ? 2 : 1) : notes.length;
-  const rate = rhythm ? 24000 : 22000;
+// Play short interactions directly through Web Audio. A media element can
+// leave a non-replayable track in the phone's lock-screen controls.
+function makeStep(clock, strokes, note, interval) {
+  const rate = strokes ? 24000 : 22000;
   const length = Math.round(rate * interval);
-  const bytes = count * length * 2;
-  const wav = new DataView(new ArrayBuffer(44 + bytes));
-  const tag = (offset, text) => {
-    for (let i = 0; i < text.length; i++) wav.setUint8(offset + i, text.charCodeAt(i));
-  };
-  tag(0, 'RIFF');
-  wav.setUint32(4, 36 + bytes, true);
-  tag(8, 'WAVEfmt ');
-  wav.setUint32(16, 16, true);
-  wav.setUint16(20, 1, true); // PCM
-  wav.setUint16(22, 1, true); // mono
-  wav.setUint32(24, rate, true);
-  wav.setUint32(28, rate * 2, true);
-  wav.setUint16(32, 2, true);
-  wav.setUint16(34, 16, true);
-  tag(36, 'data');
-  wav.setUint32(40, bytes, true);
-
-  for (let i = 0; i < count; i++) {
-    if (rhythm) {
-      const strokes = example.beats[i % example.beats.length];
-      const boundary = k => i * length + Math.round(k * length / strokes.length);
-      strokes.forEach((bol, k) => renderBol(wav, rate, boundary(k), boundary(k + 1), bol));
-      continue;
-    }
-    if (notes[i] === null) continue;
-    const pitch = pitchHz(notes[i]);
+  const buffer = clock.createBuffer(1, length, rate);
+  const samples = buffer.getChannelData(0);
+  if (strokes) {
+    const boundary = k => Math.round(k * length / strokes.length);
+    strokes.forEach((bol, k) => renderBol(samples, rate, boundary(k), boundary(k + 1), bol));
+  } else if (note !== null) {
+    const pitch = pitchHz(note);
     for (let j = 0; j < length; j++) {
       const t = j / rate;
       const phase = 2 * Math.PI * pitch * t;
       // Upper harmonics make the low notes easier to hear on small speakers.
       const tone = Math.sin(phase) + .35 * Math.sin(2 * phase) + .18 * Math.sin(3 * phase);
       const envelope = Math.min(1, t / .025, (interval - t) / .075) * Math.exp(-1.4 * t);
-      wav.setInt16(44 + 2 * (i * length + j), Math.round(12500 * envelope * tone), true);
+      samples[j] = Math.round(12500 * envelope * tone) / 32768;
     }
   }
-  return { interval, count, notes, blob: new Blob([wav], { type: 'audio/wav' }) };
+  return buffer;
 }
 
 function stopAudio() {
   if (!playback) return;
-  const { player, button, label, container, frame, stopPulse } = playback;
+  const { button, label, container, frame, timer, clock, stopPulse } = playback;
   playback = null;
-  if (player) {
-    cancelAnimationFrame(frame);
-    player.pause();
-    URL.revokeObjectURL(player.src);
-  } else {
-    stopPulse();
-  }
+  cancelAnimationFrame(frame);
+  clearInterval(timer);
+  clock?.close();
+  stopPulse?.();
   if (label !== null) {
     button.textContent = label;
     button.classList.remove('playing');
@@ -135,12 +108,11 @@ async function play(container, example, button, pathKeys) {
   stopAudio();
   if (toggleOff) return;
 
-  const player = new Audio();
   const single = button.hasAttribute('data-swara');
   const phrase = button.hasAttribute('data-phrase');
   const individual = single || phrase || example.maatra != null;
   const label = individual ? null : button.textContent;
-  const session = { player, button, label, container };
+  const session = { button, label, container };
   playback = session;
   function failed() {
     if (playback !== session) return;
@@ -148,37 +120,57 @@ async function play(container, example, button, pathKeys) {
     container.querySelector('[role=status]').textContent = 'Audio unavailable. Please try again.';
   }
   try {
-    const { interval, count, notes, blob } = makeClip(example);
+    const clock = session.clock = new AudioContext();
+    const notes = example.phrases?.flatMap((group, i) => i ? [null, ...group] : group) ?? example.notes;
+    const count = example.beats ? example.beats.length * (individual ? 1 : 2) : notes.length;
     container.querySelector('[role=status]').textContent = '';
     const symbols = pathKeys || (single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara], .rhythm button'));
     // Use the same rests as the audio, without consuming a written swara.
     let next = 0;
     const steps = notes ? notes.map(note => note === null ? null : symbols[next++]) : symbols;
-    player.onerror = failed;
-    player.onended = player.onpause = () => {
-      if (playback === session) stopAudio();
-    };
-    player.src = URL.createObjectURL(blob);
-    if (example.beats) {
-      // The playhead and highlights share the same clock even when the tempo changes.
-      player.preservesPitch = true;
-      player.defaultPlaybackRate = player.playbackRate = container.querySelector('input').valueAsNumber / example.baseTempo;
-    }
     if (individual) button.setAttribute('aria-pressed', 'true');
     else {
       button.textContent = 'Stop';
       button.classList.add('playing');
     }
-    await player.play();
+    await clock.resume();
+    if (playback !== session) return;
+
+    // Schedule a little ahead. Read the slider at each maatra boundary
+    // so a tempo change never shifts the pitch of a bol.
+    const slider = example.beats && container.querySelector('input');
+    const timeline = [];
+    let nextStart = clock.currentTime;
+    function schedule() {
+      if (playback !== session || nextStart > clock.currentTime + .08) return;
+      const i = timeline.length;
+      const index = i % steps.length;
+      const interval = slider ? 60 / slider.valueAsNumber : count === 1 ? 1.4 : .52;
+      const source = clock.createBufferSource();
+      source.buffer = makeStep(clock, example.beats?.[index], notes?.[i], interval);
+      source.connect(clock.destination);
+      const start = Math.max(nextStart, clock.currentTime);
+      timeline.push({ start, index, interval });
+      if (i === count - 1) {
+        clearInterval(session.timer);
+        source.onended = () => {
+          if (playback === session) stopAudio();
+        };
+      }
+      source.start(start);
+      nextStart = start + interval;
+    }
+    session.timer = setInterval(schedule, 25);
+    schedule();
 
     let active;
     let activeStroke;
+    let current = 0;
     function highlight() {
       if (playback !== session) return;
-      const position = player.currentTime / interval;
-      // Only wrap between taal cycles, never at the end of the clip.
-      if (position >= count) return;
-      const index = Math.floor(position) % steps.length;
+      const now = clock.currentTime;
+      while (timeline[current + 1]?.start <= now) current++;
+      const { start, index, interval } = timeline[current];
       const step = steps[example.maatra ?? index];
       if (step !== active) {
         active?.classList.remove('active');
@@ -187,7 +179,8 @@ async function play(container, example, button, pathKeys) {
       }
       const beat = example.beats && step.querySelector('b');
       if (beat) {
-        const stroke = beat.children[Math.floor((position % 1) * beat.children.length)];
+        const progress = Math.max(0, (now - start) / interval);
+        const stroke = beat.children[Math.min(beat.children.length - 1, Math.floor(progress * beat.children.length))];
         if (stroke !== activeStroke) {
           activeStroke?.classList.remove('active');
           stroke.classList.add('active');
@@ -388,9 +381,6 @@ function setupDemo(container) {
     const slider = container.querySelector('input');
     slider.oninput = () => {
       example.tempo = slider.valueAsNumber;
-      if (playback?.container === container) {
-        playback.player.playbackRate = example.tempo / example.baseTempo;
-      }
     };
   }
   const button = container.querySelector(':scope > button');
