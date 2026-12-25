@@ -617,7 +617,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   position: absolute;
   margin-top: calc(var(--diameter) / 2);
   transform: translate(-50%, -50%);
-  width: calc(var(--diameter) * .36);
+  width: calc(var(--diameter) * .33);
   aspect-ratio: 1;
   background: #ba945c;
   border-radius: 50%;
