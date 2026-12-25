@@ -362,14 +362,20 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=AYCWrO_XPs0" target="_blank" rel="noopener"><span>Omkarnath Havaldar&nbsp;· Vocal&nbsp;· Bhairav</span> <time datetime="PT5143S">1:25:43</time></a>
       <h4 class="recording-group">Bhairavi</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=T-gtqeUPiaQ" target="_blank" rel="noopener"><span>Sharan Rani&nbsp;· Sarod&nbsp;· Bhairavi</span> <time datetime="PT1196S">19:56</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=Qyj8QF5-6Fs" target="_blank" rel="noopener"><span>Kesarbai Kerkar&nbsp;· Vocal&nbsp;· Bhairavi</span> <time datetime="PT219S">3:39</time></a>
       <h4 class="recording-group">Bhatiyar</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=zKbf6i6Lwfs" target="_blank" rel="noopener"><span>Parveen Sultana &amp; Dilshad Khan&nbsp;· Vocal&nbsp;· Bhatiyar</span> <time datetime="PT1292S">21:32</time></a>
       <h4 class="recording-group">Bhoopali</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=e95HDnxKf3g" target="_blank" rel="noopener"><span>Nazakat Ali Khan &amp; Salamat Ali Khan&nbsp;· Vocal&nbsp;· Bhoopali</span> <time datetime="PT1648S">27:28</time></a>
       <h4 class="recording-group">Bhoopeshwari</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=YfGV7wba1x0" target="_blank" rel="noopener"><span>Ashwini Bhide&nbsp;· Vocal&nbsp;· Bhoopeshwari</span> <time datetime="PT1079S">17:59</time></a>
+      <h4 class="recording-group">Bihag</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=GFsVsYoBYlU" target="_blank" rel="noopener"><span>Senior Dagar Brothers&nbsp;· Vocal&nbsp;· Bihag</span> <time datetime="PT1690S">28:10</time></a>
       <h4 class="recording-group">Chhayanat</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=GTABRog1K9c" target="_blank" rel="noopener"><span>Malvika Kanan&nbsp;· Vocal&nbsp;· Chhayanat &amp; Meera Bhajan</span> <time datetime="PT1682S">28:02</time></a>
+      <h4 class="recording-group">Darbari</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=i6ikrHs39RE" target="_blank" rel="noopener"><span>Nikhil Banerjee&nbsp;· Sitar&nbsp;· Darbari</span> <time datetime="PT2345S">39:05</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=C9vUW4CYzLo" target="_blank" rel="noopener"><span>Jake Charkey&nbsp;· Cello&nbsp;· Darbari</span> <time datetime="PT611S">10:11</time></a>
       <h4 class="recording-group">Jaunpuri</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=b9MBljh89SQ" target="_blank" rel="noopener"><span>Jyoti Hegde&nbsp;· Rudra Veena&nbsp;· Jaunpuri</span> <time datetime="PT368S">6:08</time></a>
       <h4 class="recording-group">Jog</h4>
@@ -398,6 +404,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=ZAU5ytweMAg" target="_blank" rel="noopener"><span>Rajan &amp; Sajan Mishra&nbsp;· Vocal&nbsp;· Tilak Kamod</span> <time datetime="PT1812S">30:12</time></a>
       <h4 class="recording-group">Todi</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=6CXDLya310M" target="_blank" rel="noopener"><span>Rashid Khan&nbsp;· Vocal&nbsp;· Todi</span> <time datetime="PT2429S">40:29</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=xvrghiQBhAQ" target="_blank" rel="noopener"><span>Roshanara Begum&nbsp;· Vocal&nbsp;· Todi</span> <time datetime="PT1500S">25:00</time></a>
       <h4 class="recording-group">Yaman</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=AjpXALQRwZ0" target="_blank" rel="noopener"><span>Kumar Gandharva&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT3483S">58:03</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=1qDb2E5HrKc" target="_blank" rel="noopener"><span>Nirmalya Dey&nbsp;· Vocal&nbsp;· Yaman</span> <time datetime="PT1493S">24:53</time></a>
@@ -407,6 +414,7 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=SlSpZj5Z4lE" target="_blank" rel="noopener"><span>Anindo Chatterjee&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT701S">11:41</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=EIveiOwrDiI" target="_blank" rel="noopener"><span>Ojas Adhiya&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT453S">7:33</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=fRfOFpysVn0" target="_blank" rel="noopener"><span>Suresh Talwalkar&nbsp;· Tabla&nbsp;· Ektaal in Sohini</span> <time datetime="PT1188S">19:48</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=cp82_PUMt7Y" target="_blank" rel="noopener"><span>Alla Rakha&nbsp;· Tabla&nbsp;· Ektaal</span> <time datetime="PT380S">6:20</time></a>
       </details>
       <details class="recording-section">
         <summary><h3>Teentaal</h3></summary>
@@ -414,18 +422,32 @@ In the <a href="#drut">drut</a> <a href="#bandish">bandish</a>, the practitioner
       <a class="recording" href="https://www.youtube.com/watch?v=b2-ufLej5ug" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT640S">10:40</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=CaXdUbBIEGA" target="_blank" rel="noopener"><span>Kedarnath Havaldar&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT1032S">17:12</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=S8zdTie5mWg" target="_blank" rel="noopener"><span>Karthik Bhat&nbsp;· Tabla&nbsp;· Teentaal</span> <time datetime="PT251S">4:11</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=ocZE8G9qWVk" target="_blank" rel="noopener"><span>Gurumurthy Vaidya &amp; Rupak Vaidya&nbsp;· Pakhawaj &amp; Tabla&nbsp;· Teentaal</span> <time datetime="PT826S">13:46</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=-joBrjbWGlU" target="_blank" rel="noopener"><span>Bernhard Schimpelsberger&nbsp;· Drums&nbsp;· Teentaal</span> <time datetime="PT319S">5:19</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=QlWU56pZUbI" target="_blank" rel="noopener"><span>Taufiq Qureshi&nbsp;· Djembe&nbsp;· Teentaal</span> <time datetime="PT2322S">38:42</time></a>
       </details>
       <details class="recording-section">
         <summary><h3>Other Taals</h3></summary>
+      <h4 class="recording-group">Chautaal</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=imuWVv9RjhI" target="_blank" rel="noopener"><span>Ravishankar Upadhyay&nbsp;· Pakhawaj&nbsp;· Chautaal</span> <time datetime="PT2777S">46:17</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=NyTrKSOialg" target="_blank" rel="noopener"><span>Raja Chhatrapati&nbsp;· Pakhawaj&nbsp;· Chautaal</span> <time datetime="PT420S">7:00</time></a>
+      <h4 class="recording-group">Dhamar</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=Np8cypmLlxI" target="_blank" rel="noopener"><span>Mohan Shyam Sharma&nbsp;· Pakhawaj&nbsp;· Dhamar</span> <time datetime="PT1762S">29:22</time></a>
       <h4 class="recording-group">Jhaptaal</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=la_bXZemMcM" target="_blank" rel="noopener"><span>Kumar Bose&nbsp;· Tabla&nbsp;· Jhaptaal</span> <time datetime="PT2935S">48:55</time></a>
       <a class="recording" href="https://www.youtube.com/watch?v=Y8ohQ_147bU" target="_blank" rel="noopener"><span>Yashwant Vaishnav&nbsp;· Tabla&nbsp;· Jhaptaal</span> <time datetime="PT3271S">54:31</time></a>
       <h4 class="recording-group">Pancham Sawari</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=kglLQThvEpw" target="_blank" rel="noopener"><span>Alla Rakha &amp; Zakir Hussain&nbsp;· Tabla&nbsp;· Pancham Sawari</span> <time datetime="PT1649S">27:29</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=pcVJQBvC5gw" target="_blank" rel="noopener"><span>Anindo Chatterjee&nbsp;· Tabla&nbsp;· Pancham Sawari</span> <time datetime="PT1131S">18:51</time></a>
       <h4 class="recording-group">Punjabi Dhamar</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=HK7sVDWo7pk" target="_blank" rel="noopener"><span>Yogesh Samsi&nbsp;· Tabla&nbsp;· Punjabi Dhamar</span> <time datetime="PT1168S">19:28</time></a>
       <h4 class="recording-group">Rupak</h4>
       <a class="recording" href="https://www.youtube.com/watch?v=4W-702m0rmo" target="_blank" rel="noopener"><span>Shahbaz Hussain &amp; Sabir Khan&nbsp;· Tabla &amp; Sarangi&nbsp;· Rupak</span> <time datetime="PT1231S">20:31</time></a>
+      <a class="recording" href="https://www.youtube.com/watch?v=CNEp9tfb7Dc" target="_blank" rel="noopener"><span>Bernhard Schimpelsberger&nbsp;· Drums&nbsp;· Rupak</span> <time datetime="PT608S">10:08</time></a>
+      <h4 class="recording-group">Shiva Taal</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=aV97AuCRyeI" target="_blank" rel="noopener"><span>Taufiq Qureshi&nbsp;· Djembe&nbsp;· Shiva Taal</span> <time datetime="PT1418S">23:38</time></a>
+      <h4 class="recording-group">Tevra</h4>
+      <a class="recording" href="https://www.youtube.com/watch?v=BHWKs4rrOpQ" target="_blank" rel="noopener"><span>Mohan Shyam Sharma&nbsp;· Pakhawaj&nbsp;· Tevra</span> <time datetime="PT423S">7:03</time></a>
       </details>`,
     related: ['bhimpalasi', 'omkarnath', 'kiran', 'aalaap', 'jod']
   }
