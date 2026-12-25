@@ -459,7 +459,7 @@ for (const movement of document.querySelectorAll('.movement')) {
     for (const block of blocks) block.classList.toggle('selected', block.classList.contains(version));
     for (const button of options.children) button.setAttribute('aria-pressed', button.dataset.version === version);
   }
-  for (const [version, label] of Object.entries({ devanagari: 'Hindi', transliteration: 'English', translation: 'Translation' })) {
+  for (const [version, label] of Object.entries({ devanagari: 'Hindi', transliteration: 'Romanised', translation: 'English' })) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
