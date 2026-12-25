@@ -602,7 +602,61 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 }
 #listen button:hover, .scales button:hover { border-color: var(--wine); }
 #listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
-#listen .scales .play-all { width: 10em; max-width: 100%; }
+#listen .mountain {
+  --diameter: clamp(34px, calc(20px + 4.5vw), 46px);
+  --rise: clamp(35px, calc(24px + 3.3vw), 46px);
+  position: relative;
+  max-width: 650px;
+  margin: 14px auto;
+  display: block;
+}
+.mountain .swara-keys {
+  position: relative;
+  height: calc(8 * var(--rise));
+  margin: 0 calc(var(--diameter) / 2);
+}
+.mountain .swara-keys button {
+  position: absolute;
+  top: calc(var(--level) * var(--rise));
+  transform: translateX(-50%);
+  width: var(--diameter);
+  height: var(--diameter);
+  min-height: 0;
+  font-size: clamp(15px, 4.3vw, 20px);
+}
+.mountain [role="status"] { padding-top: var(--diameter); }
+.path-controls {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  top: calc(8 * var(--rise) + var(--diameter) - 12px);
+  display: grid;
+  gap: 8px;
+  width: clamp(112px, 32vw, 150px);
+}
+.path-controls button {
+  border: 1px solid var(--wine);
+  border-radius: 30px;
+  background: var(--wine);
+  color: var(--paper);
+  font-size: clamp(16px, 4vw, 18px);
+  line-height: 1.2;
+  min-height: clamp(40px, 10vw, 46px);
+  padding: 4px;
+}
+.path-controls button:not(.playing)::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .48em;
+  background: currentColor;
+  clip-path: polygon(0 44%, 76% 44%, 47% 15%, 56% 6%, 100% 50%, 56% 94%, 47% 85%, 76% 56%, 0 56%);
+}
+.path-controls [data-path="up"]::before { transform: rotate(-45deg); }
+.path-controls [data-path="down"]::before { transform: rotate(45deg); }
+.path-controls [data-path="all"]:not(.playing)::before { clip-path: polygon(10% 0, 95% 50%, 10% 100%); }
+.path-controls button:hover, .path-controls button.playing { background: #71382e; }
 .demo > button:not(.playing)::before {
   content: "";
   display: inline-block;

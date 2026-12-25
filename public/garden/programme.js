@@ -130,7 +130,7 @@ function stopAudio() {
   container.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
 }
 
-async function play(container, example, button) {
+async function play(container, example, button, pathKeys) {
   const toggleOff = playback?.button === button && !button.matches('[data-swara], [data-maatra]');
   stopAudio();
   if (toggleOff) return;
@@ -150,7 +150,7 @@ async function play(container, example, button) {
   try {
     const { interval, notes, blob } = makeClip(example);
     container.querySelector('[role=status]').textContent = '';
-    const symbols = single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara], .rhythm button');
+    const symbols = pathKeys || (single ? [button] : (phrase ? button : container).querySelectorAll('.sequence span, [data-swara], .rhythm button'));
     // Use the same rests as the audio, without consuming a written swara.
     let next = 0;
     const steps = notes ? notes.map(note => note === null ? null : symbols[next++]) : symbols;
@@ -395,7 +395,39 @@ function setupDemo(container) {
   button.onclick = () => play(container, example, button);
 }
 
+function setupMountain(container) {
+  const up = examples.up.notes;
+  const down = examples.down.notes;
+  const notes = [...up, ...down.slice(1)];
+  const summit = up.length - 1;
+  // Rows are swaras, so skipping Re and Dha leaves their levels empty on ascent.
+  const levels = [...down, up[0]];
+  const offsets = [0, .2, .33, .46, .59, .70, .80, .90, 1];
+  const group = container.querySelector('.swara-keys');
+  const keys = notes.map((note, i) => {
+    const row = levels.indexOf(note);
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.dataset.swara = note;
+    key.style.setProperty('--level', row);
+    key.style.left = (50 + Math.sign(i - summit) * offsets[row] * 50) + '%';
+    key.setAttribute('aria-label', swaraLabel(note));
+    key.innerHTML = swaraSymbol(note);
+    key.onclick = () => play(container, { notes: [note] }, key);
+    group.append(key);
+    return key;
+  });
+  for (const button of container.querySelectorAll('[data-path]')) {
+    const path = button.dataset.path;
+    const sequence = path === 'up' ? keys.slice(0, summit + 1)
+      : path === 'down' ? keys.slice(summit) : keys;
+    const example = path === 'all' ? { notes } : examples[path];
+    button.onclick = () => play(container, example, button, sequence);
+  }
+}
+
 const listen = document.querySelector('#listen');
+setupMountain(listen.querySelector('.mountain'));
 listen.querySelectorAll('[data-demo]').forEach(setupDemo);
 // Keep the companion usable even when the browser blocks session storage.
 function readPreference(key) {
