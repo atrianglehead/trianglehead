@@ -125,7 +125,14 @@ address { font-style: normal; }
   font-family: "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", serif;
   font-size: 1.05em;
 }
-.transliteration { color: var(--wine); font-size: clamp(17px, 5.3vw, 18px); line-height: 1.8; text-wrap: balance; }
+@font-face {
+  font-family: Literata;
+  src: url("literata.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.transliteration { font-family: Literata, Georgia, "Times New Roman", serif; color: var(--wine); font-size: clamp(17px, 5.3vw, 18px); line-height: 1.8; text-wrap: balance; }
 .translation { line-height: 1.55; text-wrap: balance; }
 /* Keep the first line centred and inset only wrapped continuations. */
 .translation p > span {
