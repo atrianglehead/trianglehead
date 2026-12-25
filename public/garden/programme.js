@@ -404,21 +404,48 @@ function setupMountain(container) {
   const summit = up.length - 1;
   // Rows are swaras, so skipping Re and Dha leaves their levels empty on ascent.
   const levels = [...down, up[0]];
-  const offsets = [0, .2, .33, .46, .59, .70, .80, .90, 1];
   const group = container.querySelector('.swara-keys');
+  levels.forEach((note, row) => {
+    if (up.includes(note)) return;
+    const gap = document.createElement('span');
+    gap.className = 'skipped';
+    gap.setAttribute('aria-hidden', 'true');
+    gap.style.setProperty('--level', row);
+    gap.dataset.side = -1;
+    group.append(gap);
+  });
   const keys = notes.map((note, i) => {
     const row = levels.indexOf(note);
     const key = document.createElement('button');
     key.type = 'button';
     key.dataset.swara = note;
     key.style.setProperty('--level', row);
-    key.style.left = (50 + Math.sign(i - summit) * offsets[row] * 50) + '%';
+    key.dataset.side = Math.sign(i - summit);
     key.setAttribute('aria-label', swaraLabel(note));
     key.innerHTML = swaraSymbol(note);
     key.onclick = () => play(container, { notes: [note] }, key);
     group.append(key);
     return key;
   });
+  // Keep the two ni circles apart on phones. Shorten the first vertical
+  // step to compensate, so every diagonal step has the same length.
+  const layout = () => {
+    const { width, height } = group.getBoundingClientRect();
+    if (!width) return;
+    const rows = levels.length - 1;
+    const rise = height / rows;
+    const first = Math.max(width / (2 * rows), keys[summit].getBoundingClientRect().width * .62);
+    const run = (width / 2 - first) / (rows - 1);
+    const firstRise = Math.sqrt(rise ** 2 + run ** 2 - first ** 2);
+    for (const item of group.children) {
+      const row = Number(item.style.getPropertyValue('--level'));
+      const offset = row ? first + (row - 1) * run : 0;
+      item.style.left = (width / 2 + item.dataset.side * offset) + 'px';
+      item.style.top = (row ? firstRise + (row - 1) * rise : 0) + 'px';
+    }
+  };
+  layout();
+  new ResizeObserver(layout).observe(group);
   for (const button of container.querySelectorAll('[data-path]')) {
     const path = button.dataset.path;
     const sequence = path === 'up' ? keys.slice(0, summit + 1)

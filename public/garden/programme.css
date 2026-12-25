@@ -604,7 +604,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
 #listen .play-all, .scales .play-all { width: auto; padding-inline: 24px; margin: 6px auto; }
 #listen .mountain {
   --diameter: clamp(34px, calc(20px + 4.5vw), 46px);
-  --rise: clamp(35px, calc(24px + 3.3vw), 46px);
+  --rise: clamp(37px, calc(26px + 3.3vw), 46px);
   position: relative;
   max-width: 650px;
   margin: 14px auto;
@@ -615,9 +615,18 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   height: calc(8 * var(--rise));
   margin: 0 calc(var(--diameter) / 2);
 }
+.mountain .skipped {
+  position: absolute;
+  margin-top: calc(var(--diameter) / 2);
+  transform: translate(-50%, -50%);
+  width: calc(var(--diameter) * .32);
+  aspect-ratio: 1;
+  border: 1px solid #ba945c;
+  border-radius: 50%;
+  pointer-events: none;
+}
 .mountain .swara-keys button {
   position: absolute;
-  top: calc(var(--level) * var(--rise));
   transform: translateX(-50%);
   width: var(--diameter);
   height: var(--diameter);
@@ -629,7 +638,7 @@ body:has(dialog[open]) .chapters { visibility: hidden; }
   position: absolute;
   left: 50%;
   transform: translate(-50%, -100%);
-  top: calc(8 * var(--rise) + var(--diameter) - 12px);
+  top: calc(8 * var(--rise) + var(--diameter) - 4px);
   display: grid;
   gap: 8px;
   width: clamp(112px, 32vw, 150px);
