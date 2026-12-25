@@ -475,6 +475,36 @@ for (const movement of document.querySelectorAll('.movement')) {
   lyrics.before(options);
 }
 
+// Match each verse to the romanised text after wrapping and font loading.
+function fitLyrics(verse) {
+  const reference = verse.querySelector('.transliteration p');
+  const height = reference.getBoundingClientRect().height;
+  if (!height) return;
+  for (const text of verse.querySelectorAll('.devanagari p, .translation p')) {
+    text.style.removeProperty('font-size');
+    text.style.removeProperty('line-height');
+    const minimum = text.closest('.translation') ? 1.32 : 1.48;
+    const initial = parseFloat(getComputedStyle(text).fontSize);
+    const floor = Math.min(initial, Math.max(14, initial - 2));
+    // Respect larger user text settings. The shared grid can grow if necessary.
+    for (let size = initial; ; size = Math.max(floor, size - .5)) {
+      text.style.fontSize = size + 'px';
+      text.style.lineHeight = minimum;
+      const lines = Math.round(text.getBoundingClientRect().height / (size * minimum));
+      const leading = height / lines;
+      if (leading >= size * minimum || size <= floor) {
+        text.style.lineHeight = Math.max(minimum, leading / size);
+        break;
+      }
+    }
+  }
+}
+const lyricResize = new ResizeObserver(entries => {
+  for (const entry of entries) fitLyrics(entry.target.closest('.lyrics'));
+});
+document.querySelectorAll('.transliteration p').forEach(p => lyricResize.observe(p));
+document.fonts.ready.then(() => document.querySelectorAll('.lyrics').forEach(fitLyrics));
+
 const chapters = document.querySelector('.chapters');
 const links = [...chapters.querySelectorAll('a')];
 const destinations = links.map(link => document.querySelector(link.hash));
